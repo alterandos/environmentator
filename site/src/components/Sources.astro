@@ -1,0 +1,22 @@
+---
+import type { SourceRecord } from "@/lib/contract/manifest.generated";
+
+interface Props {
+  sources: SourceRecord[];
+}
+const { sources } = Astro.props;
+const date = (iso: string) => new Date(iso).toISOString().slice(0, 10);
+---
+
+<p class="sources">
+  Source{sources.length > 1 && "s"}:
+  {sources.map((s, i) => (
+    <>
+      {i > 0 && "; "}
+      <a href={s.homepage} title={s.citation}>
+        {s.publisher}, {s.name}
+      </a>{" "}
+      (retrieved {date(s.retrieved_at)})
+    </>
+  ))}
+</p>

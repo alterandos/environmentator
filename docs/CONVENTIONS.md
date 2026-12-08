@@ -1,0 +1,80 @@
+# Conventions
+
+Enforced by tooling where possible (ruff, pyright, ESLint, Prettier, tests). The rest is here.
+
+## General
+
+- **One home per fact.** See the golden rules in `CLAUDE.md`. If you're about to type a colour,
+  URL, publisher name or headline number in a second place, stop and import it instead.
+- **Extend, don't fork.** Missing chart layer → add it to `enviro.charts`. Missing article
+  component → add it to `site/src/components` and export it from `mdx.ts`.
+- Names: Python `snake_case`; investigation folders `snake_case`, slugs `kebab-case` (derived
+  automatically); dataset, chart and figure ids `kebab-case`; TypeScript `camelCase`, components
+  `PascalCase`.
+- Small pure functions over clever classes. The `Investigation` base class is the one deliberate
+  template; don't add more inheritance without an ADR.
+- Comments explain *why*. Module docstrings say what the module is for and what it must not do.
+
+## Python
+
+- Polars, not pandas. Lazy frames for anything big.
+- Every published `Dataset` has a pandera `DataFrameModel` schema with plausible-range checks.
+  Validation runs before anything is written.
+- Tidy data: one row per observation, explicit units in column names (`anomaly_c`, `co2_ppm`,
+  `spend_gbp`).
+- Tests never touch the network. Test analysis functions with small inline fixtures.
+- Type hints on everything. pyright runs in standard mode (Altair's typing is too literal for
+  strict).
+
+## Data and sources
+
+- Add sources to `catalogue.py` with an accurate licence and the publisher's requested citation.
+- Raw data is cached in `data/raw/` (gitignored). Never commit it. Never edit it by hand: fix
+  problems in code so they're reproducible.
+- Prefer primary sources (agencies, peer-reviewed datasets) over aggregators.
+- Record methodological choices and caveats in the investigation README as you make them.
+
+## Charts
+
+Based on the dataviz method this project adopted. Colour comes last.
+
+1. **Pick the form for the data's job**: change over time → line; comparison → bars; part of
+   whole → stacked bar (rarely pie); a single headline → a `KeyFigure`, not a chart.
+2. **One y-axis. Never dual axes.** Different units → two charts or index to a common base.
+3. **Colour by job:** identity → categorical tokens *in order* (never cycled, max 8; fold the
+   rest into "Other"); magnitude → the sequential ramp; above/below a midpoint → diverging; a
+   single story element → `chart.highlight` with everything else in `chart.context` grey.
+4. **Marks:** 2px lines, ≥8px points with a surface-colour ring, bars ≤24px with a 4px rounded
+   end. Gridlines are faint hairlines.
+5. **Labels:** label selectively (endpoints, the point the story is about), never every point.
+   Label text uses ink colours, never the series colour. One series → no legend. Two or more →
+   legend, plus direct labels when there are four or fewer.
+6. **Interaction:** every data mark gets a tooltip. The site adds a data table under every
+   figure automatically.
+7. **Titles state the finding** ("Every year since 2012 has been hotter than 1998"), not the
+   topic ("Global temperature"). Compute any number in a title from the data.
+8. **Look at the PNG** after every change. The checks above don't catch collisions.
+9. Changing chart colours in `tokens.json` means re-validating them for colour-vision deficiency
+   (dataviz skill's `validate_palette.js`).
+
+## Site
+
+- No raw colours or pixel sizes in CSS; use the token custom properties. If a value is missing,
+  add a token.
+- Pages ship no JavaScript unless they contain a chart. Charts hydrate with `client:visible`.
+- Components get data by reference strings (`"slug/id"`) through `lib/published.ts`. They never
+  import from `../published` directly.
+- Accessibility: every chart has `alt_text` (written in the pipeline), a data table, and a static
+  image fallback.
+
+## Writing (articles)
+
+- Audience: curious non-specialists. Plain words, short sentences, explain units.
+- Lead with the answer, then the evidence, then the caveats.
+- When refuting a claim, state it fairly in its strongest form first.
+- Every factual number comes from `<Num>` or a figure. No hand-typed statistics.
+
+## Git
+
+- Small commits, imperative subject lines ("Add GISTEMP source").
+- Commit `published/` changes together with the pipeline change that caused them.

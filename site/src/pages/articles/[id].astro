@@ -1,0 +1,20 @@
+---
+import { render } from "astro:content";
+import Article from "@/layouts/Article.astro";
+import { publishedArticles } from "@/lib/site";
+import * as components from "@/components/mdx";
+
+export async function getStaticPaths() {
+  return (await publishedArticles()).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Article entry={entry}>
+  <Content components={components} />
+</Article>

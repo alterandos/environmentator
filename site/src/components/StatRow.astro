@@ -1,0 +1,18 @@
+---
+/** A row of headline stat tiles. Usage: <StatRow of={["slug/id", "slug/id"]} /> */
+import { getKeyFigure } from "@/lib/published";
+
+interface Props {
+  of: string[];
+}
+const figures = Astro.props.of.map(getKeyFigure);
+---
+
+<dl class="stat-row">
+  {figures.map((f) => (
+    <div class="stat">
+      <dt class="stat__label">{f.label}</dt>
+      <dd class="stat__value">{f.display}</dd>
+    </div>
+  ))}
+</dl>

@@ -1,0 +1,43 @@
+---
+/** Accessible table view of a published dataset, collapsed by default. */
+import { parseCsv } from "@/lib/csv";
+import { getDataset } from "@/lib/published";
+
+interface Props {
+  dataset: string; // "slug/dataset-id"
+}
+const { dataset, csvText, csvUrl } = getDataset(Astro.props.dataset);
+const [header = [], ...rows] = parseCsv(csvText);
+---
+
+<details class="data-table">
+  <summary>
+    Show the data ({dataset.rows} rows) ·{" "}
+    <a href={csvUrl} download>
+      CSV
+    </a>
+  </summary>
+  <div class="data-table__scroll">
+    <table>
+      <caption>
+        {dataset.title}.{dataset.description}
+      </caption>
+      <thead>
+        <tr>
+          {header.map((h) => (
+            <th scope="col">{h}</th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            {r.map((c) => (
+              <td>{c}</td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</details>

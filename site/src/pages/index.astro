@@ -1,0 +1,24 @@
+---
+import Base from "@/layouts/Base.astro";
+import { brand, formatDate, publishedArticles } from "@/lib/site";
+
+const articles = await publishedArticles();
+---
+
+<Base>
+  <section class="intro">
+    <h1>{brand.name}</h1>
+    <p class="article__dek">{brand.tagline}</p>
+  </section>
+  <ol class="article-list">
+    {articles.map((a) => (
+      <li>
+        <a href={`/articles/${a.id}/`}>
+          <h2>{a.data.title}</h2>
+          <p>{a.data.dek}</p>
+        </a>
+        <time datetime={a.data.published.toISOString()}>{formatDate(a.data.published)}</time>
+      </li>
+    ))}
+  </ol>
+</Base>

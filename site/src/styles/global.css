@@ -1,0 +1,232 @@
+/*
+ * Site styles. Every colour, font, size and space comes from tokens.generated.css
+ * (built from design/tokens.json). No raw hex values or px sizes here — add a token instead.
+ */
+@import "./tokens.generated.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--color-link);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--font-size-xxl);
+  margin: 0 0 var(--space-3);
+}
+h2 {
+  font-size: var(--font-size-xl);
+  margin: var(--space-12) 0 var(--space-3);
+}
+h3 {
+  font-size: var(--font-size-lg);
+  margin: 0;
+}
+
+main {
+  padding: 0 var(--space-4);
+}
+
+/* Layout: text runs at a readable measure; figures may go wider. */
+.intro,
+.article__header,
+.prose > *,
+.article-list {
+  max-width: var(--layout-measure);
+  margin-inline: auto;
+}
+.prose > .figure {
+  max-width: var(--layout-wide);
+}
+
+/* Masthead & footer */
+.masthead,
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: var(--layout-wide);
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+.masthead__name {
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.site-footer {
+  flex-direction: column;
+  margin-top: var(--space-16);
+  border-top: 1px solid var(--color-gridline);
+  color: var(--color-ink-secondary);
+  font-size: var(--font-size-sm);
+}
+.site-footer p {
+  margin: 0 0 var(--space-1);
+}
+
+/* Article */
+.article__header {
+  padding: var(--space-12) 0 var(--space-6);
+}
+.article__dek {
+  font-size: var(--font-size-lg);
+  color: var(--color-ink-secondary);
+  margin: 0;
+}
+.article__meta {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-secondary);
+}
+
+/* Home list */
+.article-list {
+  list-style: none;
+  padding: 0;
+}
+.article-list li {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--color-gridline);
+}
+.article-list a {
+  color: inherit;
+  text-decoration: none;
+}
+.article-list h2 {
+  margin: 0 0 var(--space-2);
+}
+.article-list p,
+.article-list time {
+  color: var(--color-ink-secondary);
+  margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+/* Figure */
+.figure {
+  margin-block: var(--space-12);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.figure__subtitle {
+  margin: var(--space-1) 0 var(--space-4);
+  color: var(--color-ink-secondary);
+  font-size: var(--font-size-sm);
+}
+.figure__plot {
+  overflow-x: auto;
+}
+.vega-chart {
+  width: 100%;
+}
+.figure__plot svg,
+.figure__plot img {
+  max-width: 100%;
+  height: auto;
+}
+.figure figcaption {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-secondary);
+}
+.figure figcaption p {
+  margin: var(--space-2) 0;
+}
+.sources a {
+  color: inherit;
+}
+
+/* Data table */
+.data-table summary {
+  cursor: pointer;
+}
+.data-table__scroll {
+  max-height: 320px;
+  overflow: auto;
+  margin-top: var(--space-2);
+}
+.data-table table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.data-table caption {
+  text-align: left;
+  padding-bottom: var(--space-2);
+}
+.data-table th,
+.data-table td {
+  padding: var(--space-1) var(--space-3);
+  border-bottom: 1px solid var(--color-gridline);
+  text-align: right;
+}
+
+/* Inline numbers & stat tiles */
+.num {
+  font-weight: 600;
+}
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+  padding: 0;
+}
+.stat {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+.stat__label {
+  font-size: var(--font-size-sm);
+  color: var(--color-ink-secondary);
+}
+.stat__value {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+}
+
+/* Myth card */
+.myth {
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border-left: var(--space-1) solid var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+.myth p {
+  margin: 0 0 var(--space-2);
+}
+.myth__claim {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+.myth__tag {
+  display: block;
+  font-size: var(--font-size-xs);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-secondary);
+}

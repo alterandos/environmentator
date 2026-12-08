@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# Raw data cache — re-fetchable, never committed (see ADR 0004)
+data/raw/
+
+# marimo
+__marimo__/
+
+# Node / site
+node_modules/
+site/dist/
+site/.astro/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated at build time by `pnpm gen:types`
+site/src/lib/contract/manifest.generated.ts

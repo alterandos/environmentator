@@ -1,0 +1,16 @@
+---
+/**
+ * A number quoted in prose, pulled from the pipeline's key figures so prose never drifts from data.
+ * Usage in MDX: <Num of="global-temperature/myth-year-rank" />
+ */
+import { getKeyFigure } from "@/lib/published";
+
+interface Props {
+  of: string; // "slug/figure-id"
+}
+const figure = getKeyFigure(Astro.props.of);
+---
+
+<data class="num" value={figure.value} title={figure.label}>
+  {figure.display}
+</data>

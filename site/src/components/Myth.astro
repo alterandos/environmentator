@@ -1,0 +1,24 @@
+---
+/**
+ * The recurring "myth vs evidence" format. The claim, a one-line verdict, then the evidence.
+ * Usage in MDX:
+ *   <Myth claim="Global warming stopped in 1998." verdict="False">…evidence…</Myth>
+ */
+interface Props {
+  claim: string;
+  verdict: "False" | "Misleading" | "Missing context" | "True";
+}
+const { claim, verdict } = Astro.props;
+---
+
+<aside class="myth" data-verdict={verdict}>
+  <p class="myth__claim">
+    <span class="myth__tag">The claim</span> “{claim}”
+  </p>
+  <p class="myth__verdict">
+    <span class="myth__tag">Verdict</span> {verdict}
+  </p>
+  <div class="myth__evidence">
+    <slot />
+  </div>
+</aside>

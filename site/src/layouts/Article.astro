@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "@/lib/site";
+import Base from "./Base.astro";
+
+interface Props {
+  entry: CollectionEntry<"articles">;
+}
+const { title, dek, published, updated } = Astro.props.entry.data;
+---
+
+<Base title={title} description={dek}>
+  <article class="article">
+    <header class="article__header">
+      <h1>{title}</h1>
+      <p class="article__dek">{dek}</p>
+      <p class="article__meta">
+        <time datetime={published.toISOString()}>{formatDate(published)}</time>
+        {updated && (
+          <>
+            {" "}
+            · updated <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+          </>
+        )}
+      </p>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</Base>

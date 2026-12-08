@@ -1,0 +1,6 @@
+dist
+.astro
+node_modules
+src/**/*.generated.*
+src/lib/contract/manifest.schema.json
+pnpm-lock.yaml

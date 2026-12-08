@@ -1,0 +1,41 @@
+---
+import "@/styles/global.css";
+import { brand } from "@/lib/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = brand.tagline } = Astro.props;
+const fullTitle = title ? `${title} | ${brand.name}` : brand.name;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="masthead__name" href="/">
+        {brand.name}
+      </a>
+      <a class="masthead__subscribe" href={brand.substack_url}>
+        Subscribe
+      </a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{brand.tagline}</p>
+      <p>All data and code behind every chart are published alongside it.</p>
+    </footer>
+  </body>
+</html>
