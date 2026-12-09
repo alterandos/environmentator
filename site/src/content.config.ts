@@ -15,4 +15,14 @@ const articles = defineCollection({
   }),
 });
 
-export const collections = { articles };
+/** Short "explanations of basic phenomena", shown as hover cards and on /explainers/. */
+const explainers = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/explainers" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string().max(320), // the hover-card text: one or two plain sentences
+    order: z.number().default(100), // position on the index page
+  }),
+});
+
+export const collections = { articles, explainers };

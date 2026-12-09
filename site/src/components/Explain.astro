@@ -1,0 +1,19 @@
+---
+/**
+ * An inline term with a hover/focus card explaining it, linking to the full explainer page.
+ * Usage in MDX: <Explain id="ppm">parts per million</Explain>
+ * Works without JavaScript: the card shows on hover and on keyboard/tap focus.
+ * Inline component: kept on one line, because any whitespace shows up as a stray space in prose.
+ * Excluded from Prettier (see .prettierignore) so it stays that way.
+ */
+import { getEntry } from "astro:content";
+
+interface Props {
+  id: string; // explainer file name, e.g. "ppm"
+}
+const entry = await getEntry("explainers", Astro.props.id);
+if (!entry) throw new Error(`No explainer "${Astro.props.id}" in src/content/explainers/`);
+const cardId = `explain-${entry.id}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class="explain"><button type="button" class="explain__term" aria-describedby={cardId}><slot /></button><span class="explain__card" role="tooltip" id={cardId}><strong class="explain__title">{entry.data.title}</strong><span class="explain__summary">{entry.data.summary}</span><a class="explain__more" href={`/explainers/${entry.id}/`}>Read the explainer →</a></span></span>

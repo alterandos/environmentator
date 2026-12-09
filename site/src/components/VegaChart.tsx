@@ -8,16 +8,32 @@ import embed from "vega-embed";
 interface Props {
   spec: object;
   label: string;
+  zoomable?: boolean;
 }
 
-export default function VegaChart({ spec, label }: Props) {
+type Spec = Record<string, unknown> & { layer?: Spec[]; params?: unknown[] };
+
+/** Scroll-to-zoom and drag-to-pan on the x-axis, on the first data layer (one view only). */
+function withZoom(spec: Spec): Spec {
+  const copy = structuredClone(spec);
+  let node = copy;
+  while (node.layer?.[0]) node = node.layer[0];
+  node.params = [
+    ...(node.params ?? []),
+    { name: "zoom_x", select: { type: "interval", encodings: ["x"] }, bind: "scales" },
+  ];
+  return copy;
+}
+
+export default function VegaChart({ spec, label, zoomable = false }: Props) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!ref.current) return;
+    const base = zoomable ? withZoom(spec as Spec) : (spec as Spec);
     // On the site the chart fills its container; the static (Substack) export keeps fixed width.
     const responsive = {
-      ...spec,
+      ...base,
       width: "container",
       autosize: { type: "fit-x", contains: "padding" },
     };
@@ -28,7 +44,7 @@ export default function VegaChart({ spec, label }: Props) {
     return () => {
       void result.then((r) => r.finalize());
     };
-  }, [spec]);
+  }, [spec, zoomable]);
 
   return <div ref={ref} role="img" aria-label={label} className="vega-chart" />;
 }

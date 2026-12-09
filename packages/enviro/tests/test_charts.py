@@ -1,9 +1,10 @@
 import json
 
 import polars as pl
+import pytest
 
-from enviro import ChartSpec, Dataset, Source
-from enviro.charts import line_series, theme_config
+from enviro import ChartSpec, Dataset, Reference, Source
+from enviro.charts import lines, range_bars, theme_config, year_axis
 from enviro.design import brand, tokens
 from enviro.publish import static_spec
 
@@ -17,24 +18,31 @@ SOURCE = Source(
     citation="Test.",
     filename="data.csv",
 )
+PAPER = Reference(
+    id="test-paper",
+    name="A paper",
+    publisher="Author (2020)",
+    homepage="https://doi.org/10.0/x",  # type: ignore[arg-type]
+    citation="Author, 2020. A paper. Journal.",
+    note="Table 1",
+)
+FRAME = pl.DataFrame({"year": [1, 2, 3, 1, 2, 3], "y": [1.0, 2, 3, 2, 3, 4], "s": list("aaabbb")})
 
 
-def _chart() -> ChartSpec:
-    frame = pl.DataFrame({"x": [1, 2, 3], "y": [1.0, 2.0, 3.0]})
-    ds = Dataset(id="d", title="D", description="D", frame=frame, sources=[SOURCE])
+def _chart(*, series: str | None = None) -> ChartSpec:
+    ds = Dataset(id="d", title="D", description="D", frame=FRAME, sources=[SOURCE, PAPER])
     return ChartSpec(
         id="c",
         title="A title",
         subtitle="A subtitle",
         alt_text="alt",
-        chart=line_series(frame, x="x", y="y", x_title="X", y_title="Y"),
+        chart=lines(FRAME, x=year_axis(), y="y", y_title="Y", series=series),
         datasets=[ds],
     )
 
 
 def test_theme_uses_token_palette() -> None:
-    config = theme_config()["config"]
-    assert config["range"]["category"] == tokens().categorical
+    assert theme_config()["config"]["range"]["category"] == tokens().categorical
 
 
 def test_interactive_spec_has_theme_but_no_title() -> None:
@@ -43,8 +51,25 @@ def test_interactive_spec_has_theme_but_no_title() -> None:
     assert spec["config"]["background"] == tokens().color["surface"]
 
 
-def test_static_spec_adds_title_and_credit() -> None:
+def test_static_spec_adds_title_and_credit_naming_every_publisher() -> None:
     spec = static_spec(_chart())
-    assert spec["title"]["text"] == "A title"
-    assert spec["title"]["subtitle"] == "A subtitle"
-    assert f"Source: Test Publisher  |  {brand().name}" in json.dumps(spec)
+    assert spec["title"] == {"text": "A title", "subtitle": "A subtitle"}
+    assert f"Source: Test Publisher · Author (2020)  |  {brand().name}" in json.dumps(
+        spec, ensure_ascii=False
+    )
+
+
+def test_series_colours_follow_given_order_not_rank() -> None:
+    layer = lines(FRAME, x=year_axis(), y="y", y_title="Y", series="s", order=["b", "a"]).to_dict()
+    scale = layer["layer"][0]["encoding"]["color"]["scale"]
+    assert scale["domain"] == ["b", "a"]
+    assert scale["range"] == tokens().categorical[:2]
+
+
+def test_range_bars_label_sits_past_the_further_end() -> None:
+    frame = pl.DataFrame({"k": ["x"], "v": [1.0], "lo": [0.5], "hi": [3.0], "label": ["1 Gt"]})
+    spec = range_bars(
+        frame, category="k", value="v", low="lo", high="hi", x_title="Gt", label="label"
+    ).to_dict()
+    data = next(iter(spec["datasets"].values()))
+    assert data[0]["_label_x"] == pytest.approx(3.0)

@@ -2,6 +2,6 @@
   "$comment": "Placeholder identity. The ONLY place the publication's name lives — Python chart credits and the site both read this file.",
   "name": "Environmentator",
   "tagline": "Environmental questions, answered with data.",
-  "url": "https://example.com",
+  "url": "https://environmentator.vercel.app/",
   "substack_url": "https://example.substack.com"
 }

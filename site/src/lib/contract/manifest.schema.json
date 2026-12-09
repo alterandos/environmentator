@@ -2,6 +2,7 @@
   "$defs": {
     "ChartRecord": {
       "additionalProperties": false,
+      "description": "One chart. Charts sharing a `group` are alternative views of one figure (site shows tabs).",
       "properties": {
         "id": {
           "title": "Id",
@@ -21,6 +22,32 @@
             }
           ],
           "title": "Subtitle"
+        },
+        "group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Group"
+        },
+        "view_label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "View Label"
+        },
+        "zoomable": {
+          "title": "Zoomable",
+          "type": "boolean"
         },
         "alt_text": {
           "title": "Alt Text",
@@ -57,6 +84,9 @@
         "id",
         "title",
         "subtitle",
+        "group",
+        "view_label",
+        "zoomable",
         "alt_text",
         "spec",
         "png",
@@ -193,9 +223,18 @@
     },
     "SourceRecord": {
       "additionalProperties": false,
+      "description": "A downloaded dataset (kind=\"dataset\") or a cited publication (kind=\"literature\").",
       "properties": {
         "id": {
           "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "dataset",
+            "literature"
+          ],
+          "title": "Kind",
           "type": "string"
         },
         "name": {
@@ -204,10 +243,6 @@
         },
         "publisher": {
           "title": "Publisher",
-          "type": "string"
-        },
-        "url": {
-          "title": "Url",
           "type": "string"
         },
         "homepage": {
@@ -222,26 +257,64 @@
           "title": "Citation",
           "type": "string"
         },
+        "url": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Url"
+        },
         "retrieved_at": {
-          "format": "date-time",
-          "title": "Retrieved At",
-          "type": "string"
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Retrieved At"
         },
         "sha256": {
-          "title": "Sha256",
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sha256"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
         }
       },
       "required": [
         "id",
+        "kind",
         "name",
         "publisher",
-        "url",
         "homepage",
         "licence",
-        "citation",
-        "retrieved_at",
-        "sha256"
+        "citation"
       ],
       "title": "SourceRecord",
       "type": "object"
@@ -250,7 +323,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": 1,
+      "const": 2,
       "title": "Schema Version",
       "type": "integer"
     },

@@ -14,7 +14,6 @@ from datetime import UTC, datetime
 from typing import Any
 
 import altair as alt
-import polars as pl
 import vl_convert as vlc
 
 from enviro import paths
@@ -30,24 +29,26 @@ from enviro.contract import (
 )
 from enviro.design import brand, tokens
 from enviro.outputs import ChartSpec, Dataset, KeyFigure
-from enviro.sources import Source
+from enviro.sources import Citable, Reference
 
 PNG_SCALE = 2
 alt.theme.enable(THEME_NAME)  # every published spec embeds the house theme
 
 
-def _source_record(src: Source) -> SourceRecord:
+def _source_record(src: Citable) -> SourceRecord:
+    common: dict[str, Any] = {
+        "id": src.id,
+        "name": src.name,
+        "publisher": src.publisher,
+        "homepage": str(src.homepage),
+        "licence": src.licence,
+        "citation": src.citation,
+    }
+    if isinstance(src, Reference):
+        return SourceRecord(kind="literature", note=src.note, **common)
     r = src.retrieval()
     return SourceRecord(
-        id=src.id,
-        name=src.name,
-        publisher=src.publisher,
-        url=str(src.url),
-        homepage=str(src.homepage),
-        licence=src.licence,
-        citation=src.citation,
-        retrieved_at=r.retrieved_at,
-        sha256=r.sha256,
+        kind="dataset", url=str(src.url), retrieved_at=r.retrieved_at, sha256=r.sha256, **common
     )
 
 
@@ -56,17 +57,40 @@ def _credit(chart: ChartSpec) -> str:
     return f"Source: {publishers}  |  {brand().name}"
 
 
+CREDIT_OFFSET_PX = 44  # below the plot area, clear of the x-axis title
+_VIEW_KEYS = ("mark", "encoding", "params", "transform")
+
+
 def static_spec(chart: ChartSpec) -> dict[str, Any]:
-    """The Substack version: same chart, plus baked-in title, subtitle and source credit."""
+    """The Substack version: same spec, plus baked-in title, subtitle and source credit.
+
+    Works on the serialised spec (not by wrapping the chart object) so interactive params are
+    carried over untouched — wrapping duplicates them and Vega rejects the result.
+    """
     t = tokens()
-    credit = (
-        alt.Chart(pl.DataFrame({"credit": [_credit(chart)]}))
-        .mark_text(align="left", baseline="top", x=0, y=0, fontSize=t.font_size["xs"])
-        .encode(text="credit:N")
-        .properties(height=12, width=t.chart["width"])
+    spec = chart.chart.to_dict()
+    if "layer" not in spec:
+        if "mark" not in spec:
+            msg = f"Chart {chart.id}: static export supports single or layered charts only"
+            raise NotImplementedError(msg)
+        spec["layer"] = [{k: spec.pop(k) for k in _VIEW_KEYS if k in spec}]
+    spec["layer"].append(
+        {
+            "data": {"values": [{"credit": _credit(chart)}]},
+            "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "top",
+                "x": 0,
+                "y": {"expr": f"height + {CREDIT_OFFSET_PX}"},
+                "fontSize": t.font_size["xs"],
+                "color": t.color["ink_secondary"],
+            },
+            "encoding": {"text": {"field": "credit", "type": "nominal"}},
+        }
     )
-    title = alt.Title(chart.title, subtitle=chart.subtitle or "")
-    return alt.vconcat(chart.chart, credit, spacing=8).properties(title=title).to_dict()
+    spec["title"] = {"text": chart.title, "subtitle": chart.subtitle or ""}
+    return spec
 
 
 def _write_dataset(ds: Dataset, out_dir: str) -> DatasetRecord:
@@ -102,6 +126,9 @@ def _write_chart(chart: ChartSpec, out_dir: str) -> ChartRecord:
         id=chart.id,
         title=chart.title,
         subtitle=chart.subtitle,
+        group=chart.group,
+        view_label=chart.view_label,
+        zoomable=chart.zoomable,
         alt_text=chart.alt_text,
         spec=f"charts/{chart.id}.vl.json",
         png=f"charts/{chart.id}.png",

@@ -37,6 +37,8 @@
    "titleColor": "#666666",
    "titleFontSize": 11,
    "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
    "symbolStrokeWidth": 2
   },
   "title": {
@@ -127,11 +129,13 @@
      "encoding": {
       "x": {
        "axis": {
-        "format": "d"
+        "format": "d",
+        "tickMinStep": 1
        },
        "field": "year",
        "scale": {
-        "nice": false
+        "nice": false,
+        "zero": false
        },
        "title": "Year",
        "type": "quantitative"
@@ -141,6 +145,9 @@
         "format": "+.1f"
        },
        "field": "anomaly_c",
+       "scale": {
+        "zero": false
+       },
        "title": "\u00b0C vs 1951-1980",
        "type": "quantitative"
       }
@@ -176,11 +183,13 @@
       ],
       "x": {
        "axis": {
-        "format": "d"
+        "format": "d",
+        "tickMinStep": 1
        },
        "field": "year",
        "scale": {
-        "nice": false
+        "nice": false,
+        "zero": false
        },
        "title": "Year",
        "type": "quantitative"
@@ -190,11 +199,14 @@
         "format": "+.1f"
        },
        "field": "anomaly_c",
+       "scale": {
+        "zero": false
+       },
        "title": "\u00b0C vs 1951-1980",
        "type": "quantitative"
       }
      },
-     "name": "view_908dd1929deb64ba_0"
+     "name": "view_c9c892aebe864aab_0"
     }
    ],
    "data": {
@@ -351,7 +363,7 @@
     "on": "pointerover"
    },
    "views": [
-    "view_908dd1929deb64ba_0"
+    "view_c9c892aebe864aab_0"
    ]
   }
  ],

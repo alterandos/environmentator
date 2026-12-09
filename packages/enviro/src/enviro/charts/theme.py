@@ -49,6 +49,8 @@ def theme_config() -> dict[str, Any]:
                 "titleColor": c["ink_secondary"],
                 "titleFontSize": fs["xs"],
                 "orient": "top",
+                "offset": 28,
+                "labelLimit": 0,
                 "symbolStrokeWidth": ch["line_width"],
             },
             "title": {

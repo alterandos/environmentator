@@ -26,9 +26,10 @@ const fullTitle = title ? `${title} | ${brand.name}` : brand.name;
       <a class="masthead__name" href="/">
         {brand.name}
       </a>
-      <a class="masthead__subscribe" href={brand.substack_url}>
-        Subscribe
-      </a>
+      <nav class="masthead__nav">
+        <a href="/explainers/">Explainers</a>
+        <a href={brand.substack_url}>Subscribe</a>
+      </nav>
     </header>
     <main>
       <slot />

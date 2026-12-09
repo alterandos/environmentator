@@ -1,0 +1,21 @@
+---
+/**
+ * A card linking to a more detailed companion article ("advanced section").
+ * Usage in MDX: <GoDeeper article="how-we-know-its-fossil-fuels" />
+ */
+import { getEntry } from "astro:content";
+
+interface Props {
+  article: string;
+  label?: string;
+}
+const entry = await getEntry("articles", Astro.props.article);
+if (!entry) throw new Error(`No article "${Astro.props.article}"`);
+const { label = "Go deeper" } = Astro.props;
+---
+
+<a class="go-deeper" href={`/articles/${entry.id}/`}>
+  <span class="go-deeper__label">{label}</span>
+  <span class="go-deeper__title">{entry.data.title} →</span>
+  <span class="go-deeper__dek">{entry.data.dek}</span>
+</a>

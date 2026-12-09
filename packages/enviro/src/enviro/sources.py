@@ -74,3 +74,25 @@ class Source(BaseModel):
 
     def retrieval(self) -> Retrieval:
         return Retrieval.model_validate_json(self.meta_path.read_text(encoding="utf-8"))
+
+
+class Reference(BaseModel):
+    """A cited publication or curated database: values we take from literature, not a download.
+
+    Use for constants and small hand-entered tables (e.g. a volcanic emission estimate, a list of
+    eruption dates). Put the exact values' location in `note` (table, page, section).
+    """
+
+    model_config = ConfigDict(frozen=True)
+
+    id: str
+    name: str
+    publisher: str
+    homepage: HttpUrl
+    citation: str
+    note: str
+    licence: str = "Cited values (facts, not reproduced text)"
+
+
+Citable = Source | Reference
+"""Anything a Dataset can cite."""

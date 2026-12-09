@@ -12,7 +12,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
-SCHEMA_VERSION: Literal[1] = 1
+SCHEMA_VERSION: Literal[2] = 2
 
 
 class _Model(BaseModel):
@@ -20,15 +20,19 @@ class _Model(BaseModel):
 
 
 class SourceRecord(_Model):
+    """A downloaded dataset (kind="dataset") or a cited publication (kind="literature")."""
+
     id: str
+    kind: Literal["dataset", "literature"]
     name: str
     publisher: str
-    url: str
     homepage: str
     licence: str
     citation: str
-    retrieved_at: datetime
-    sha256: str
+    url: str | None = None
+    retrieved_at: datetime | None = None
+    sha256: str | None = None
+    note: str | None = None
 
 
 class ColumnRecord(_Model):
@@ -48,9 +52,14 @@ class DatasetRecord(_Model):
 
 
 class ChartRecord(_Model):
+    """One chart. Charts sharing a `group` are alternative views of one figure (site shows tabs)."""
+
     id: str
     title: str
     subtitle: str | None
+    group: str | None
+    view_label: str | None
+    zoomable: bool
     alt_text: str
     spec: str
     png: str
@@ -71,7 +80,7 @@ class KeyFigureRecord(_Model):
 
 
 class Manifest(_Model):
-    schema_version: Literal[1]
+    schema_version: Literal[2]
     slug: str
     title: str
     summary: str

@@ -41,6 +41,8 @@ pnpm build
    - a data source's URL, licence, citation → `packages/enviro/src/enviro/catalogue.py`
    - the Python→site data shape → `packages/enviro/src/enviro/contract.py`
    - a number quoted in an article → a `KeyFigure` in the investigation (use `<Num of=…>`)
+   - a value taken from a paper → a `Reference` in `catalogue.py`
+   - an explanation of a basic concept → `site/src/content/explainers/` (use `<Explain id=…>`)
    - filesystem paths → `packages/enviro/src/enviro/paths.py`
 2. **Generated files are never hand-edited.** `site/src/styles/tokens.generated.css` and
    `site/src/lib/contract/manifest.schema.json` come from `uv run enviro generate`; tests fail if
@@ -75,8 +77,10 @@ generating, **open the PNG and look at it** for collisions and clipping.
 
 ## Articles
 
-MDX in `site/src/content/articles/`. Use `<Figure chart="slug/id" />`, `<Num of="slug/id" />`,
-`<StatRow of={[…]} />`, `<Myth claim="…" verdict="False">…</Myth>`. New article components go in
+MDX in `site/src/content/articles/`. Use `<Figure chart="slug/id-or-group" />`,
+`<Num of="slug/id" />`, `<Explain id="…">term</Explain>`, `<StatRow of={[…]} />`,
+`<Myth claim="…" verdict="False">…</Myth>`, `<GoDeeper article="…" />`. **Never start a line
+with `<Num>` or `<Explain>`**: MDX splits the paragraph there. Prettier doesn't touch MDX. New article components go in
 `site/src/components/` and get exported from `components/mdx.ts`.
 
 ## Decisions

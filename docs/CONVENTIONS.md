@@ -33,6 +33,10 @@ Enforced by tooling where possible (ruff, pyright, ESLint, Prettier, tests). The
   problems in code so they're reproducible.
 - Prefer primary sources (agencies, peer-reviewed datasets) over aggregators.
 - Record methodological choices and caveats in the investigation README as you make them.
+- A value taken from a paper (not downloaded) is a `Reference` in `catalogue.py`. Its `note`
+  says exactly which numbers are used. Put it in the `sources` of the `Dataset` that uses it.
+- Parsing a format used by more than one source goes in `enviro/readers.py` (tested in
+  `tests/test_readers.py`). Parsing specific to one investigation stays in its `analysis.py`.
 
 ## Charts
 
@@ -53,8 +57,13 @@ Based on the dataviz method this project adopted. Colour comes last.
    figure automatically.
 7. **Titles state the finding** ("Every year since 2012 has been hotter than 1998"), not the
    topic ("Global temperature"). Compute any number in a title from the data.
-8. **Look at the PNG** after every change. The checks above don't catch collisions.
-9. Changing chart colours in `tokens.json` means re-validating them for colour-vision deficiency
+8. **Several views of one figure** (e.g. linear vs log time): give each `ChartSpec` the same
+   `group` plus a `view_label`, and the site shows them as tabs. Set `zoomable=True` on long
+   time series. Don't add Vega selection params yourself, because the site injects zoom.
+9. **Event markers** (eruptions, policy dates): `event_markers()`, in `chart.context` grey,
+   labelled in ink. They are context, not data.
+10. **Look at the PNG** after every change. The checks above don't catch collisions.
+11. Changing chart colours in `tokens.json` means re-validating them for colour-vision deficiency
    (dataviz skill's `validate_palette.js`).
 
 ## Site
@@ -73,6 +82,14 @@ Based on the dataviz method this project adopted. Colour comes last.
 - Lead with the answer, then the evidence, then the caveats.
 - When refuting a claim, state it fairly in its strongest form first.
 - Every factual number comes from `<Num>` or a figure. No hand-typed statistics.
+- A term a general reader may not know gets `<Explain id="…">` the first time it appears. Add
+  the explainer to `src/content/explainers/` if it doesn't exist yet. Keep the `summary` to two
+  or three sentences.
+- Main articles stay simple. Detailed evidence goes in a companion article, linked with
+  `<GoDeeper article="…" />`.
+- **Inline components (`<Num>`, `<Explain>`) never start a line.** MDX treats a line-initial
+  component as a block and splits the paragraph. MDX files and the inline components are in
+  `site/.prettierignore`, because Prettier reflows them into exactly that shape.
 
 ## Git
 

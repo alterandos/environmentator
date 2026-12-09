@@ -230,3 +230,128 @@ main {
   letter-spacing: 0.08em;
   color: var(--color-ink-secondary);
 }
+
+/* Masthead nav */
+.masthead__nav {
+  display: flex;
+  gap: var(--space-6);
+}
+.masthead__nav a {
+  color: var(--color-ink-secondary);
+  text-decoration: none;
+}
+.masthead__nav a:hover {
+  color: var(--color-ink);
+}
+
+/* Chart view tabs + zoom hint */
+.chart-views__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+.chart-views__tab {
+  font: inherit;
+  font-size: var(--font-size-sm);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--color-gridline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-secondary);
+  cursor: pointer;
+}
+.chart-views__tab[aria-selected="true"] {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.chart-views__hint {
+  margin: var(--space-1) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-ink-secondary);
+}
+
+/* Explain: inline term with a hover / focus card */
+.explain {
+  position: relative;
+  display: inline;
+}
+.explain__term {
+  display: inline;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: help;
+  text-decoration: underline dotted var(--color-ink-secondary);
+  text-underline-offset: 0.2em;
+}
+.explain__card {
+  display: none;
+  position: absolute;
+  z-index: 10;
+  left: 0;
+  top: 100%;
+  width: min(calc(var(--space-16) * 5), 80vw);
+  margin-top: var(--space-1);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 var(--space-1) var(--space-6) var(--color-border);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  text-align: left;
+}
+.explain:hover .explain__card,
+.explain:focus-within .explain__card {
+  display: block;
+}
+.explain__title,
+.explain__summary,
+.explain__more {
+  display: block;
+}
+.explain__summary {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--color-ink-secondary);
+}
+
+/* Go deeper: link card to a companion article */
+.go-deeper {
+  display: block;
+  margin-block: var(--space-12);
+  padding: var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: var(--space-1) solid var(--color-link);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+.go-deeper:hover .go-deeper__title {
+  text-decoration: underline;
+}
+.go-deeper__label {
+  display: block;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-ink-secondary);
+}
+.go-deeper__title {
+  display: block;
+  margin: var(--space-1) 0;
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  color: var(--color-link);
+}
+.go-deeper__dek {
+  display: block;
+  color: var(--color-ink-secondary);
+}
+.sources__note {
+  font-style: italic;
+}

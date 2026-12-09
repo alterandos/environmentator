@@ -1,20 +1,22 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "slug": "global-temperature",
   "title": "Did global warming stop in 1998?",
   "summary": "1998 was a record-breaking El Niño year, so it was used to claim warming had stopped. NASA's record shows it is now nowhere near the top: every year since 2012 has been hotter.",
-  "generated_at": "2026-12-08T21:49:08.169625Z",
+  "generated_at": "2026-12-09T08:52:58.859129Z",
   "sources": [
     {
       "id": "nasa-gistemp-v4-global",
+      "kind": "dataset",
       "name": "GISTEMP v4 Global Land-Ocean Temperature Index",
       "publisher": "NASA GISS",
-      "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
       "homepage": "https://data.giss.nasa.gov/gistemp/",
       "licence": "Public domain (US Government work)",
       "citation": "GISTEMP Team, 2026: GISS Surface Temperature Analysis (GISTEMP), version 4. NASA Goddard Institute for Space Studies. Lenssen, N., et al., 2019: Improvements in the GISTEMP uncertainty model. J. Geophys. Res. Atmos., 124, no. 12, 6307-6326.",
+      "url": "https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv",
       "retrieved_at": "2026-12-08T00:36:47.178701Z",
-      "sha256": "a7b1939db2e7e484c798e925e0f07f8184356c52ac0e7ce264adcd0f25e81253"
+      "sha256": "a7b1939db2e7e484c798e925e0f07f8184356c52ac0e7ce264adcd0f25e81253",
+      "note": null
     }
   ],
   "datasets": [
@@ -46,6 +48,9 @@
       "id": "since-1998",
       "title": "Every year since 2012 has been hotter than 1998",
       "subtitle": "Global surface temperature, °C above the 1951-1980 average",
+      "group": null,
+      "view_label": null,
+      "zoomable": true,
       "alt_text": "Line chart of global temperature anomaly from 1880 to 2025. A horizontal line marks the 1998 value of +0.61°C; the line rises well above it, reaching +1.19°C in 2025.",
       "spec": "charts/since-1998.vl.json",
       "png": "charts/since-1998.png",

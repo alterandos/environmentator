@@ -57,8 +57,15 @@ breaks the site's type-check rather than its pages.
 ### Provenance
 
 Every `Source` records its publisher, licence and citation. Every fetch records a retrieval time,
-URL and SHA-256 beside the cached file. Both flow into the manifest and appear under every
-figure.
+URL and SHA-256 beside the cached file. Values taken from papers are `Reference`s with the same
+citation fields and a note naming the values used (ADR 0007). All of it flows into the manifest
+and appears under every figure.
+
+### Figures with views, and explainers
+
+A figure can group several charts as tabs (e.g. 800k years / 2,000 years / log scale). Long
+time series are zoomable on the site. Basic concepts live once in the `explainers` content
+collection and appear as hover cards in articles (ADR 0007).
 
 ## Tech stack
 
@@ -71,13 +78,13 @@ figure.
 | Site | Astro 6, MDX, React islands (charts only), TypeScript strictest |
 | Site quality | astro check, ESLint (typescript-eslint strict), Prettier |
 | CI | GitHub Actions: Python checks, site check and build |
-| Hosting | Static. Cloudflare Pages / Netlify / Vercel (not yet chosen) |
+| Hosting | Vercel (static build, Root Directory `site`), environmentator.vercel.app |
 
 ## Planned, not built
 
 - **Scheduled refresh**: a GitHub Actions cron runs `enviro run --all --refresh` and opens a PR
   when published data changes.
-- **Hosting + deploy** once a name and domain exist.
+- **Custom domain** once the name is final.
 - **Dark mode**: tokens are light-only today. Adding it means dark token values plus a
   dark-validated chart palette (see the dataviz rules in CONVENTIONS).
 - **Larger datasets** (e.g. household spending microdata, input–output models): may need Parquet

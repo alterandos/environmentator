@@ -4,3 +4,8 @@ node_modules
 src/**/*.generated.*
 src/lib/contract/manifest.schema.json
 pnpm-lock.yaml
+# Inline prose components: Prettier would add whitespace that renders as stray spaces
+src/components/Num.astro
+src/components/Explain.astro
+# MDX articles: Prettier splits paragraphs around inline components (<Num>, <Explain>)
+src/content/**/*.mdx

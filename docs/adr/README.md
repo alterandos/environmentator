@@ -11,3 +11,4 @@ new ADR that supersedes the old one, and mark the old one "Superseded by NNNN".
 | [0004](0004-published-bundle-contract.md) | The published bundle is the contract; commit it, not raw data | Accepted |
 | [0005](0005-astro-site.md) | Astro + MDX + React islands for the site | Accepted |
 | [0006](0006-ai-authored-code-tooling-enforced.md) | AI writes the code, so conventions are tooling-enforced | Accepted |
+| [0007](0007-cited-references-view-groups-explainers.md) | Cited references, chart view groups, explainers (contract v2) | Accepted |

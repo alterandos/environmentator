@@ -15,7 +15,7 @@ import polars as pl
 
 from enviro import ChartSpec, Dataset, Investigation, Source
 from enviro.catalogue import GISTEMP_GLOBAL
-from enviro.charts import highlight_points, labelled_rule, line_series
+from enviro.charts import highlight_points, labelled_rule, lines, year_axis
 from enviro.outputs import KeyFigure
 
 MYTH_YEAR = 1998
@@ -101,11 +101,10 @@ class GlobalTemperature(Investigation):
             return row.with_columns(label=pl.lit(f"{year}: {value:+.2f}°C"))
 
         chart = alt.layer(
-            line_series(
+            lines(
                 frame,
-                x="year",
+                x=year_axis(),
                 y="anomaly_c",
-                x_title="Year",
                 y_title=f"°C vs {BASELINE}",
                 y_format="+.1f",
             ),
@@ -134,6 +133,7 @@ class GlobalTemperature(Investigation):
                 ),
                 chart=chart,
                 datasets=[ds],
+                zoomable=True,
             )
         ]
 

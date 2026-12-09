@@ -1,37 +1,44 @@
 ---
 /**
- * A published chart: HTML title + subtitle, interactive plot, sources, data table, downloads.
- * Usage in MDX: <Figure chart="global-temperature/since-1998" />
+ * A published figure: HTML title, interactive chart (with view tabs if the figure has several
+ * views), sources, downloads and data tables.
+ * Usage in MDX: <Figure chart="global-temperature/since-1998" />  or a view group id.
  */
-import { getChart } from "@/lib/published";
+import { getFigure } from "@/lib/published";
+import ChartViews from "./ChartViews";
 import DataTable from "./DataTable.astro";
 import Sources from "./Sources.astro";
-import VegaChart from "./VegaChart";
 
 interface Props {
-  chart: string; // "slug/chart-id"
+  chart: string; // "slug/chart-id" or "slug/group-id"
 }
-const { chart, spec, pngUrl, sources, datasets } = getChart(Astro.props.chart);
+const { id, title, views, sources, datasets } = getFigure(Astro.props.chart);
 const [slug] = Astro.props.chart.split("/");
+const fallback = views[0];
 ---
 
-<figure class="figure" id={`fig-${chart.id}`}>
-  <header>
-    <h3 class="figure__title">{chart.title}</h3>
-    {chart.subtitle && <p class="figure__subtitle">{chart.subtitle}</p>}
-  </header>
+<figure class="figure" id={`fig-${id}`}>
+  <h3 class="figure__title">{title}</h3>
   <div class="figure__plot">
-    <VegaChart client:visible spec={spec} label={chart.alt_text} />
-    <noscript>
-      <img src={pngUrl} alt={chart.alt_text} />
-    </noscript>
+    <ChartViews client:visible figureId={`fig-${id}`} views={views} />
+    {fallback && (
+      <noscript>
+        <img src={fallback.pngUrl} alt={fallback.altText} />
+      </noscript>
+    )}
   </div>
   <figcaption>
     <Sources sources={sources} />
     <p class="figure__downloads">
-      <a href={pngUrl} download>
-        Download image
-      </a>
+      Download image{views.length > 1 && "s"}:{" "}
+      {views.map((v, i) => (
+        <>
+          {i > 0 && " · "}
+          <a href={v.pngUrl} download>
+            {views.length > 1 ? v.label : "PNG"}
+          </a>
+        </>
+      ))}
     </p>
     {datasets.map(({ dataset }) => (
       <DataTable dataset={`${slug}/${dataset.id}`} />

@@ -6,7 +6,7 @@ import pandera.polars as pa
 import polars as pl
 from altair.typing import ChartType
 
-from enviro.sources import Source
+from enviro.sources import Citable
 
 
 @dataclass(frozen=True)
@@ -17,7 +17,7 @@ class Dataset:
     title: str
     description: str
     frame: pl.DataFrame
-    sources: list[Source]
+    sources: list[Citable]
     schema: type[pa.DataFrameModel] | None = None
     column_descriptions: dict[str, str] = field(default_factory=dict)
 
@@ -43,7 +43,7 @@ class KeyFigure:
 
     @property
     def display(self) -> str:
-        sep = "" if not self.unit or self.unit[0] in "%°" else " "
+        sep = "" if not self.unit or self.unit[0] in "%°×‰" else " "
         return f"{format(self.value, self.fmt)}{sep}{self.unit}"
 
 
@@ -53,6 +53,10 @@ class ChartSpec:
 
     Leave title/subtitle OFF the Altair chart itself: the site renders them as HTML, and the
     static export adds them (plus a source credit) automatically.
+
+    Alternative views of one figure (e.g. different time spans) share a `group` id and each set a
+    short `view_label`; the site shows them as tabs. `zoomable` charts get x-axis scroll-zoom and
+    drag-to-pan on the site (added at render time; the static export is unaffected).
     """
 
     id: str
@@ -61,10 +65,13 @@ class ChartSpec:
     chart: ChartType
     datasets: list[Dataset]
     subtitle: str | None = None
+    group: str | None = None
+    view_label: str | None = None
+    zoomable: bool = False
 
     @property
-    def sources(self) -> list[Source]:
-        seen: dict[str, Source] = {}
+    def sources(self) -> list[Citable]:
+        seen: dict[str, Citable] = {}
         for ds in self.datasets:
             for src in ds.sources:
                 seen.setdefault(src.id, src)

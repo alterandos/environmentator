@@ -46,19 +46,31 @@ export function getManifest(slug: string): Manifest {
   return required(manifests[fileKey(slug, "manifest.json")], `manifest for "${slug}"`);
 }
 
-export function getChart(ref: string) {
+/**
+ * A figure: one chart, or every chart in a view group (alternative views shown as tabs).
+ * `ref` is "slug/chart-id" or "slug/group-id".
+ */
+export function getFigure(ref: string) {
   const [slug, id] = parseRef(ref);
   const manifest = getManifest(slug);
-  const chart = required(
-    manifest.charts.find((c) => c.id === id),
-    `chart ${ref}`,
-  );
+  const charts = manifest.charts.filter((c) => c.group === id || c.id === id);
+  const first = required(charts[0], `chart or chart group ${ref}`);
+  const sourceIds = new Set(charts.flatMap((c) => c.source_ids));
+  const datasetIds = [...new Set(charts.flatMap((c) => c.dataset_ids))];
   return {
-    chart,
-    spec: required(specs[fileKey(slug, chart.spec)], `spec ${chart.spec}`),
-    pngUrl: required(assetUrls[fileKey(slug, chart.png)], `png ${chart.png}`),
-    sources: manifest.sources.filter((s) => chart.source_ids.includes(s.id)),
-    datasets: chart.dataset_ids.map((d) => getDataset(`${slug}/${d}`)),
+    id,
+    title: first.title,
+    views: charts.map((chart) => ({
+      id: chart.id,
+      label: chart.view_label ?? chart.title,
+      subtitle: chart.subtitle,
+      altText: chart.alt_text,
+      zoomable: chart.zoomable,
+      spec: required(specs[fileKey(slug, chart.spec)], `spec ${chart.spec}`),
+      pngUrl: required(assetUrls[fileKey(slug, chart.png)], `png ${chart.png}`),
+    })),
+    sources: manifest.sources.filter((s) => sourceIds.has(s.id)),
+    datasets: datasetIds.map((d) => getDataset(`${slug}/${d}`)),
   };
 }
 
