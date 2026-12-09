@@ -42,3 +42,13 @@ def test_budget_converts_emissions_to_ppm() -> None:
     out = an.budget(emissions, MLO_ANNUAL)
     assert out["emitted_ppm"].to_list() == pytest.approx([2.0, 2.0])
     assert out["observed_rise_ppm"].to_list() == pytest.approx([1.0, 1.5])
+
+
+def test_humans_vs_volcanoes_averages_recent_years() -> None:
+    emissions = pl.DataFrame(
+        {"year": list(range(2000, 2024)), "total_gt": [float(y - 1990) for y in range(2000, 2024)]}
+    )
+    out = an.humans_vs_volcanoes(emissions, years=10)
+    assert out["period"][0] == "2014–2023 average"
+    assert out["gt_co2"][0] == pytest.approx(sum(range(24, 34)) / 10)
+    assert out["gt_co2"][1] == an.VOLCANIC_GT[1]

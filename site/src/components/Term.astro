@@ -1,0 +1,19 @@
+---
+/**
+ * An inline glossary term: a hover/focus card with a one- or two-sentence definition.
+ * For concepts that need a proper explanation, use <Explain> (links to a full explainer page).
+ * Usage in MDX: <Term id="mauna-loa">Mauna Loa</Term>
+ * Inline component: kept on one line, because any whitespace shows up as a stray space in prose.
+ * Excluded from Prettier (see .prettierignore) so it stays that way. Shares Explain's styles.
+ */
+import { getEntry } from "astro:content";
+
+interface Props {
+  id: string; // key in src/content/glossary.yaml
+}
+const entry = await getEntry("glossary", Astro.props.id);
+if (!entry) throw new Error(`No glossary term "${Astro.props.id}" in src/content/glossary.yaml`);
+const cardId = `term-${entry.id}-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<span class="explain"><button type="button" class="explain__term" aria-describedby={cardId}><slot /></button><span class="explain__card" role="tooltip" id={cardId}><strong class="explain__title">{entry.data.term}</strong><span class="explain__summary">{entry.data.definition}</span><a class="explain__more" href={`/glossary/#${entry.id}`}>Glossary →</a></span></span>

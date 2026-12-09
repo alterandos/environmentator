@@ -1,5 +1,5 @@
 import { defineCollection } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const articles = defineCollection({
@@ -25,4 +25,17 @@ const explainers = defineCollection({
   }),
 });
 
-export const collections = { articles, explainers };
+/**
+ * Glossary: simple terms (places, names, everyday words) that need a sentence or two, not a page.
+ * Shown as hover cards by <Term> and listed on /glossary/. Concepts that need a proper
+ * explanation are explainers instead.
+ */
+const glossary = defineCollection({
+  loader: file("./src/content/glossary.yaml"),
+  schema: z.object({
+    term: z.string(),
+    definition: z.string().max(400),
+  }),
+});
+
+export const collections = { articles, explainers, glossary };

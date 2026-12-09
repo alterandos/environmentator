@@ -1,0 +1,22 @@
+# Glossary: short definitions of simple terms (places, names, everyday science words).
+# One or two plain sentences each; shown as a hover card by <Term id="…"> and listed on
+# /glossary/. Anything that needs more than that is an explainer (src/content/explainers/).
+mauna-loa:
+  term: Mauna Loa
+  definition: >-
+    A volcano on Hawaii's Big Island. The observatory on its upper slope has measured CO₂
+    continuously since 1958, the longest direct record in the world. It sits high above the
+    clouds, far from cities, so it samples well-mixed air from across the Pacific. Readings
+    affected by the volcano itself are flagged and removed.
+ice-age:
+  term: Ice age
+  definition: >-
+    A long cold period when ice sheets cover much of North America and northern Europe. For the
+    last 800,000 years, ice ages have come and gone in cycles of roughly 100,000 years, with
+    shorter warm spells, like today's, in between.
+el-nino:
+  term: El Niño
+  definition: >-
+    A natural warming of the surface of the tropical Pacific that recurs every two to seven
+    years. It shifts weather around the world for a year or so, often bringing drought to
+    tropical forests.

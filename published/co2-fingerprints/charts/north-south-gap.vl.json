@@ -152,6 +152,9 @@
     "x": {
      "axis": {
       "format": ".0f",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
       "tickMinStep": 1
      },
      "field": "fossil_gt",

@@ -1,3 +1,3 @@
-source,gt_co2,low_gt_co2,high_gt_co2
-"Humans (2023): fossil fuels, cement, land clearing",41.41648000000001,41.41648000000001,41.41648000000001
-"All volcanoes on Earth, on land and undersea",0.26,0.13,0.44
+source,period,gt_co2,low_gt_co2,high_gt_co2
+"Humans: fossil fuels, cement, land clearing",2014–2023 average,40.4654149,40.4654149,40.4654149
+"All volcanoes on Earth, on land and undersea",Long-term average,0.26,0.13,0.44

@@ -11,6 +11,7 @@ from enviro.charts.marks import (
     lines,
     range_bars,
     scatter,
+    split_axis,
     year_axis,
 )
 from enviro.charts.theme import THEME_NAME, theme_config
@@ -24,6 +25,7 @@ __all__ = [
     "lines",
     "range_bars",
     "scatter",
+    "split_axis",
     "theme_config",
     "year_axis",
 ]

@@ -1,6 +1,6 @@
 ---
 title: "Why CO₂ readings differ between stations"
-summary: "Stations from the Arctic to the South Pole all show the same rise. They differ in their yearly zig-zag: large in the north, where forests breathe in during summer and out in winter, and tiny at the South Pole, far from any land."
+summary: "Stations from the Arctic to the South Pole all show the same rise. They differ in how much CO₂ rises and falls through the year: a lot in the north, where forests breathe in during summer and out in winter, and tiny at the South Pole, far from any land."
 order: 20
 ---
 
@@ -9,7 +9,7 @@ above the local weather and far from cities and forests. The air there is well m
 represents the wider atmosphere. Charles David Keeling started measuring there in 1958, which
 makes it the longest continuous direct record.
 
-**The zig-zag is the planet breathing.** In the northern summer, forests and crops grow and pull
+**The yearly rise and fall is the planet breathing.** In the northern summer, forests and crops grow and pull
 CO₂ out of the air. In winter, leaves fall and rot and the CO₂ comes back. Most of the world's
 land, and so most plants, is in the Northern Hemisphere. That's why the cycle is about 15–20 ppm
 from peak to trough in Alaska, about 6 ppm at Mauna Loa and around 1 ppm at the South Pole,

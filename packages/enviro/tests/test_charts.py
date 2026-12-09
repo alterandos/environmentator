@@ -1,10 +1,11 @@
 import json
+from typing import Any, cast
 
 import polars as pl
 import pytest
 
 from enviro import ChartSpec, Dataset, Reference, Source
-from enviro.charts import lines, range_bars, theme_config, year_axis
+from enviro.charts import lines, range_bars, split_axis, theme_config, year_axis
 from enviro.design import brand, tokens
 from enviro.publish import static_spec
 
@@ -73,3 +74,31 @@ def test_range_bars_label_sits_past_the_further_end() -> None:
     ).to_dict()
     data = next(iter(spec["datasets"].values()))
     assert data[0]["_label_x"] == pytest.approx(3.0)
+
+
+def test_range_bars_skip_ranges_too_narrow_to_see() -> None:
+    frame = pl.DataFrame(
+        {"k": ["big", "small"], "v": [40.0, 0.26], "lo": [40.0, 0.13], "hi": [40.0, 0.44]}
+    ).with_columns(label=pl.col("k"))
+    spec = range_bars(
+        frame, category="k", value="v", low="lo", high="hi", x_title="Gt", label="label"
+    ).to_dict()
+    assert not any(layer["mark"]["type"] == "rule" for layer in spec["layer"])
+
+
+def test_split_axis_maps_two_sections_with_a_gap() -> None:
+    axis, overlay = split_axis(
+        "year",
+        start=-800_000,
+        split=1850,
+        end=2025,
+        ticks=[1900],
+        label_expr="datum.value",
+        left_title="Long ago",
+        right_title="Year",
+    )
+    encoding = cast("dict[str, Any]", axis.encoding().to_dict())
+    scale = encoding["scale"]
+    assert scale["domain"] == [-800_000, 1849, 1850, 2025]
+    assert len(scale["range"]) == 4
+    assert len(overlay.to_dict()["layer"]) == 3

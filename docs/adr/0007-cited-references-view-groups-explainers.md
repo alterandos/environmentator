@@ -24,6 +24,8 @@ The CO₂ investigations needed three things the pilot didn't:
   ≤320-character `summary`). `<Explain id="…">term</Explain>` shows the summary in a hover or
   focus card that links to the full page at `/explainers/<id>/`. `<GoDeeper article="…">`
   links an article to its advanced companion.
+- A **glossary** (`src/content/glossary.yaml`, `<Term>`) sits below explainers for simple terms
+  that need a sentence or two, not a page. Added 2026-12-09.
 - `SCHEMA_VERSION` goes from 1 to 2.
 
 ## Consequences

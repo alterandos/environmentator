@@ -152,37 +152,18 @@
      }
     ],
     "x": {
+     "axis": {
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      }
+     },
      "field": "gt_co2",
      "title": "Billion tonnes of CO\u2082 per year",
      "type": "quantitative"
     },
     "y": {
      "axis": {
-      "labelLimit": 320
-     },
-     "field": "source",
-     "sort": null,
-     "title": null,
-     "type": "nominal"
-    }
-   }
-  },
-  {
-   "mark": {
-    "type": "rule",
-    "color": "#191919",
-    "strokeWidth": 1.5
-   },
-   "encoding": {
-    "x": {
-     "field": "low_gt_co2",
-     "type": "quantitative"
-    },
-    "x2": {
-     "field": "high_gt_co2"
-    },
-    "y": {
-     "axis": {
+      "labelExpr": "split(datum.label, '\\n')",
       "labelLimit": 320
      },
      "field": "source",
@@ -210,6 +191,7 @@
     },
     "y": {
      "axis": {
+      "labelExpr": "split(datum.label, '\\n')",
       "labelLimit": 320
      },
      "field": "source",
@@ -221,22 +203,24 @@
   }
  ],
  "data": {
-  "name": "data-4485d6196e582f753add6e0eede620f5"
+  "name": "data-fab857dafb9b9747d31c09d2d5505751"
  },
  "height": 120.0,
  "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
  "datasets": {
-  "data-4485d6196e582f753add6e0eede620f5": [
+  "data-fab857dafb9b9747d31c09d2d5505751": [
    {
-    "source": "Humans (2023): fossil fuels, cement, land clearing",
-    "gt_co2": 41.41648000000001,
-    "low_gt_co2": 41.41648000000001,
-    "high_gt_co2": 41.41648000000001,
-    "label": "41.4 billion tonnes",
-    "_label_x": 41.41648000000001
+    "source": "Humans: fossil fuels, cement, land clearing\n(2014\u20132023 average)",
+    "period": "2014\u20132023 average",
+    "gt_co2": 40.4654149,
+    "low_gt_co2": 40.4654149,
+    "high_gt_co2": 40.4654149,
+    "label": "40.5 billion tonnes",
+    "_label_x": 40.4654149
    },
    {
-    "source": "All volcanoes on Earth, on land and undersea",
+    "source": "All volcanoes on Earth, on land and undersea\n(long-term average)",
+    "period": "Long-term average",
     "gt_co2": 0.26,
     "low_gt_co2": 0.13,
     "high_gt_co2": 0.44,

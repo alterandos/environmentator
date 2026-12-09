@@ -10,6 +10,9 @@ import polars as pl
 GT_CO2_PER_PPM = 2.124 * 3.664
 ICE_CORE_PRESENT = 1950  # "before present" in ice-core dating means before 1950
 PREINDUSTRIAL = (1700, 1800)
+RECENT_YEARS = 10  # averaging window for "per year" comparisons; single years are noisy
+# Global volcanic CO2, Gt per year: (low, preferred, high). Gerlach 2011, a long-term average.
+VOLCANIC_GT = (0.13, 0.26, 0.44)
 
 ICE = "Ice cores (Antarctica)"
 DIRECT = "Direct measurement (Mauna Loa)"
@@ -121,4 +124,25 @@ def decade_means(budget_frame: pl.DataFrame, years: int = 10) -> tuple[int, int,
         int(recent["year"].max()),  # type: ignore[arg-type]
         float(recent["emitted_ppm"].mean()),  # type: ignore[arg-type]
         float(recent["observed_rise_ppm"].mean()),  # type: ignore[arg-type]
+    )
+
+
+def humans_vs_volcanoes(emissions: pl.DataFrame, years: int = RECENT_YEARS) -> pl.DataFrame:
+    """Average yearly human emissions over the last `years` years vs the long-term volcanic
+    estimate. Both are yearly averages, so one unusual year on either side can't drive it."""
+    recent = emissions.sort("year").tail(years)
+    first, last = int(recent["year"].min()), int(recent["year"].max())  # type: ignore[arg-type]
+    human = float(recent["total_gt"].mean())  # type: ignore[arg-type]
+    low, mid, high = VOLCANIC_GT
+    return pl.DataFrame(
+        {
+            "source": [
+                "Humans: fossil fuels, cement, land clearing",
+                "All volcanoes on Earth, on land and undersea",
+            ],
+            "period": [f"{first}–{last} average", "Long-term average"],
+            "gt_co2": [human, mid],
+            "low_gt_co2": [human, low],
+            "high_gt_co2": [human, high],
+        }
     )

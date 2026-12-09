@@ -1,6 +1,7 @@
 /**
  * One figure with one or more views (e.g. "800,000 years" / "Last 2,000 years"). Shows tabs
- * when there is more than one view, the active view's subtitle, and a zoom hint if zoomable.
+ * when there is more than one view, the active view's subtitle, and, if zoomable, a reset
+ * button and zoom hint.
  */
 import { useState } from "react";
 import VegaChart from "./VegaChart";
@@ -16,6 +17,7 @@ export interface View {
 
 export default function ChartViews({ views, figureId }: { views: View[]; figureId: string }) {
   const [active, setActive] = useState(0);
+  const [resets, setResets] = useState(0); // bumping this remounts the chart at its original view
   const view = views[active] ?? views[0];
   if (!view) return null;
 
@@ -45,11 +47,23 @@ export default function ChartViews({ views, figureId }: { views: View[]; figureI
         aria-labelledby={views.length > 1 ? `${figureId}-tab-${view.id}` : undefined}
       >
         {view.subtitle && <p className="figure__subtitle">{view.subtitle}</p>}
-        <VegaChart key={view.id} spec={view.spec} label={view.altText} zoomable={view.zoomable} />
+        <VegaChart
+          key={`${view.id}-${String(resets)}`}
+          spec={view.spec}
+          label={view.altText}
+          zoomable={view.zoomable}
+        />
         {view.zoomable && (
-          <p className="chart-views__hint">
-            Scroll or pinch to zoom, drag to pan, double-click to reset.
-          </p>
+          <div className="chart-views__controls">
+            <button
+              type="button"
+              className="chart-views__reset"
+              onClick={() => setResets((n) => n + 1)}
+            >
+              Reset view
+            </button>
+            <p className="chart-views__hint">Scroll or pinch to zoom, drag to pan.</p>
+          </div>
         )}
       </div>
     </div>

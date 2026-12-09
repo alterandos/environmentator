@@ -59,9 +59,14 @@ Based on the dataviz method this project adopted. Colour comes last.
    topic ("Global temperature"). Compute any number in a title from the data.
 8. **Several views of one figure** (e.g. linear vs log time): give each `ChartSpec` the same
    `group` plus a `view_label`, and the site shows them as tabs. Set `zoomable=True` on long
-   time series. Don't add Vega selection params yourself, because the site injects zoom.
+   time series (the site adds zoom and a "Reset view" button). Don't add Vega selection params
+   yourself, because the site injects zoom.
+   For a very long past plus a short recent period, use `split_axis()` (two linear sections
+   with a marked break), not a log time axis: readers misjudge rates on log time.
 9. **Event markers** (eruptions, policy dates): `event_markers()`, in `chart.context` grey,
-   labelled in ink. They are context, not data.
+   labelled in ink, given the same `XAxis` as the data. They are context, not data.
+   Comparisons of yearly amounts compare like with like: averages on both sides (state the
+   period), never one year against a long-term average.
 10. **Look at the PNG** after every change. The checks above don't catch collisions.
 11. Changing chart colours in `tokens.json` means re-validating them for colour-vision deficiency
    (dataviz skill's `validate_palette.js`).
@@ -82,12 +87,19 @@ Based on the dataviz method this project adopted. Colour comes last.
 - Lead with the answer, then the evidence, then the caveats.
 - When refuting a claim, state it fairly in its strongest form first.
 - Every factual number comes from `<Num>` or a figure. No hand-typed statistics.
-- A term a general reader may not know gets `<Explain id="…">` the first time it appears. Add
-  the explainer to `src/content/explainers/` if it doesn't exist yet. Keep the `summary` to two
-  or three sentences.
+- A term a general reader may not know gets a hover card the first time it appears. Two tiers:
+  - **Glossary term** (`<Term id="…">`, `src/content/glossary.yaml`): a simple thing that one or
+    two sentences settle (a place, a name, an everyday science word: Mauna Loa, ice age, El Niño).
+    No page of its own; all are listed on `/glossary/`.
+  - **Explainer** (`<Explain id="…">`, `src/content/explainers/`): a concept that needs a proper
+    explanation (isotopes, the carbon cycle, ppm). Its own page; the card is the `summary`.
+  If a glossary definition needs a third sentence, it's an explainer.
+- Write for adults. Plain words, not childish ones ("rises and falls", not "zig-zags"), and no
+  smug or promotional phrasing ("here's the clincher", "settles it", "rounding error"). Let the
+  evidence carry the argument.
 - Main articles stay simple. Detailed evidence goes in a companion article, linked with
   `<GoDeeper article="…" />`.
-- **Inline components (`<Num>`, `<Explain>`) never start a line.** MDX treats a line-initial
+- **Inline components (`<Num>`, `<Explain>`, `<Term>`) never start a line.** MDX treats a line-initial
   component as a block and splits the paragraph. MDX files and the inline components are in
   `site/.prettierignore`, because Prettier reflows them into exactly that shape.
 

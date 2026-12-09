@@ -11,6 +11,7 @@ from typing import ClassVar
 
 import altair as alt
 import polars as pl
+from altair.typing import ChartType
 
 from enviro import ChartSpec, Dataset, Investigation, KeyFigure, Source, readers
 from enviro import catalogue as cat
@@ -21,6 +22,7 @@ from enviro.charts import (
     labelled_rule,
     lines,
     range_bars,
+    split_axis,
     year_axis,
 )
 from investigations.co2_rise import analysis as an
@@ -38,9 +40,7 @@ ERUPTIONS = pl.DataFrame(
 )
 
 LONG_VIEW_TITLE = "CO₂ is higher now than at any point in the last 800,000 years"
-YEARS_AGO_LABELS = (
-    "datum.value >= 1000 ? format(datum.value / 1000, ',') + 'k' : format(datum.value, ',')"
-)
+SPLIT_YEAR = 1850  # the "both" view: years-ago scale before this, calendar years after
 
 
 class Co2Rise(Investigation):
@@ -74,7 +74,6 @@ class Co2Rise(Investigation):
             "American Samoa": cat.NOAA_INSITU_SMO,
             "South Pole": cat.NOAA_INSITU_SPO,
         }
-        latest = emissions.tail(1)
         return [
             Dataset(
                 id="long-record",
@@ -114,18 +113,11 @@ class Co2Rise(Investigation):
             Dataset(
                 id="humans-vs-volcanoes",
                 title="Annual CO2 emissions: humans vs all volcanoes",
-                description="Billion tonnes (Gt) CO2 per year. Volcanic value is a published range.",
-                frame=pl.DataFrame(
-                    {
-                        "source": [
-                            f"Humans ({latest['year'].item()}): fossil fuels, cement, land clearing",
-                            "All volcanoes on Earth, on land and undersea",
-                        ],
-                        "gt_co2": [latest["total_gt"].item(), 0.26],
-                        "low_gt_co2": [latest["total_gt"].item(), 0.13],
-                        "high_gt_co2": [latest["total_gt"].item(), 0.44],
-                    }
+                description=(
+                    "Billion tonnes (Gt) CO2 per year, averaged: humans over the latest ten "
+                    "years, volcanoes long-term. Volcanic value is a published range."
                 ),
+                frame=an.humans_vs_volcanoes(emissions),
                 sources=[cat.OWID_CO2, cat.GERLACH_2011_VOLCANIC_CO2],
             ),
             Dataset(
@@ -153,7 +145,16 @@ class Co2Rise(Investigation):
 
     def _long_views(self, datasets: Mapping[str, Dataset]) -> list[ChartSpec]:
         ds = datasets["long-record"]
-        frame = ds.frame
+        # Tooltips say "12,300 years ago" for the deep past and plain years after year 0.
+        frame = ds.frame.with_columns(
+            when=pl.when(pl.col("year_ce") >= 0)
+            .then(pl.col("year_ce").round(0).cast(pl.Int64).cast(pl.String))
+            .otherwise(
+                ((pl.col("years_ago") / 100).round(0) * 100)
+                .cast(pl.Int64)
+                .map_elements(lambda v: f"{v:,} years ago", return_dtype=pl.String)
+            )
+        )
         ice = frame.filter(pl.col("record") == an.ICE)
         natural_max = float(ice.filter(pl.col("year_ce") < an.PREINDUSTRIAL[0])["co2_ppm"].max())  # type: ignore[arg-type]
         latest = frame.tail(1).with_columns(
@@ -167,8 +168,27 @@ class Co2Rise(Investigation):
             y=natural_max, label=f"Natural peak before 1700: {natural_max:.0f} ppm"
         )
         order = [an.ICE, an.DIRECT]
+        first_year, last_year = float(frame["year_ce"].min()), float(frame["year_ce"].max())  # type: ignore[arg-type]
+        reference = last_year + 1  # years_ago counts back from here (see an.long_record)
+        split_x, split_overlay = split_axis(
+            "year_ce",
+            start=first_year,
+            split=SPLIT_YEAR,
+            end=last_year,
+            ticks=[reference - k for k in (800_000, 600_000, 400_000, 200_000)]
+            + [1850, 1900, 1950, 2000],
+            label_expr=(
+                f"datum.value < {SPLIT_YEAR} ? format(({reference} - datum.value) / 1000, ',d') "
+                "+ 'k' : format(datum.value, 'd')"
+            ),
+            left_title="Thousands of years ago",
+            right_title="Year",
+            tooltip_field="when",
+            tooltip_title="When",
+        )
 
-        views: list[tuple[str, str, XAxis, pl.DataFrame, str]] = [
+        # (key, tab label, x-axis, data, subtitle, overlay, zoomable)
+        views: list[tuple[str, str, XAxis, pl.DataFrame, str, ChartType | None, bool]] = [
             (
                 "800k",
                 "800,000 years",
@@ -179,35 +199,37 @@ class Co2Rise(Investigation):
                     scale={"reverse": True, "domain": [0, 820_000]},
                     values=[800_000, 600_000, 400_000, 200_000, 0],
                     label_expr="datum.value == 0 ? 'Today' : format(datum.value / 1000, ',') + 'k'",
+                    tooltip_field="when",
+                    tooltip_title="When",
                 ),
                 frame,
                 "Ice cores trap tiny bubbles of ancient air. The modern rise is the vertical line at the far right.",
+                None,
+                True,
             ),
             (
                 "2000",
                 "Last 2,000 years",
-                year_axis("year_ce"),
+                XAxis(field="year_ce", title="Year", tooltip_field="when"),
                 frame.filter(pl.col("year_ce") >= 0),
                 "Steady for nearly 2,000 years, then a sharp rise from the 1800s.",
+                None,
+                True,
             ),
             (
-                "log",
-                "Both, on one scale",
-                XAxis(
-                    field="years_ago",
-                    title="Years ago (each step is 10× further back)",
-                    format=",d",
-                    scale={"type": "log", "reverse": True, "domain": [1, 900_000]},
-                    values=[800_000, 100_000, 10_000, 1_000, 100, 10, 1],
-                    label_expr=YEARS_AGO_LABELS,
-                ),
+                "split",
+                "Both, side by side",
+                split_x,
                 frame,
-                "A log time scale squeezes the deep past and stretches recent decades, so both fit.",
+                f"Left: 800,000 years, squeezed. Right: {SPLIT_YEAR} to today, stretched out. "
+                "The time scale changes at the gap.",
+                split_overlay,
+                False,
             ),
         ]
         specs = []
-        for key, label, x, data, subtitle in views:
-            chart = alt.layer(
+        for key, label, x, data, subtitle, overlay, zoomable in views:
+            layers: list[ChartType] = [
                 lines(
                     data,
                     x=x,
@@ -221,7 +243,10 @@ class Co2Rise(Investigation):
                 highlight_points(
                     latest, x=x.field, y="co2_ppm", label="label", placement="above-left"
                 ),
-            )
+            ]
+            if overlay is not None:
+                layers.insert(1, overlay)  # above the line it masks, below the labels
+            chart = alt.layer(*layers)
             specs.append(
                 ChartSpec(
                     id=f"long-view-{key}",
@@ -237,18 +262,27 @@ class Co2Rise(Investigation):
                     datasets=[ds],
                     group="long-view",
                     view_label=label,
-                    zoomable=True,
+                    zoomable=zoomable,
                 )
             )
         return specs
 
     def _stations(self, datasets: Mapping[str, Dataset]) -> ChartSpec:
         ds, eruptions = datasets["stations-monthly"], datasets["major-eruptions"]
+        x = XAxis(field="decimal_year", title="Year", tooltip_field="month", tooltip_title="Month")
+        year = pl.col("decimal_year").floor()
+        frame = ds.frame.with_columns(
+            month=pl.date(
+                year.cast(pl.Int32),
+                ((pl.col("decimal_year") - year) * 12).floor().cast(pl.Int8) + 1,
+                1,
+            ).dt.strftime("%b %Y")
+        )
         chart = alt.layer(
-            event_markers(eruptions.frame, x="decimal_year", label="label", tooltip="tooltip"),
+            event_markers(eruptions.frame, x=x, label="label", tooltip="tooltip"),
             lines(
-                ds.frame,
-                x=year_axis("decimal_year"),
+                frame,
+                x=x,
                 y="co2_ppm",
                 y_title="CO₂ (ppm)",
                 y_format=".0f",
@@ -262,7 +296,7 @@ class Co2Rise(Investigation):
             subtitle="Monthly CO₂ at four monitoring stations. Grey lines mark major volcanic eruptions.",
             alt_text=(
                 "Line chart of monthly CO2 at Mauna Loa, Utqiaġvik (Alaska), American Samoa and the "
-                "South Pole. All four rise together; the Alaska line zig-zags strongly each year, "
+                "South Pole. All four rise together; the Alaska line rises and falls strongly each year, "
                 "the South Pole line barely at all. Vertical lines mark the Agung, El Chichón, "
                 "Pinatubo and Mauna Loa eruptions; none causes a visible jump."
             ),
@@ -274,8 +308,10 @@ class Co2Rise(Investigation):
     def _volcanoes(self, datasets: Mapping[str, Dataset]) -> ChartSpec:
         ds = datasets["humans-vs-volcanoes"]
         human, volcanic = ds.frame["gt_co2"].to_list()
+        human_period = ds.frame["period"].item(0)
         ratio = round(human / volcanic, -1)
         frame = ds.frame.with_columns(
+            source=pl.format("{}\n({})", "source", pl.col("period").str.to_lowercase()),
             label=pl.when(pl.col("low_gt_co2") == pl.col("high_gt_co2"))
             .then(pl.format("{} billion tonnes", pl.col("gt_co2").round(1)))
             .otherwise(
@@ -285,7 +321,7 @@ class Co2Rise(Investigation):
                     pl.col("low_gt_co2"),
                     pl.col("high_gt_co2"),
                 )
-            )
+            ),
         )
         chart = range_bars(
             frame,
@@ -298,11 +334,15 @@ class Co2Rise(Investigation):
         )
         return ChartSpec(
             id="humans-vs-volcanoes",
-            title=f"Humans emit about {ratio:.0f} times more CO₂ than all the world's volcanoes",
-            subtitle="Billion tonnes of CO₂ per year",
+            title=f"Each year, humans emit about {ratio:.0f} times more CO₂ than all the world's volcanoes",
+            subtitle=(
+                f"Billion tonnes of CO₂ per year. Humans: {human_period.replace(' average', '')} "
+                "average. Volcanoes: long-term average, with the range of published estimates."
+            ),
             alt_text=(
-                f"Bar chart. Human emissions: {human:.1f} billion tonnes of CO2 a year. All "
-                f"volcanoes: about {volcanic} billion tonnes, too small to see at this scale."
+                f"Bar chart. Human emissions averaged {human:.1f} billion tonnes of CO2 a year "
+                f"({human_period}). All volcanoes: about {volcanic} billion tonnes a year, too "
+                "small to see at this scale."
             ),
             chart=chart,
             datasets=[ds],
@@ -361,7 +401,7 @@ class Co2Rise(Investigation):
         )
         pre = an.preindustrial_level(ice)
         human, volcanic = compare.frame["gt_co2"].to_list()
-        human_year = int(budget.frame["year"].max())  # type: ignore[arg-type]
+        human_period = compare.frame["period"].item(0)
         first, last, e, o = an.decade_means(budget.frame)
         return [
             KeyFigure(
@@ -398,7 +438,7 @@ class Co2Rise(Investigation):
             ),
             KeyFigure(
                 "human-gt",
-                f"Human CO₂ emissions, {human_year}",
+                f"Human CO₂ emissions per year ({human_period})",
                 human,
                 "billion tonnes",
                 [compare],
@@ -406,7 +446,7 @@ class Co2Rise(Investigation):
             ),
             KeyFigure(
                 "volcanic-gt",
-                "All volcanoes, per year",
+                "All volcanoes, per year (long-term average)",
                 volcanic,
                 "billion tonnes",
                 [compare],

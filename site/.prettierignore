@@ -7,5 +7,6 @@ pnpm-lock.yaml
 # Inline prose components: Prettier would add whitespace that renders as stray spaces
 src/components/Num.astro
 src/components/Explain.astro
-# MDX articles: Prettier splits paragraphs around inline components (<Num>, <Explain>)
+src/components/Term.astro
+# MDX articles: Prettier splits paragraphs around inline components (<Num>, <Explain>, <Term>)
 src/content/**/*.mdx

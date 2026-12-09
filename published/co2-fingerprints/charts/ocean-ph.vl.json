@@ -128,6 +128,9 @@
     "x": {
      "axis": {
       "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
       "tickMinStep": 1
      },
      "field": "decimal_year",
@@ -182,6 +185,9 @@
     "x": {
      "axis": {
       "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
       "tickMinStep": 1
      },
      "field": "decimal_year",
@@ -204,7 +210,7 @@
      "type": "quantitative"
     }
    },
-   "name": "view_a70b705ba2269b76_1"
+   "name": "view_3a2e3631fdbb8fb7_1"
   }
  ],
  "data": {
@@ -222,7 +228,7 @@
     "on": "pointerover"
    },
    "views": [
-    "view_a70b705ba2269b76_1"
+    "view_3a2e3631fdbb8fb7_1"
    ]
   }
  ],

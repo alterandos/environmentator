@@ -10,7 +10,10 @@ const explainers = (await getCollection("explainers")).sort(
 <Base title="Explainers" description="Quick explanations of the basic science behind our articles.">
   <section class="intro">
     <h1>Explainers</h1>
-    <p class="article__dek">The basic science behind our articles, each in a couple of minutes.</p>
+    <p class="article__dek">
+      The basic science behind our articles, each in a couple of minutes. Shorter definitions are in
+      the <a href="/glossary/">glossary</a>.
+    </p>
   </section>
   <ol class="article-list">
     {explainers.map((e) => (

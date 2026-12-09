@@ -3,7 +3,7 @@
   "slug": "co2-rise",
   "title": "Is CO₂ rising, and is it us?",
   "summary": "CO₂ is higher than at any time in 800,000 years, the rise is the same at every station on Earth, volcanoes emit about 1% of what humans do, and nature absorbs about half of our emissions rather than adding to them.",
-  "generated_at": "2026-12-09T08:52:52.858425Z",
+  "generated_at": "2026-12-09T10:18:29.287704Z",
   "sources": [
     {
       "id": "bereiter-2015-ice-core-co2",
@@ -240,12 +240,17 @@
     {
       "id": "humans-vs-volcanoes",
       "title": "Annual CO2 emissions: humans vs all volcanoes",
-      "description": "Billion tonnes (Gt) CO2 per year. Volcanic value is a published range.",
+      "description": "Billion tonnes (Gt) CO2 per year, averaged: humans over the latest ten years, volcanoes long-term. Volcanic value is a published range.",
       "file": "data/humans-vs-volcanoes.csv",
       "rows": 2,
       "columns": [
         {
           "name": "source",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "period",
           "dtype": "String",
           "description": null
         },
@@ -340,16 +345,16 @@
       ]
     },
     {
-      "id": "long-view-log",
+      "id": "long-view-split",
       "title": "CO₂ is higher now than at any point in the last 800,000 years",
-      "subtitle": "A log time scale squeezes the deep past and stretches recent decades, so both fit.",
+      "subtitle": "Left: 800,000 years, squeezed. Right: 1850 to today, stretched out. The time scale changes at the gap.",
       "group": "long-view",
-      "view_label": "Both, on one scale",
-      "zoomable": true,
+      "view_label": "Both, side by side",
+      "zoomable": false,
       "alt_text": "Line chart of atmospheric CO2. Ice cores show it ranging between about 174 and 299 ppm for 800,000 years; direct measurements then rise to 427 ppm in 2025.",
-      "spec": "charts/long-view-log.vl.json",
-      "png": "charts/long-view-log.png",
-      "svg": "charts/long-view-log.svg",
+      "spec": "charts/long-view-split.vl.json",
+      "png": "charts/long-view-split.png",
+      "svg": "charts/long-view-split.svg",
       "dataset_ids": [
         "long-record"
       ],
@@ -365,7 +370,7 @@
       "group": null,
       "view_label": null,
       "zoomable": true,
-      "alt_text": "Line chart of monthly CO2 at Mauna Loa, Utqiaġvik (Alaska), American Samoa and the South Pole. All four rise together; the Alaska line zig-zags strongly each year, the South Pole line barely at all. Vertical lines mark the Agung, El Chichón, Pinatubo and Mauna Loa eruptions; none causes a visible jump.",
+      "alt_text": "Line chart of monthly CO2 at Mauna Loa, Utqiaġvik (Alaska), American Samoa and the South Pole. All four rise together; the Alaska line rises and falls strongly each year, the South Pole line barely at all. Vertical lines mark the Agung, El Chichón, Pinatubo and Mauna Loa eruptions; none causes a visible jump.",
       "spec": "charts/stations.vl.json",
       "png": "charts/stations.png",
       "svg": "charts/stations.svg",
@@ -383,12 +388,12 @@
     },
     {
       "id": "humans-vs-volcanoes",
-      "title": "Humans emit about 160 times more CO₂ than all the world's volcanoes",
-      "subtitle": "Billion tonnes of CO₂ per year",
+      "title": "Each year, humans emit about 160 times more CO₂ than all the world's volcanoes",
+      "subtitle": "Billion tonnes of CO₂ per year. Humans: 2014–2023 average. Volcanoes: long-term average, with the range of published estimates.",
       "group": null,
       "view_label": null,
       "zoomable": false,
-      "alt_text": "Bar chart. Human emissions: 41.4 billion tonnes of CO2 a year. All volcanoes: about 0.26 billion tonnes, too small to see at this scale.",
+      "alt_text": "Bar chart. Human emissions averaged 40.5 billion tonnes of CO2 a year (2014–2023 average). All volcanoes: about 0.26 billion tonnes a year, too small to see at this scale.",
       "spec": "charts/humans-vs-volcanoes.vl.json",
       "png": "charts/humans-vs-volcanoes.png",
       "svg": "charts/humans-vs-volcanoes.svg",
@@ -464,17 +469,17 @@
     },
     {
       "id": "human-gt",
-      "label": "Human CO₂ emissions, 2023",
-      "value": 41.41648000000001,
+      "label": "Human CO₂ emissions per year (2014–2023 average)",
+      "value": 40.4654149,
       "unit": "billion tonnes",
-      "display": "41.4 billion tonnes",
+      "display": "40.5 billion tonnes",
       "dataset_ids": [
         "humans-vs-volcanoes"
       ]
     },
     {
       "id": "volcanic-gt",
-      "label": "All volcanoes, per year",
+      "label": "All volcanoes, per year (long-term average)",
       "value": 0.26,
       "unit": "billion tonnes",
       "display": "0.26 billion tonnes",
@@ -485,9 +490,9 @@
     {
       "id": "human-volcano-ratio",
       "label": "Human emissions vs volcanoes",
-      "value": 159.29415384615388,
+      "value": 155.63621115384615,
       "unit": "×",
-      "display": "159×",
+      "display": "156×",
       "dataset_ids": [
         "humans-vs-volcanoes"
       ]
