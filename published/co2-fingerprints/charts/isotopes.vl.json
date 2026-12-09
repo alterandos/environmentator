@@ -1,0 +1,2362 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "color": "#257de0"
+   },
+   "encoding": {
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickMinStep": 1
+     },
+     "field": "decimal_year",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "Year",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ".1f"
+     },
+     "field": "d13c_permil",
+     "scale": {
+      "zero": false
+     },
+     "title": "\u03b4\u00b9\u00b3C (\u2030)",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "color": "#257de0"
+   },
+   "encoding": {
+    "opacity": {
+     "condition": {
+      "param": "param_77a8f9fbdf48fed7",
+      "value": 1,
+      "empty": false
+     },
+     "value": 0
+    },
+    "tooltip": [
+     {
+      "field": "decimal_year",
+      "format": "d",
+      "title": "Year",
+      "type": "quantitative"
+     },
+     {
+      "field": "d13c_permil",
+      "format": ".1f",
+      "title": "\u03b4\u00b9\u00b3C (\u2030)",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickMinStep": 1
+     },
+     "field": "decimal_year",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "Year",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ".1f"
+     },
+     "field": "d13c_permil",
+     "scale": {
+      "zero": false
+     },
+     "title": "\u03b4\u00b9\u00b3C (\u2030)",
+     "type": "quantitative"
+    }
+   },
+   "name": "view_11fb9f10bedcab66_1"
+  }
+ ],
+ "data": {
+  "name": "data-28decdcb2b811c6b680eb532a3e1dd5e"
+ },
+ "params": [
+  {
+   "name": "param_77a8f9fbdf48fed7",
+   "select": {
+    "type": "point",
+    "fields": [
+     "decimal_year"
+    ],
+    "nearest": true,
+    "on": "pointerover"
+   },
+   "views": [
+    "view_11fb9f10bedcab66_1"
+   ]
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-28decdcb2b811c6b680eb532a3e1dd5e": [
+   {
+    "decimal_year": 1980.1257,
+    "d13c_permil": -7.55
+   },
+   {
+    "decimal_year": 1980.2049,
+    "d13c_permil": -7.55
+   },
+   {
+    "decimal_year": 1980.2896,
+    "d13c_permil": -7.5
+   },
+   {
+    "decimal_year": 1980.3716,
+    "d13c_permil": -7.52
+   },
+   {
+    "decimal_year": 1980.5383,
+    "d13c_permil": -7.58
+   },
+   {
+    "decimal_year": 1980.623,
+    "d13c_permil": -7.58
+   },
+   {
+    "decimal_year": 1980.7077,
+    "d13c_permil": -7.62
+   },
+   {
+    "decimal_year": 1980.7896,
+    "d13c_permil": -7.64
+   },
+   {
+    "decimal_year": 1980.8743,
+    "d13c_permil": -7.54
+   },
+   {
+    "decimal_year": 1981.0411,
+    "d13c_permil": -7.57
+   },
+   {
+    "decimal_year": 1981.126,
+    "d13c_permil": -7.6
+   },
+   {
+    "decimal_year": 1981.2877,
+    "d13c_permil": -7.59
+   },
+   {
+    "decimal_year": 1981.3699,
+    "d13c_permil": -7.66
+   },
+   {
+    "decimal_year": 1981.4548,
+    "d13c_permil": -7.64
+   },
+   {
+    "decimal_year": 1981.6219,
+    "d13c_permil": -7.59
+   },
+   {
+    "decimal_year": 1981.7068,
+    "d13c_permil": -7.57
+   },
+   {
+    "decimal_year": 1981.789,
+    "d13c_permil": -7.51
+   },
+   {
+    "decimal_year": 1981.874,
+    "d13c_permil": -7.55
+   },
+   {
+    "decimal_year": 1981.9562,
+    "d13c_permil": -7.62
+   },
+   {
+    "decimal_year": 1982.0411,
+    "d13c_permil": -7.58
+   },
+   {
+    "decimal_year": 1982.126,
+    "d13c_permil": -7.6
+   },
+   {
+    "decimal_year": 1982.2877,
+    "d13c_permil": -7.59
+   },
+   {
+    "decimal_year": 1982.3699,
+    "d13c_permil": -7.64
+   },
+   {
+    "decimal_year": 1982.4548,
+    "d13c_permil": -7.6
+   },
+   {
+    "decimal_year": 1982.537,
+    "d13c_permil": -7.66
+   },
+   {
+    "decimal_year": 1982.6219,
+    "d13c_permil": -7.57
+   },
+   {
+    "decimal_year": 1982.7068,
+    "d13c_permil": -7.57
+   },
+   {
+    "decimal_year": 1982.789,
+    "d13c_permil": -7.6
+   },
+   {
+    "decimal_year": 1982.874,
+    "d13c_permil": -7.59
+   },
+   {
+    "decimal_year": 1982.9562,
+    "d13c_permil": -7.66
+   },
+   {
+    "decimal_year": 1983.0411,
+    "d13c_permil": -7.61
+   },
+   {
+    "decimal_year": 1983.126,
+    "d13c_permil": -7.56
+   },
+   {
+    "decimal_year": 1983.2027,
+    "d13c_permil": -7.54
+   },
+   {
+    "decimal_year": 1983.2877,
+    "d13c_permil": -7.57
+   },
+   {
+    "decimal_year": 1983.3699,
+    "d13c_permil": -7.7
+   },
+   {
+    "decimal_year": 1983.4548,
+    "d13c_permil": -7.51
+   },
+   {
+    "decimal_year": 1983.537,
+    "d13c_permil": -7.7
+   },
+   {
+    "decimal_year": 1983.6219,
+    "d13c_permil": -7.68
+   },
+   {
+    "decimal_year": 1983.7068,
+    "d13c_permil": -7.61
+   },
+   {
+    "decimal_year": 1983.789,
+    "d13c_permil": -7.64
+   },
+   {
+    "decimal_year": 1983.874,
+    "d13c_permil": -7.69
+   },
+   {
+    "decimal_year": 1983.9562,
+    "d13c_permil": -7.71
+   },
+   {
+    "decimal_year": 1984.041,
+    "d13c_permil": -7.67
+   },
+   {
+    "decimal_year": 1984.1257,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1984.2896,
+    "d13c_permil": -7.75
+   },
+   {
+    "decimal_year": 1984.3716,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1984.4563,
+    "d13c_permil": -7.75
+   },
+   {
+    "decimal_year": 1984.5383,
+    "d13c_permil": -7.7
+   },
+   {
+    "decimal_year": 1984.623,
+    "d13c_permil": -7.76
+   },
+   {
+    "decimal_year": 1984.7077,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1984.7896,
+    "d13c_permil": -7.7
+   },
+   {
+    "decimal_year": 1984.8743,
+    "d13c_permil": -7.7
+   },
+   {
+    "decimal_year": 1984.9563,
+    "d13c_permil": -7.63
+   },
+   {
+    "decimal_year": 1985.0411,
+    "d13c_permil": -7.65
+   },
+   {
+    "decimal_year": 1985.126,
+    "d13c_permil": -7.72
+   },
+   {
+    "decimal_year": 1985.2027,
+    "d13c_permil": -7.72
+   },
+   {
+    "decimal_year": 1985.2877,
+    "d13c_permil": -7.6
+   },
+   {
+    "decimal_year": 1985.3699,
+    "d13c_permil": -7.68
+   },
+   {
+    "decimal_year": 1985.4548,
+    "d13c_permil": -7.68
+   },
+   {
+    "decimal_year": 1985.537,
+    "d13c_permil": -7.66
+   },
+   {
+    "decimal_year": 1985.6219,
+    "d13c_permil": -7.6
+   },
+   {
+    "decimal_year": 1985.7068,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1985.789,
+    "d13c_permil": -7.76
+   },
+   {
+    "decimal_year": 1985.874,
+    "d13c_permil": -7.67
+   },
+   {
+    "decimal_year": 1985.9562,
+    "d13c_permil": -7.66
+   },
+   {
+    "decimal_year": 1986.0411,
+    "d13c_permil": -7.63
+   },
+   {
+    "decimal_year": 1986.126,
+    "d13c_permil": -7.69
+   },
+   {
+    "decimal_year": 1986.2027,
+    "d13c_permil": -7.67
+   },
+   {
+    "decimal_year": 1986.2877,
+    "d13c_permil": -7.72
+   },
+   {
+    "decimal_year": 1986.3699,
+    "d13c_permil": -7.67
+   },
+   {
+    "decimal_year": 1986.4548,
+    "d13c_permil": -7.59
+   },
+   {
+    "decimal_year": 1986.537,
+    "d13c_permil": -7.61
+   },
+   {
+    "decimal_year": 1986.6219,
+    "d13c_permil": -7.62
+   },
+   {
+    "decimal_year": 1986.7068,
+    "d13c_permil": -7.65
+   },
+   {
+    "decimal_year": 1986.789,
+    "d13c_permil": -7.64
+   },
+   {
+    "decimal_year": 1986.874,
+    "d13c_permil": -7.63
+   },
+   {
+    "decimal_year": 1986.9562,
+    "d13c_permil": -7.65
+   },
+   {
+    "decimal_year": 1987.0411,
+    "d13c_permil": -7.69
+   },
+   {
+    "decimal_year": 1987.126,
+    "d13c_permil": -7.67
+   },
+   {
+    "decimal_year": 1987.2027,
+    "d13c_permil": -7.69
+   },
+   {
+    "decimal_year": 1987.2877,
+    "d13c_permil": -7.69
+   },
+   {
+    "decimal_year": 1987.3699,
+    "d13c_permil": -7.65
+   },
+   {
+    "decimal_year": 1987.4548,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1987.537,
+    "d13c_permil": -7.72
+   },
+   {
+    "decimal_year": 1987.6219,
+    "d13c_permil": -7.72
+   },
+   {
+    "decimal_year": 1987.7068,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1987.789,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1987.874,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1987.9562,
+    "d13c_permil": -7.7
+   },
+   {
+    "decimal_year": 1988.041,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1988.1257,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1988.2049,
+    "d13c_permil": -7.76
+   },
+   {
+    "decimal_year": 1988.2896,
+    "d13c_permil": -7.8
+   },
+   {
+    "decimal_year": 1988.3716,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1988.4563,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1988.5383,
+    "d13c_permil": -7.76
+   },
+   {
+    "decimal_year": 1988.623,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1988.7077,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1988.7896,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1988.8743,
+    "d13c_permil": -7.74
+   },
+   {
+    "decimal_year": 1988.9563,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1989.0411,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1989.126,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1989.2027,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1989.2877,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1989.3699,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1989.4548,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1989.537,
+    "d13c_permil": -7.8
+   },
+   {
+    "decimal_year": 1989.6219,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1989.7068,
+    "d13c_permil": -7.79
+   },
+   {
+    "decimal_year": 1989.789,
+    "d13c_permil": -7.78
+   },
+   {
+    "decimal_year": 1989.874,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1989.9562,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1990.0411,
+    "d13c_permil": -7.85
+   },
+   {
+    "decimal_year": 1990.126,
+    "d13c_permil": -7.86
+   },
+   {
+    "decimal_year": 1990.2027,
+    "d13c_permil": -7.88
+   },
+   {
+    "decimal_year": 1990.2877,
+    "d13c_permil": -7.88
+   },
+   {
+    "decimal_year": 1990.3699,
+    "d13c_permil": -7.89
+   },
+   {
+    "decimal_year": 1990.4548,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1990.537,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1990.6219,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1990.7068,
+    "d13c_permil": -7.79
+   },
+   {
+    "decimal_year": 1990.789,
+    "d13c_permil": -7.9
+   },
+   {
+    "decimal_year": 1990.874,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1991.0411,
+    "d13c_permil": -7.75
+   },
+   {
+    "decimal_year": 1991.126,
+    "d13c_permil": -7.8
+   },
+   {
+    "decimal_year": 1991.2027,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1991.2877,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1991.3699,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1991.4548,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1991.537,
+    "d13c_permil": -7.8
+   },
+   {
+    "decimal_year": 1991.6219,
+    "d13c_permil": -7.87
+   },
+   {
+    "decimal_year": 1991.7068,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1991.789,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1991.874,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1991.9562,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1992.041,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1992.1257,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1992.2049,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1992.2896,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1992.3716,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1992.4563,
+    "d13c_permil": -7.86
+   },
+   {
+    "decimal_year": 1992.5383,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1992.623,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1992.7077,
+    "d13c_permil": -7.87
+   },
+   {
+    "decimal_year": 1992.7896,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1992.8743,
+    "d13c_permil": -7.87
+   },
+   {
+    "decimal_year": 1992.9563,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1993.0411,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1993.126,
+    "d13c_permil": -7.78
+   },
+   {
+    "decimal_year": 1993.2027,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1993.2877,
+    "d13c_permil": -7.77
+   },
+   {
+    "decimal_year": 1993.3699,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1993.4548,
+    "d13c_permil": -7.79
+   },
+   {
+    "decimal_year": 1993.537,
+    "d13c_permil": -7.78
+   },
+   {
+    "decimal_year": 1993.6219,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1993.7068,
+    "d13c_permil": -7.78
+   },
+   {
+    "decimal_year": 1993.789,
+    "d13c_permil": -7.79
+   },
+   {
+    "decimal_year": 1993.874,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1993.9562,
+    "d13c_permil": -7.85
+   },
+   {
+    "decimal_year": 1994.0411,
+    "d13c_permil": -7.88
+   },
+   {
+    "decimal_year": 1994.126,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1994.2027,
+    "d13c_permil": -7.81
+   },
+   {
+    "decimal_year": 1994.2877,
+    "d13c_permil": -7.83
+   },
+   {
+    "decimal_year": 1994.3699,
+    "d13c_permil": -7.85
+   },
+   {
+    "decimal_year": 1994.4548,
+    "d13c_permil": -7.86
+   },
+   {
+    "decimal_year": 1994.537,
+    "d13c_permil": -7.82
+   },
+   {
+    "decimal_year": 1994.6219,
+    "d13c_permil": -7.84
+   },
+   {
+    "decimal_year": 1994.7068,
+    "d13c_permil": -7.86
+   },
+   {
+    "decimal_year": 1994.789,
+    "d13c_permil": -7.86
+   },
+   {
+    "decimal_year": 1994.874,
+    "d13c_permil": -7.88
+   },
+   {
+    "decimal_year": 1994.9562,
+    "d13c_permil": -7.93
+   },
+   {
+    "decimal_year": 1995.0411,
+    "d13c_permil": -7.85
+   },
+   {
+    "decimal_year": 1995.126,
+    "d13c_permil": -7.85
+   },
+   {
+    "decimal_year": 1995.2027,
+    "d13c_permil": -7.86
+   },
+   {
+    "decimal_year": 1995.2877,
+    "d13c_permil": -7.89
+   },
+   {
+    "decimal_year": 1995.3699,
+    "d13c_permil": -7.89
+   },
+   {
+    "decimal_year": 1995.4548,
+    "d13c_permil": -7.9
+   },
+   {
+    "decimal_year": 1995.537,
+    "d13c_permil": -7.88
+   },
+   {
+    "decimal_year": 1995.6219,
+    "d13c_permil": -7.89
+   },
+   {
+    "decimal_year": 1995.7068,
+    "d13c_permil": -7.91
+   },
+   {
+    "decimal_year": 1995.789,
+    "d13c_permil": -7.88
+   },
+   {
+    "decimal_year": 1995.874,
+    "d13c_permil": -7.89
+   },
+   {
+    "decimal_year": 1995.9562,
+    "d13c_permil": -7.9
+   },
+   {
+    "decimal_year": 1996.041,
+    "d13c_permil": -7.93
+   },
+   {
+    "decimal_year": 1996.1257,
+    "d13c_permil": -7.92
+   },
+   {
+    "decimal_year": 1996.2049,
+    "d13c_permil": -7.94
+   },
+   {
+    "decimal_year": 1996.2896,
+    "d13c_permil": -7.9
+   },
+   {
+    "decimal_year": 1996.3716,
+    "d13c_permil": -7.91
+   },
+   {
+    "decimal_year": 1996.4563,
+    "d13c_permil": -7.97
+   },
+   {
+    "decimal_year": 1996.5383,
+    "d13c_permil": -7.97
+   },
+   {
+    "decimal_year": 1996.623,
+    "d13c_permil": -7.95
+   },
+   {
+    "decimal_year": 1996.7077,
+    "d13c_permil": -7.93
+   },
+   {
+    "decimal_year": 1996.7896,
+    "d13c_permil": -7.93
+   },
+   {
+    "decimal_year": 1996.8743,
+    "d13c_permil": -7.94
+   },
+   {
+    "decimal_year": 1996.9563,
+    "d13c_permil": -7.94
+   },
+   {
+    "decimal_year": 1997.0411,
+    "d13c_permil": -7.94
+   },
+   {
+    "decimal_year": 1997.126,
+    "d13c_permil": -7.96
+   },
+   {
+    "decimal_year": 1997.2027,
+    "d13c_permil": -7.96
+   },
+   {
+    "decimal_year": 1997.2877,
+    "d13c_permil": -7.95
+   },
+   {
+    "decimal_year": 1997.3699,
+    "d13c_permil": -7.96
+   },
+   {
+    "decimal_year": 1997.4548,
+    "d13c_permil": -7.93
+   },
+   {
+    "decimal_year": 1997.537,
+    "d13c_permil": -7.95
+   },
+   {
+    "decimal_year": 1997.6219,
+    "d13c_permil": -7.96
+   },
+   {
+    "decimal_year": 1997.7068,
+    "d13c_permil": -7.96
+   },
+   {
+    "decimal_year": 1997.789,
+    "d13c_permil": -7.91
+   },
+   {
+    "decimal_year": 1997.874,
+    "d13c_permil": -7.95
+   },
+   {
+    "decimal_year": 1997.9562,
+    "d13c_permil": -7.98
+   },
+   {
+    "decimal_year": 1998.0411,
+    "d13c_permil": -8.0
+   },
+   {
+    "decimal_year": 1998.126,
+    "d13c_permil": -7.98
+   },
+   {
+    "decimal_year": 1998.2027,
+    "d13c_permil": -7.99
+   },
+   {
+    "decimal_year": 1998.2877,
+    "d13c_permil": -8.02
+   },
+   {
+    "decimal_year": 1998.3699,
+    "d13c_permil": -8.02
+   },
+   {
+    "decimal_year": 1998.4548,
+    "d13c_permil": -8.08
+   },
+   {
+    "decimal_year": 1998.537,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 1998.6219,
+    "d13c_permil": -8.07
+   },
+   {
+    "decimal_year": 1998.7068,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 1998.789,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 1998.874,
+    "d13c_permil": -8.05
+   },
+   {
+    "decimal_year": 1998.9562,
+    "d13c_permil": -8.1
+   },
+   {
+    "decimal_year": 1999.0411,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 1999.126,
+    "d13c_permil": -8.03
+   },
+   {
+    "decimal_year": 1999.2027,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 1999.2877,
+    "d13c_permil": -8.03
+   },
+   {
+    "decimal_year": 1999.3699,
+    "d13c_permil": -8.01
+   },
+   {
+    "decimal_year": 1999.4548,
+    "d13c_permil": -8.02
+   },
+   {
+    "decimal_year": 1999.537,
+    "d13c_permil": -8.05
+   },
+   {
+    "decimal_year": 1999.6219,
+    "d13c_permil": -8.05
+   },
+   {
+    "decimal_year": 1999.7068,
+    "d13c_permil": -8.0
+   },
+   {
+    "decimal_year": 1999.789,
+    "d13c_permil": -8.02
+   },
+   {
+    "decimal_year": 1999.874,
+    "d13c_permil": -8.03
+   },
+   {
+    "decimal_year": 1999.9562,
+    "d13c_permil": -8.05
+   },
+   {
+    "decimal_year": 2000.041,
+    "d13c_permil": -8.08
+   },
+   {
+    "decimal_year": 2000.1257,
+    "d13c_permil": -8.03
+   },
+   {
+    "decimal_year": 2000.2049,
+    "d13c_permil": -8.04
+   },
+   {
+    "decimal_year": 2000.2896,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 2000.3716,
+    "d13c_permil": -8.0
+   },
+   {
+    "decimal_year": 2000.4563,
+    "d13c_permil": -8.03
+   },
+   {
+    "decimal_year": 2000.5383,
+    "d13c_permil": -8.05
+   },
+   {
+    "decimal_year": 2000.623,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 2000.7077,
+    "d13c_permil": -8.07
+   },
+   {
+    "decimal_year": 2000.7896,
+    "d13c_permil": -8.08
+   },
+   {
+    "decimal_year": 2000.8743,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 2000.9563,
+    "d13c_permil": -8.07
+   },
+   {
+    "decimal_year": 2001.0411,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 2001.126,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 2001.2027,
+    "d13c_permil": -8.07
+   },
+   {
+    "decimal_year": 2001.2877,
+    "d13c_permil": -8.08
+   },
+   {
+    "decimal_year": 2001.3699,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 2001.4548,
+    "d13c_permil": -8.06
+   },
+   {
+    "decimal_year": 2001.537,
+    "d13c_permil": -8.04
+   },
+   {
+    "decimal_year": 2001.6219,
+    "d13c_permil": -8.07
+   },
+   {
+    "decimal_year": 2001.7068,
+    "d13c_permil": -8.08
+   },
+   {
+    "decimal_year": 2001.789,
+    "d13c_permil": -8.08
+   },
+   {
+    "decimal_year": 2001.874,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 2001.9562,
+    "d13c_permil": -8.1
+   },
+   {
+    "decimal_year": 2002.0411,
+    "d13c_permil": -8.07
+   },
+   {
+    "decimal_year": 2002.126,
+    "d13c_permil": -8.05
+   },
+   {
+    "decimal_year": 2002.2027,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 2002.2877,
+    "d13c_permil": -8.04
+   },
+   {
+    "decimal_year": 2002.3699,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 2002.4548,
+    "d13c_permil": -8.1
+   },
+   {
+    "decimal_year": 2002.537,
+    "d13c_permil": -8.09
+   },
+   {
+    "decimal_year": 2002.6219,
+    "d13c_permil": -8.1
+   },
+   {
+    "decimal_year": 2002.7068,
+    "d13c_permil": -8.1
+   },
+   {
+    "decimal_year": 2002.789,
+    "d13c_permil": -8.12
+   },
+   {
+    "decimal_year": 2002.874,
+    "d13c_permil": -8.12
+   },
+   {
+    "decimal_year": 2002.9562,
+    "d13c_permil": -8.13
+   },
+   {
+    "decimal_year": 2003.0411,
+    "d13c_permil": -8.11
+   },
+   {
+    "decimal_year": 2003.126,
+    "d13c_permil": -8.12
+   },
+   {
+    "decimal_year": 2003.2027,
+    "d13c_permil": -8.16
+   },
+   {
+    "decimal_year": 2003.2877,
+    "d13c_permil": -8.14
+   },
+   {
+    "decimal_year": 2003.3699,
+    "d13c_permil": -8.14
+   },
+   {
+    "decimal_year": 2003.4548,
+    "d13c_permil": -8.17
+   },
+   {
+    "decimal_year": 2003.537,
+    "d13c_permil": -8.16
+   },
+   {
+    "decimal_year": 2003.6219,
+    "d13c_permil": -8.2
+   },
+   {
+    "decimal_year": 2003.7068,
+    "d13c_permil": -8.19
+   },
+   {
+    "decimal_year": 2003.789,
+    "d13c_permil": -8.17
+   },
+   {
+    "decimal_year": 2003.874,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2003.9562,
+    "d13c_permil": -8.17
+   },
+   {
+    "decimal_year": 2004.041,
+    "d13c_permil": -8.16
+   },
+   {
+    "decimal_year": 2004.1257,
+    "d13c_permil": -8.15
+   },
+   {
+    "decimal_year": 2004.2049,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2004.2896,
+    "d13c_permil": -8.21
+   },
+   {
+    "decimal_year": 2004.3716,
+    "d13c_permil": -8.2
+   },
+   {
+    "decimal_year": 2004.4563,
+    "d13c_permil": -8.17
+   },
+   {
+    "decimal_year": 2004.5383,
+    "d13c_permil": -8.17
+   },
+   {
+    "decimal_year": 2004.623,
+    "d13c_permil": -8.21
+   },
+   {
+    "decimal_year": 2004.7077,
+    "d13c_permil": -8.19
+   },
+   {
+    "decimal_year": 2004.7896,
+    "d13c_permil": -8.2
+   },
+   {
+    "decimal_year": 2004.8743,
+    "d13c_permil": -8.19
+   },
+   {
+    "decimal_year": 2004.9563,
+    "d13c_permil": -8.2
+   },
+   {
+    "decimal_year": 2005.0411,
+    "d13c_permil": -8.21
+   },
+   {
+    "decimal_year": 2005.126,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2005.2027,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2005.2877,
+    "d13c_permil": -8.22
+   },
+   {
+    "decimal_year": 2005.3699,
+    "d13c_permil": -8.2
+   },
+   {
+    "decimal_year": 2005.4548,
+    "d13c_permil": -8.22
+   },
+   {
+    "decimal_year": 2005.537,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2005.6219,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2005.7068,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2005.789,
+    "d13c_permil": -8.24
+   },
+   {
+    "decimal_year": 2005.874,
+    "d13c_permil": -8.22
+   },
+   {
+    "decimal_year": 2005.9562,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2006.0411,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2006.126,
+    "d13c_permil": -8.24
+   },
+   {
+    "decimal_year": 2006.2027,
+    "d13c_permil": -8.21
+   },
+   {
+    "decimal_year": 2006.2877,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2006.3699,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2006.4548,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2006.537,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2006.6219,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2006.7068,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2006.789,
+    "d13c_permil": -8.26
+   },
+   {
+    "decimal_year": 2006.874,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2006.9562,
+    "d13c_permil": -8.24
+   },
+   {
+    "decimal_year": 2007.0411,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2007.126,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2007.2027,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2007.2877,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2007.3699,
+    "d13c_permil": -8.23
+   },
+   {
+    "decimal_year": 2007.4548,
+    "d13c_permil": -8.24
+   },
+   {
+    "decimal_year": 2007.537,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2007.6219,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2007.7068,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2007.789,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2007.874,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2007.9562,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2008.041,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2008.1257,
+    "d13c_permil": -8.24
+   },
+   {
+    "decimal_year": 2008.2049,
+    "d13c_permil": -8.22
+   },
+   {
+    "decimal_year": 2008.2896,
+    "d13c_permil": -8.18
+   },
+   {
+    "decimal_year": 2008.3716,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2008.4563,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2008.5383,
+    "d13c_permil": -8.29
+   },
+   {
+    "decimal_year": 2008.623,
+    "d13c_permil": -8.26
+   },
+   {
+    "decimal_year": 2008.7077,
+    "d13c_permil": -8.29
+   },
+   {
+    "decimal_year": 2008.7896,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2008.8743,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2008.9563,
+    "d13c_permil": -8.26
+   },
+   {
+    "decimal_year": 2009.0411,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2009.126,
+    "d13c_permil": -8.26
+   },
+   {
+    "decimal_year": 2009.2027,
+    "d13c_permil": -8.29
+   },
+   {
+    "decimal_year": 2009.2877,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2009.3699,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2009.4548,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2009.537,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2009.6219,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2009.7068,
+    "d13c_permil": -8.29
+   },
+   {
+    "decimal_year": 2009.789,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2009.874,
+    "d13c_permil": -8.27
+   },
+   {
+    "decimal_year": 2009.9562,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2010.0411,
+    "d13c_permil": -8.26
+   },
+   {
+    "decimal_year": 2010.126,
+    "d13c_permil": -8.25
+   },
+   {
+    "decimal_year": 2010.2027,
+    "d13c_permil": -8.32
+   },
+   {
+    "decimal_year": 2010.2877,
+    "d13c_permil": -8.34
+   },
+   {
+    "decimal_year": 2010.3699,
+    "d13c_permil": -8.32
+   },
+   {
+    "decimal_year": 2010.4548,
+    "d13c_permil": -8.31
+   },
+   {
+    "decimal_year": 2010.537,
+    "d13c_permil": -8.31
+   },
+   {
+    "decimal_year": 2010.6219,
+    "d13c_permil": -8.31
+   },
+   {
+    "decimal_year": 2010.7068,
+    "d13c_permil": -8.32
+   },
+   {
+    "decimal_year": 2010.789,
+    "d13c_permil": -8.33
+   },
+   {
+    "decimal_year": 2010.874,
+    "d13c_permil": -8.33
+   },
+   {
+    "decimal_year": 2010.9562,
+    "d13c_permil": -8.3
+   },
+   {
+    "decimal_year": 2011.0411,
+    "d13c_permil": -8.35
+   },
+   {
+    "decimal_year": 2011.126,
+    "d13c_permil": -8.33
+   },
+   {
+    "decimal_year": 2011.2027,
+    "d13c_permil": -8.26
+   },
+   {
+    "decimal_year": 2011.2877,
+    "d13c_permil": -8.29
+   },
+   {
+    "decimal_year": 2011.3699,
+    "d13c_permil": -8.29
+   },
+   {
+    "decimal_year": 2011.4548,
+    "d13c_permil": -8.32
+   },
+   {
+    "decimal_year": 2011.537,
+    "d13c_permil": -8.34
+   },
+   {
+    "decimal_year": 2011.6219,
+    "d13c_permil": -8.31
+   },
+   {
+    "decimal_year": 2011.7068,
+    "d13c_permil": -8.32
+   },
+   {
+    "decimal_year": 2011.789,
+    "d13c_permil": -8.35
+   },
+   {
+    "decimal_year": 2011.874,
+    "d13c_permil": -8.35
+   },
+   {
+    "decimal_year": 2011.9562,
+    "d13c_permil": -8.34
+   },
+   {
+    "decimal_year": 2012.041,
+    "d13c_permil": -8.35
+   },
+   {
+    "decimal_year": 2012.1257,
+    "d13c_permil": -8.3
+   },
+   {
+    "decimal_year": 2012.2049,
+    "d13c_permil": -8.28
+   },
+   {
+    "decimal_year": 2012.2896,
+    "d13c_permil": -8.31
+   },
+   {
+    "decimal_year": 2012.3716,
+    "d13c_permil": -8.33
+   },
+   {
+    "decimal_year": 2012.4563,
+    "d13c_permil": -8.34
+   },
+   {
+    "decimal_year": 2012.5383,
+    "d13c_permil": -8.36
+   },
+   {
+    "decimal_year": 2012.623,
+    "d13c_permil": -8.37
+   },
+   {
+    "decimal_year": 2012.7077,
+    "d13c_permil": -8.38
+   },
+   {
+    "decimal_year": 2012.7896,
+    "d13c_permil": -8.37
+   },
+   {
+    "decimal_year": 2012.8743,
+    "d13c_permil": -8.38
+   },
+   {
+    "decimal_year": 2012.9563,
+    "d13c_permil": -8.4
+   },
+   {
+    "decimal_year": 2013.0411,
+    "d13c_permil": -8.39
+   },
+   {
+    "decimal_year": 2013.126,
+    "d13c_permil": -8.38
+   },
+   {
+    "decimal_year": 2013.2027,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2013.2877,
+    "d13c_permil": -8.36
+   },
+   {
+    "decimal_year": 2013.3699,
+    "d13c_permil": -8.43
+   },
+   {
+    "decimal_year": 2013.4548,
+    "d13c_permil": -8.44
+   },
+   {
+    "decimal_year": 2013.537,
+    "d13c_permil": -8.44
+   },
+   {
+    "decimal_year": 2013.6219,
+    "d13c_permil": -8.39
+   },
+   {
+    "decimal_year": 2013.7068,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2013.789,
+    "d13c_permil": -8.44
+   },
+   {
+    "decimal_year": 2013.874,
+    "d13c_permil": -8.43
+   },
+   {
+    "decimal_year": 2013.9562,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2014.0411,
+    "d13c_permil": -8.39
+   },
+   {
+    "decimal_year": 2014.126,
+    "d13c_permil": -8.36
+   },
+   {
+    "decimal_year": 2014.2027,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2014.2877,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2014.3699,
+    "d13c_permil": -8.45
+   },
+   {
+    "decimal_year": 2014.4548,
+    "d13c_permil": -8.47
+   },
+   {
+    "decimal_year": 2014.537,
+    "d13c_permil": -8.4
+   },
+   {
+    "decimal_year": 2014.6219,
+    "d13c_permil": -8.38
+   },
+   {
+    "decimal_year": 2014.7068,
+    "d13c_permil": -8.36
+   },
+   {
+    "decimal_year": 2014.789,
+    "d13c_permil": -8.35
+   },
+   {
+    "decimal_year": 2014.874,
+    "d13c_permil": -8.38
+   },
+   {
+    "decimal_year": 2014.9562,
+    "d13c_permil": -8.47
+   },
+   {
+    "decimal_year": 2015.0411,
+    "d13c_permil": -8.41
+   },
+   {
+    "decimal_year": 2015.126,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2015.2027,
+    "d13c_permil": -8.45
+   },
+   {
+    "decimal_year": 2015.2877,
+    "d13c_permil": -8.47
+   },
+   {
+    "decimal_year": 2015.3699,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2015.4548,
+    "d13c_permil": -8.42
+   },
+   {
+    "decimal_year": 2015.537,
+    "d13c_permil": -8.43
+   },
+   {
+    "decimal_year": 2015.6219,
+    "d13c_permil": -8.43
+   },
+   {
+    "decimal_year": 2015.7068,
+    "d13c_permil": -8.46
+   },
+   {
+    "decimal_year": 2015.789,
+    "d13c_permil": -8.47
+   },
+   {
+    "decimal_year": 2015.874,
+    "d13c_permil": -8.48
+   },
+   {
+    "decimal_year": 2015.9562,
+    "d13c_permil": -8.45
+   },
+   {
+    "decimal_year": 2016.041,
+    "d13c_permil": -8.5
+   },
+   {
+    "decimal_year": 2016.1257,
+    "d13c_permil": -8.51
+   },
+   {
+    "decimal_year": 2016.2049,
+    "d13c_permil": -8.52
+   },
+   {
+    "decimal_year": 2016.2896,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2016.3716,
+    "d13c_permil": -8.55
+   },
+   {
+    "decimal_year": 2016.4563,
+    "d13c_permil": -8.5
+   },
+   {
+    "decimal_year": 2016.5383,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2016.623,
+    "d13c_permil": -8.53
+   },
+   {
+    "decimal_year": 2016.7077,
+    "d13c_permil": -8.53
+   },
+   {
+    "decimal_year": 2016.7896,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2016.8743,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2016.9563,
+    "d13c_permil": -8.51
+   },
+   {
+    "decimal_year": 2017.0411,
+    "d13c_permil": -8.5
+   },
+   {
+    "decimal_year": 2017.126,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2017.2027,
+    "d13c_permil": -8.53
+   },
+   {
+    "decimal_year": 2017.2877,
+    "d13c_permil": -8.52
+   },
+   {
+    "decimal_year": 2017.3699,
+    "d13c_permil": -8.55
+   },
+   {
+    "decimal_year": 2017.4548,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2017.537,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2017.6219,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2017.7068,
+    "d13c_permil": -8.55
+   },
+   {
+    "decimal_year": 2017.789,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2017.874,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2017.9562,
+    "d13c_permil": -8.51
+   },
+   {
+    "decimal_year": 2018.0411,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2018.126,
+    "d13c_permil": -8.54
+   },
+   {
+    "decimal_year": 2018.2027,
+    "d13c_permil": -8.52
+   },
+   {
+    "decimal_year": 2018.2877,
+    "d13c_permil": -8.5
+   },
+   {
+    "decimal_year": 2018.3699,
+    "d13c_permil": -8.52
+   },
+   {
+    "decimal_year": 2018.4548,
+    "d13c_permil": -8.49
+   },
+   {
+    "decimal_year": 2018.537,
+    "d13c_permil": -8.53
+   },
+   {
+    "decimal_year": 2018.6219,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2018.7068,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2018.789,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2018.874,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2018.9562,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2019.0411,
+    "d13c_permil": -8.63
+   },
+   {
+    "decimal_year": 2019.126,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2019.2027,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2019.2877,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2019.3699,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2019.4548,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2019.537,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2019.6219,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2019.7068,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2019.789,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2019.874,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2019.9562,
+    "d13c_permil": -8.62
+   },
+   {
+    "decimal_year": 2020.041,
+    "d13c_permil": -8.65
+   },
+   {
+    "decimal_year": 2020.1257,
+    "d13c_permil": -8.57
+   },
+   {
+    "decimal_year": 2020.2049,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2020.2896,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2020.3716,
+    "d13c_permil": -8.62
+   },
+   {
+    "decimal_year": 2020.4563,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2020.5383,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2020.623,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2020.7077,
+    "d13c_permil": -8.64
+   },
+   {
+    "decimal_year": 2020.7896,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2020.8743,
+    "d13c_permil": -8.62
+   },
+   {
+    "decimal_year": 2020.9563,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2021.0411,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2021.126,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2021.2027,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2021.2877,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2021.3699,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2021.4548,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2021.537,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2021.6219,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2021.7068,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2021.789,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2021.874,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2021.9562,
+    "d13c_permil": -8.64
+   },
+   {
+    "decimal_year": 2022.0411,
+    "d13c_permil": -8.61
+   },
+   {
+    "decimal_year": 2022.126,
+    "d13c_permil": -8.66
+   },
+   {
+    "decimal_year": 2022.2027,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2022.2877,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2022.3699,
+    "d13c_permil": -8.56
+   },
+   {
+    "decimal_year": 2022.4548,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2022.537,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2022.6219,
+    "d13c_permil": -8.63
+   },
+   {
+    "decimal_year": 2022.7068,
+    "d13c_permil": -8.65
+   },
+   {
+    "decimal_year": 2022.789,
+    "d13c_permil": -8.62
+   },
+   {
+    "decimal_year": 2022.874,
+    "d13c_permil": -8.62
+   },
+   {
+    "decimal_year": 2022.9562,
+    "d13c_permil": -8.65
+   },
+   {
+    "decimal_year": 2023.0411,
+    "d13c_permil": -8.58
+   },
+   {
+    "decimal_year": 2023.126,
+    "d13c_permil": -8.6
+   },
+   {
+    "decimal_year": 2023.2027,
+    "d13c_permil": -8.59
+   },
+   {
+    "decimal_year": 2023.2877,
+    "d13c_permil": -8.66
+   },
+   {
+    "decimal_year": 2023.3699,
+    "d13c_permil": -8.65
+   },
+   {
+    "decimal_year": 2023.4548,
+    "d13c_permil": -8.64
+   },
+   {
+    "decimal_year": 2023.537,
+    "d13c_permil": -8.69
+   },
+   {
+    "decimal_year": 2023.6219,
+    "d13c_permil": -8.66
+   },
+   {
+    "decimal_year": 2023.7068,
+    "d13c_permil": -8.67
+   },
+   {
+    "decimal_year": 2023.789,
+    "d13c_permil": -8.66
+   },
+   {
+    "decimal_year": 2023.874,
+    "d13c_permil": -8.68
+   },
+   {
+    "decimal_year": 2023.9562,
+    "d13c_permil": -8.66
+   },
+   {
+    "decimal_year": 2024.041,
+    "d13c_permil": -8.65
+   },
+   {
+    "decimal_year": 2024.1257,
+    "d13c_permil": -8.72
+   },
+   {
+    "decimal_year": 2024.2049,
+    "d13c_permil": -8.73
+   },
+   {
+    "decimal_year": 2024.2896,
+    "d13c_permil": -8.67
+   },
+   {
+    "decimal_year": 2024.3716,
+    "d13c_permil": -8.66
+   },
+   {
+    "decimal_year": 2024.4563,
+    "d13c_permil": -8.73
+   },
+   {
+    "decimal_year": 2024.5383,
+    "d13c_permil": -8.72
+   },
+   {
+    "decimal_year": 2024.623,
+    "d13c_permil": -8.77
+   },
+   {
+    "decimal_year": 2024.7077,
+    "d13c_permil": -8.75
+   },
+   {
+    "decimal_year": 2024.7896,
+    "d13c_permil": -8.75
+   },
+   {
+    "decimal_year": 2024.8743,
+    "d13c_permil": -8.73
+   },
+   {
+    "decimal_year": 2024.9563,
+    "d13c_permil": -8.75
+   }
+  ]
+ }
+}

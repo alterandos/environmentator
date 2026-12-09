@@ -1,0 +1,2019 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "line"
+     },
+     "encoding": {
+      "color": {
+       "field": "record",
+       "scale": {
+        "domain": [
+         "Ice cores (Antarctica)",
+         "Direct measurement (Mauna Loa)"
+        ],
+        "range": [
+         "#257de0",
+         "#f47230"
+        ]
+       },
+       "sort": [
+        "Ice cores (Antarctica)",
+        "Direct measurement (Mauna Loa)"
+       ],
+       "title": null,
+       "type": "nominal"
+      },
+      "detail": {
+       "field": "record",
+       "type": "nominal"
+      },
+      "x": {
+       "axis": {
+        "format": "d",
+        "tickMinStep": 1
+       },
+       "field": "year_ce",
+       "scale": {
+        "nice": false,
+        "zero": false
+       },
+       "title": "Year",
+       "type": "quantitative"
+      },
+      "y": {
+       "axis": {
+        "format": ".0f"
+       },
+       "field": "co2_ppm",
+       "scale": {
+        "zero": false
+       },
+       "title": "CO\u2082 (ppm)",
+       "type": "quantitative"
+      }
+     }
+    },
+    {
+     "mark": {
+      "type": "point"
+     },
+     "encoding": {
+      "color": {
+       "field": "record",
+       "scale": {
+        "domain": [
+         "Ice cores (Antarctica)",
+         "Direct measurement (Mauna Loa)"
+        ],
+        "range": [
+         "#257de0",
+         "#f47230"
+        ]
+       },
+       "sort": [
+        "Ice cores (Antarctica)",
+        "Direct measurement (Mauna Loa)"
+       ],
+       "title": null,
+       "type": "nominal"
+      },
+      "opacity": {
+       "condition": {
+        "param": "param_8a024ce240bfdf7b",
+        "value": 1,
+        "empty": false
+       },
+       "value": 0
+      },
+      "tooltip": [
+       {
+        "field": "record",
+        "title": " ",
+        "type": "nominal"
+       },
+       {
+        "field": "year_ce",
+        "format": "d",
+        "title": "Year",
+        "type": "quantitative"
+       },
+       {
+        "field": "co2_ppm",
+        "format": ".0f",
+        "title": "CO\u2082 (ppm)",
+        "type": "quantitative"
+       }
+      ],
+      "x": {
+       "axis": {
+        "format": "d",
+        "tickMinStep": 1
+       },
+       "field": "year_ce",
+       "scale": {
+        "nice": false,
+        "zero": false
+       },
+       "title": "Year",
+       "type": "quantitative"
+      },
+      "y": {
+       "axis": {
+        "format": ".0f"
+       },
+       "field": "co2_ppm",
+       "scale": {
+        "zero": false
+       },
+       "title": "CO\u2082 (ppm)",
+       "type": "quantitative"
+      }
+     },
+     "name": "view_5fe9a09d128f9835_0"
+    }
+   ],
+   "data": {
+    "name": "data-24094390d9de3a08ae969620df33e66d"
+   }
+  },
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "rule",
+      "color": "#666666",
+      "strokeWidth": 1
+     },
+     "encoding": {
+      "y": {
+       "field": "y",
+       "type": "quantitative"
+      }
+     }
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "left",
+      "baseline": "bottom",
+      "dy": -4,
+      "x": 4
+     },
+     "encoding": {
+      "text": {
+       "field": "label",
+       "type": "nominal"
+      },
+      "y": {
+       "field": "y",
+       "type": "quantitative"
+      }
+     }
+    }
+   ],
+   "data": {
+    "name": "data-40e4d2d4b74f00db8edeca64deb07d5f"
+   }
+  },
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "point",
+      "color": "#ec4647",
+      "opacity": 1,
+      "size": 96.0
+     },
+     "encoding": {
+      "x": {
+       "field": "year_ce",
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "co2_ppm",
+       "type": "quantitative"
+      }
+     }
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "right",
+      "baseline": "middle",
+      "color": "#191919",
+      "dx": 0,
+      "dy": -14
+     },
+     "encoding": {
+      "text": {
+       "field": "label",
+       "type": "nominal"
+      },
+      "x": {
+       "field": "year_ce",
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "co2_ppm",
+       "type": "quantitative"
+      }
+     }
+    }
+   ],
+   "data": {
+    "name": "data-8e5ff53e57505a6a5398e129df38dfee"
+   }
+  }
+ ],
+ "params": [
+  {
+   "name": "param_8a024ce240bfdf7b",
+   "select": {
+    "type": "point",
+    "fields": [
+     "year_ce",
+     "record"
+    ],
+    "nearest": true,
+    "on": "pointerover"
+   },
+   "views": [
+    "view_5fe9a09d128f9835_0"
+   ]
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-24094390d9de3a08ae969620df33e66d": [
+   {
+    "year_ce": 1.0,
+    "years_ago": 2025.0,
+    "co2_ppm": 276.7,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 30.0,
+    "years_ago": 1996.0,
+    "co2_ppm": 277.9,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 56.0,
+    "years_ago": 1970.0,
+    "co2_ppm": 277.4,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 104.0,
+    "years_ago": 1922.0,
+    "co2_ppm": 277.5,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 136.0,
+    "years_ago": 1890.0,
+    "co2_ppm": 278.1,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 153.52999999999997,
+    "years_ago": 1872.47,
+    "co2_ppm": 278.07,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 174.52999999999997,
+    "years_ago": 1851.47,
+    "co2_ppm": 277.56,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 240.5999999999999,
+    "years_ago": 1785.4,
+    "co2_ppm": 280.25,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 266.0999999999999,
+    "years_ago": 1759.9,
+    "co2_ppm": 278.31,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 274.44000000000005,
+    "years_ago": 1751.56,
+    "co2_ppm": 280.24,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 295.5999999999999,
+    "years_ago": 1730.4,
+    "co2_ppm": 280.91,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 317.54999999999995,
+    "years_ago": 1708.45,
+    "co2_ppm": 281.69,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 357.3299999999999,
+    "years_ago": 1668.67,
+    "co2_ppm": 277.8,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 384.23,
+    "years_ago": 1641.77,
+    "co2_ppm": 277.25,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 406.3599999999999,
+    "years_ago": 1619.64,
+    "co2_ppm": 279.13,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 436.94000000000005,
+    "years_ago": 1589.06,
+    "co2_ppm": 280.0,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 488.1300000000001,
+    "years_ago": 1537.87,
+    "co2_ppm": 277.11,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 517.96,
+    "years_ago": 1508.04,
+    "co2_ppm": 276.79,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 551.6199999999999,
+    "years_ago": 1474.38,
+    "co2_ppm": 276.56,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 557.47,
+    "years_ago": 1468.53,
+    "co2_ppm": 278.46,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 582.4100000000001,
+    "years_ago": 1443.59,
+    "co2_ppm": 276.2,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 614.52,
+    "years_ago": 1411.48,
+    "co2_ppm": 277.87,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 637.0,
+    "years_ago": 1389.0,
+    "co2_ppm": 279.59,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 669.1800000000001,
+    "years_ago": 1356.82,
+    "co2_ppm": 278.45,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 701.25,
+    "years_ago": 1324.75,
+    "co2_ppm": 277.1,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 730.4300000000001,
+    "years_ago": 1295.57,
+    "co2_ppm": 279.99,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 762.3,
+    "years_ago": 1263.7,
+    "co2_ppm": 279.29,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 793.0999999999999,
+    "years_ago": 1232.9,
+    "co2_ppm": 279.72,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 822.3299999999999,
+    "years_ago": 1203.67,
+    "co2_ppm": 278.62,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 875.4100000000001,
+    "years_ago": 1150.59,
+    "co2_ppm": 279.42,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 914.1300000000001,
+    "years_ago": 1111.87,
+    "co2_ppm": 280.11,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 957.65,
+    "years_ago": 1068.35,
+    "co2_ppm": 277.41,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 982.65,
+    "years_ago": 1043.35,
+    "co2_ppm": 278.74,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1017.58,
+    "years_ago": 1008.42,
+    "co2_ppm": 279.8,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1019.27,
+    "years_ago": 1006.73,
+    "co2_ppm": 280.06,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1040.08,
+    "years_ago": 985.9200000000001,
+    "co2_ppm": 280.92,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1049.1799999999998,
+    "years_ago": 976.8200000000002,
+    "co2_ppm": 280.97,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1070.2,
+    "years_ago": 955.8,
+    "co2_ppm": 282.84,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1099.4099999999999,
+    "years_ago": 926.5900000000001,
+    "co2_ppm": 283.09,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1115.6100000000001,
+    "years_ago": 910.3899999999999,
+    "co2_ppm": 282.84,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1146.29,
+    "years_ago": 879.71,
+    "co2_ppm": 284.51,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1165.98,
+    "years_ago": 860.02,
+    "co2_ppm": 283.97,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1199.81,
+    "years_ago": 826.19,
+    "co2_ppm": 284.54,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1210.95,
+    "years_ago": 815.05,
+    "co2_ppm": 283.69,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1251.27,
+    "years_ago": 774.73,
+    "co2_ppm": 282.41,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1259.51,
+    "years_ago": 766.49,
+    "co2_ppm": 282.2,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1278.2,
+    "years_ago": 747.8,
+    "co2_ppm": 278.43,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1307.45,
+    "years_ago": 718.55,
+    "co2_ppm": 281.58,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1330.12,
+    "years_ago": 695.8800000000001,
+    "co2_ppm": 284.07,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1348.85,
+    "years_ago": 677.1500000000001,
+    "co2_ppm": 278.36,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1390.33,
+    "years_ago": 635.6700000000001,
+    "co2_ppm": 280.91,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1410.8600000000001,
+    "years_ago": 615.1399999999999,
+    "co2_ppm": 279.7,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1428.8,
+    "years_ago": 597.2,
+    "co2_ppm": 279.73,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1449.16,
+    "years_ago": 576.8399999999999,
+    "co2_ppm": 282.23,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1469.4,
+    "years_ago": 556.5999999999999,
+    "co2_ppm": 280.31,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1501.53,
+    "years_ago": 524.47,
+    "co2_ppm": 283.12,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1529.68,
+    "years_ago": 496.31999999999994,
+    "co2_ppm": 283.95,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1549.65,
+    "years_ago": 476.3499999999999,
+    "co2_ppm": 283.53,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1559.8600000000001,
+    "years_ago": 466.1399999999999,
+    "co2_ppm": 281.83,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1573.01,
+    "years_ago": 452.99,
+    "co2_ppm": 282.57,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1588.18,
+    "years_ago": 437.81999999999994,
+    "co2_ppm": 281.11,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1590.99,
+    "years_ago": 435.01,
+    "co2_ppm": 279.36,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1603.42,
+    "years_ago": 422.5799999999999,
+    "co2_ppm": 275.07,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1609.46,
+    "years_ago": 416.53999999999996,
+    "co2_ppm": 271.11,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1628.6,
+    "years_ago": 397.4000000000001,
+    "co2_ppm": 273.78,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1639.81,
+    "years_ago": 386.19000000000005,
+    "co2_ppm": 276.69,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1649.1,
+    "years_ago": 376.9000000000001,
+    "co2_ppm": 278.02,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1681.8899999999999,
+    "years_ago": 344.1100000000001,
+    "co2_ppm": 276.66,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1689.74,
+    "years_ago": 336.26,
+    "co2_ppm": 276.32,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1694.07,
+    "years_ago": 331.93000000000006,
+    "co2_ppm": 277.36,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1722.8600000000001,
+    "years_ago": 303.1399999999999,
+    "co2_ppm": 278.27,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1723.01,
+    "years_ago": 302.99,
+    "co2_ppm": 277.01,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1733.87,
+    "years_ago": 292.1300000000001,
+    "co2_ppm": 278.31,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1741.26,
+    "years_ago": 284.74,
+    "co2_ppm": 276.81,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1749.12,
+    "years_ago": 276.8800000000001,
+    "co2_ppm": 277.6,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1751.93,
+    "years_ago": 274.06999999999994,
+    "co2_ppm": 276.46,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1752.13,
+    "years_ago": 273.8699999999999,
+    "co2_ppm": 278.0,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1762.88,
+    "years_ago": 263.1199999999999,
+    "co2_ppm": 277.16,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1763.7,
+    "years_ago": 262.29999999999995,
+    "co2_ppm": 276.4,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1773.46,
+    "years_ago": 252.53999999999996,
+    "co2_ppm": 277.86,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1779.49,
+    "years_ago": 246.51,
+    "co2_ppm": 280.24,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1780.3,
+    "years_ago": 245.70000000000005,
+    "co2_ppm": 273.07,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1794.1,
+    "years_ago": 231.9000000000001,
+    "co2_ppm": 281.62,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1795.94,
+    "years_ago": 230.05999999999995,
+    "co2_ppm": 282.3,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1796.47,
+    "years_ago": 229.52999999999997,
+    "co2_ppm": 280.4,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1799.34,
+    "years_ago": 226.66000000000008,
+    "co2_ppm": 282.8,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1813.66,
+    "years_ago": 212.33999999999992,
+    "co2_ppm": 284.43,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1824.74,
+    "years_ago": 201.26,
+    "co2_ppm": 281.36,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1826.92,
+    "years_ago": 199.07999999999993,
+    "co2_ppm": 285.91,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1832.87,
+    "years_ago": 193.1300000000001,
+    "co2_ppm": 285.09,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1833.18,
+    "years_ago": 192.81999999999994,
+    "co2_ppm": 283.82,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1836.7,
+    "years_ago": 189.29999999999995,
+    "co2_ppm": 284.15,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1840.83,
+    "years_ago": 185.17000000000007,
+    "co2_ppm": 283.65,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1843.29,
+    "years_ago": 182.71000000000004,
+    "co2_ppm": 281.58,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1844.46,
+    "years_ago": 181.53999999999996,
+    "co2_ppm": 283.53,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1844.65,
+    "years_ago": 181.3499999999999,
+    "co2_ppm": 283.18,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1845.9,
+    "years_ago": 180.0999999999999,
+    "co2_ppm": 283.62,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1847.32,
+    "years_ago": 178.68000000000006,
+    "co2_ppm": 286.84,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1850.26,
+    "years_ago": 175.74,
+    "co2_ppm": 284.0,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1850.83,
+    "years_ago": 175.17000000000007,
+    "co2_ppm": 288.79,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1851.11,
+    "years_ago": 174.8900000000001,
+    "co2_ppm": 285.47,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1853.71,
+    "years_ago": 172.28999999999996,
+    "co2_ppm": 288.05,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1854.72,
+    "years_ago": 171.27999999999997,
+    "co2_ppm": 285.57,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1856.62,
+    "years_ago": 169.3800000000001,
+    "co2_ppm": 283.16,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1858.84,
+    "years_ago": 167.16000000000008,
+    "co2_ppm": 286.63,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1861.83,
+    "years_ago": 164.17000000000007,
+    "co2_ppm": 287.17,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1862.98,
+    "years_ago": 163.01999999999998,
+    "co2_ppm": 285.35,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1864.13,
+    "years_ago": 161.8699999999999,
+    "co2_ppm": 286.65,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1866.74,
+    "years_ago": 159.26,
+    "co2_ppm": 285.05,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1867.73,
+    "years_ago": 158.26999999999998,
+    "co2_ppm": 287.99,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1868.41,
+    "years_ago": 157.58999999999992,
+    "co2_ppm": 289.54,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1869.66,
+    "years_ago": 156.33999999999992,
+    "co2_ppm": 287.99,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1870.04,
+    "years_ago": 155.96000000000004,
+    "co2_ppm": 286.33,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1872.83,
+    "years_ago": 153.17000000000007,
+    "co2_ppm": 286.66,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1873.74,
+    "years_ago": 152.26,
+    "co2_ppm": 291.56,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1876.91,
+    "years_ago": 149.08999999999992,
+    "co2_ppm": 289.33,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1879.95,
+    "years_ago": 146.04999999999995,
+    "co2_ppm": 287.77,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1882.92,
+    "years_ago": 143.07999999999993,
+    "co2_ppm": 292.46,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1883.79,
+    "years_ago": 142.21000000000004,
+    "co2_ppm": 289.76,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1884.18,
+    "years_ago": 141.81999999999994,
+    "co2_ppm": 289.23,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1885.6,
+    "years_ago": 140.4000000000001,
+    "co2_ppm": 288.12,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1887.39,
+    "years_ago": 138.6099999999999,
+    "co2_ppm": 294.34,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1889.01,
+    "years_ago": 136.99,
+    "co2_ppm": 292.34,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1889.87,
+    "years_ago": 136.1300000000001,
+    "co2_ppm": 290.92,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1892.39,
+    "years_ago": 133.6099999999999,
+    "co2_ppm": 295.17,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1892.88,
+    "years_ago": 133.1199999999999,
+    "co2_ppm": 294.86,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1893.06,
+    "years_ago": 132.94000000000005,
+    "co2_ppm": 295.32,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1893.66,
+    "years_ago": 132.33999999999992,
+    "co2_ppm": 293.17,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1893.76,
+    "years_ago": 132.24,
+    "co2_ppm": 293.81,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1898.66,
+    "years_ago": 127.33999999999992,
+    "co2_ppm": 295.28,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1898.94,
+    "years_ago": 127.05999999999995,
+    "co2_ppm": 297.05,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1900.18,
+    "years_ago": 125.81999999999994,
+    "co2_ppm": 294.22,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1901.7,
+    "years_ago": 124.29999999999995,
+    "co2_ppm": 295.61,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1903.91,
+    "years_ago": 122.08999999999992,
+    "co2_ppm": 295.99,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1905.35,
+    "years_ago": 120.65000000000009,
+    "co2_ppm": 299.02,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1905.54,
+    "years_ago": 120.46000000000004,
+    "co2_ppm": 297.33,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1905.77,
+    "years_ago": 120.23000000000002,
+    "co2_ppm": 299.63,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1908.52,
+    "years_ago": 117.48000000000002,
+    "co2_ppm": 301.5,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1909.76,
+    "years_ago": 116.24000000000001,
+    "co2_ppm": 297.87,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1910.72,
+    "years_ago": 115.27999999999997,
+    "co2_ppm": 298.11,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1911.1,
+    "years_ago": 114.90000000000009,
+    "co2_ppm": 297.73,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1911.29,
+    "years_ago": 114.71000000000004,
+    "co2_ppm": 299.26,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1912.52,
+    "years_ago": 113.48000000000002,
+    "co2_ppm": 301.3,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1914.39,
+    "years_ago": 111.6099999999999,
+    "co2_ppm": 300.7,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1915.79,
+    "years_ago": 110.21000000000004,
+    "co2_ppm": 301.92,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1917.87,
+    "years_ago": 108.13000000000011,
+    "co2_ppm": 303.85,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1918.67,
+    "years_ago": 107.32999999999993,
+    "co2_ppm": 304.61,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1919.71,
+    "years_ago": 106.28999999999996,
+    "co2_ppm": 301.88,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1922.51,
+    "years_ago": 103.49000000000001,
+    "co2_ppm": 303.18,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1922.84,
+    "years_ago": 103.16000000000008,
+    "co2_ppm": 306.2,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1924.75,
+    "years_ago": 101.25,
+    "co2_ppm": 304.72,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1925.31,
+    "years_ago": 100.69000000000005,
+    "co2_ppm": 304.97,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1927.8,
+    "years_ago": 98.20000000000005,
+    "co2_ppm": 308.02,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1928.16,
+    "years_ago": 97.83999999999992,
+    "co2_ppm": 305.67,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1928.54,
+    "years_ago": 97.46000000000004,
+    "co2_ppm": 305.71,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1928.74,
+    "years_ago": 97.25999999999999,
+    "co2_ppm": 305.78,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1929.39,
+    "years_ago": 96.6099999999999,
+    "co2_ppm": 305.38,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1930.83,
+    "years_ago": 95.17000000000007,
+    "co2_ppm": 305.74,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1932.29,
+    "years_ago": 93.71000000000004,
+    "co2_ppm": 308.26,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1932.54,
+    "years_ago": 93.46000000000004,
+    "co2_ppm": 308.28,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1932.78,
+    "years_ago": 93.22000000000003,
+    "co2_ppm": 305.94,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1933.59,
+    "years_ago": 92.41000000000008,
+    "co2_ppm": 307.08,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1933.88,
+    "years_ago": 92.11999999999989,
+    "co2_ppm": 309.63,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1935.06,
+    "years_ago": 90.94000000000005,
+    "co2_ppm": 306.32,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1935.71,
+    "years_ago": 90.28999999999996,
+    "co2_ppm": 307.26,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1935.87,
+    "years_ago": 90.13000000000011,
+    "co2_ppm": 309.34,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1936.86,
+    "years_ago": 89.1400000000001,
+    "co2_ppm": 307.41,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1937.77,
+    "years_ago": 88.23000000000002,
+    "co2_ppm": 312.33,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1937.87,
+    "years_ago": 88.13000000000011,
+    "co2_ppm": 311.52,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1938.13,
+    "years_ago": 87.86999999999989,
+    "co2_ppm": 311.94,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1938.16,
+    "years_ago": 87.83999999999992,
+    "co2_ppm": 308.48,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1938.97,
+    "years_ago": 87.02999999999997,
+    "co2_ppm": 310.46,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1939.22,
+    "years_ago": 86.77999999999997,
+    "co2_ppm": 311.21,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1939.59,
+    "years_ago": 86.41000000000008,
+    "co2_ppm": 310.95,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1939.97,
+    "years_ago": 86.02999999999997,
+    "co2_ppm": 309.8,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1940.75,
+    "years_ago": 85.25,
+    "co2_ppm": 307.74,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1940.84,
+    "years_ago": 85.16000000000008,
+    "co2_ppm": 311.8,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1941.78,
+    "years_ago": 84.22000000000003,
+    "co2_ppm": 312.39,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1942.04,
+    "years_ago": 83.96000000000004,
+    "co2_ppm": 312.84,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1942.21,
+    "years_ago": 83.78999999999996,
+    "co2_ppm": 311.88,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1943.57,
+    "years_ago": 82.43000000000006,
+    "co2_ppm": 312.36,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1944.51,
+    "years_ago": 81.49000000000001,
+    "co2_ppm": 310.22,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1944.76,
+    "years_ago": 81.24000000000001,
+    "co2_ppm": 311.28,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1944.96,
+    "years_ago": 81.03999999999996,
+    "co2_ppm": 310.44,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1945.39,
+    "years_ago": 80.6099999999999,
+    "co2_ppm": 311.81,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1945.56,
+    "years_ago": 80.44000000000005,
+    "co2_ppm": 311.97,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1945.62,
+    "years_ago": 80.38000000000011,
+    "co2_ppm": 312.56,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1946.63,
+    "years_ago": 79.36999999999989,
+    "co2_ppm": 312.87,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1946.66,
+    "years_ago": 79.33999999999992,
+    "co2_ppm": 310.36,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1947.71,
+    "years_ago": 78.28999999999996,
+    "co2_ppm": 311.57,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1948.77,
+    "years_ago": 77.23000000000002,
+    "co2_ppm": 309.69,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1949.67,
+    "years_ago": 76.32999999999993,
+    "co2_ppm": 313.66,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1950.25,
+    "years_ago": 75.75,
+    "co2_ppm": 312.0,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1952.38,
+    "years_ago": 73.61999999999989,
+    "co2_ppm": 312.18,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1953.56,
+    "years_ago": 72.44000000000005,
+    "co2_ppm": 312.22,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1953.71,
+    "years_ago": 72.28999999999996,
+    "co2_ppm": 312.8,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1953.79,
+    "years_ago": 72.21000000000004,
+    "co2_ppm": 313.17,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1954.8,
+    "years_ago": 71.20000000000005,
+    "co2_ppm": 314.71,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1956.16,
+    "years_ago": 69.83999999999992,
+    "co2_ppm": 315.34,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1957.1,
+    "years_ago": 68.90000000000009,
+    "co2_ppm": 314.44,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1957.2,
+    "years_ago": 68.79999999999995,
+    "co2_ppm": 316.33,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1957.26,
+    "years_ago": 68.74000000000001,
+    "co2_ppm": 315.27,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1957.87,
+    "years_ago": 68.13000000000011,
+    "co2_ppm": 314.57,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1958.1,
+    "years_ago": 67.90000000000009,
+    "co2_ppm": 316.1,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1958.56,
+    "years_ago": 67.44000000000005,
+    "co2_ppm": 316.33,
+    "record": "Ice cores (Antarctica)"
+   },
+   {
+    "year_ce": 1959.0,
+    "years_ago": 67.0,
+    "co2_ppm": 315.98,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1960.0,
+    "years_ago": 66.0,
+    "co2_ppm": 316.91,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1961.0,
+    "years_ago": 65.0,
+    "co2_ppm": 317.64,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1962.0,
+    "years_ago": 64.0,
+    "co2_ppm": 318.45,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1963.0,
+    "years_ago": 63.0,
+    "co2_ppm": 318.99,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1964.0,
+    "years_ago": 62.0,
+    "co2_ppm": 319.62,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1965.0,
+    "years_ago": 61.0,
+    "co2_ppm": 320.04,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1966.0,
+    "years_ago": 60.0,
+    "co2_ppm": 321.37,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1967.0,
+    "years_ago": 59.0,
+    "co2_ppm": 322.18,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1968.0,
+    "years_ago": 58.0,
+    "co2_ppm": 323.05,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1969.0,
+    "years_ago": 57.0,
+    "co2_ppm": 324.62,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1970.0,
+    "years_ago": 56.0,
+    "co2_ppm": 325.68,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1971.0,
+    "years_ago": 55.0,
+    "co2_ppm": 326.32,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1972.0,
+    "years_ago": 54.0,
+    "co2_ppm": 327.46,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1973.0,
+    "years_ago": 53.0,
+    "co2_ppm": 329.68,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1974.0,
+    "years_ago": 52.0,
+    "co2_ppm": 330.19,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1975.0,
+    "years_ago": 51.0,
+    "co2_ppm": 331.13,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1976.0,
+    "years_ago": 50.0,
+    "co2_ppm": 332.03,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1977.0,
+    "years_ago": 49.0,
+    "co2_ppm": 333.84,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1978.0,
+    "years_ago": 48.0,
+    "co2_ppm": 335.41,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1979.0,
+    "years_ago": 47.0,
+    "co2_ppm": 336.84,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1980.0,
+    "years_ago": 46.0,
+    "co2_ppm": 338.76,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1981.0,
+    "years_ago": 45.0,
+    "co2_ppm": 340.12,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1982.0,
+    "years_ago": 44.0,
+    "co2_ppm": 341.48,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1983.0,
+    "years_ago": 43.0,
+    "co2_ppm": 343.15,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1984.0,
+    "years_ago": 42.0,
+    "co2_ppm": 344.87,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1985.0,
+    "years_ago": 41.0,
+    "co2_ppm": 346.35,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1986.0,
+    "years_ago": 40.0,
+    "co2_ppm": 347.61,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1987.0,
+    "years_ago": 39.0,
+    "co2_ppm": 349.31,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1988.0,
+    "years_ago": 38.0,
+    "co2_ppm": 351.69,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1989.0,
+    "years_ago": 37.0,
+    "co2_ppm": 353.2,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1990.0,
+    "years_ago": 36.0,
+    "co2_ppm": 354.45,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1991.0,
+    "years_ago": 35.0,
+    "co2_ppm": 355.7,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1992.0,
+    "years_ago": 34.0,
+    "co2_ppm": 356.54,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1993.0,
+    "years_ago": 33.0,
+    "co2_ppm": 357.21,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1994.0,
+    "years_ago": 32.0,
+    "co2_ppm": 358.96,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1995.0,
+    "years_ago": 31.0,
+    "co2_ppm": 360.97,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1996.0,
+    "years_ago": 30.0,
+    "co2_ppm": 362.74,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1997.0,
+    "years_ago": 29.0,
+    "co2_ppm": 363.88,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1998.0,
+    "years_ago": 28.0,
+    "co2_ppm": 366.84,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 1999.0,
+    "years_ago": 27.0,
+    "co2_ppm": 368.54,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2000.0,
+    "years_ago": 26.0,
+    "co2_ppm": 369.71,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2001.0,
+    "years_ago": 25.0,
+    "co2_ppm": 371.32,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2002.0,
+    "years_ago": 24.0,
+    "co2_ppm": 373.45,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2003.0,
+    "years_ago": 23.0,
+    "co2_ppm": 375.98,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2004.0,
+    "years_ago": 22.0,
+    "co2_ppm": 377.7,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2005.0,
+    "years_ago": 21.0,
+    "co2_ppm": 379.98,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2006.0,
+    "years_ago": 20.0,
+    "co2_ppm": 382.09,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2007.0,
+    "years_ago": 19.0,
+    "co2_ppm": 384.02,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2008.0,
+    "years_ago": 18.0,
+    "co2_ppm": 385.83,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2009.0,
+    "years_ago": 17.0,
+    "co2_ppm": 387.64,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2010.0,
+    "years_ago": 16.0,
+    "co2_ppm": 390.1,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2011.0,
+    "years_ago": 15.0,
+    "co2_ppm": 391.85,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2012.0,
+    "years_ago": 14.0,
+    "co2_ppm": 394.06,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2013.0,
+    "years_ago": 13.0,
+    "co2_ppm": 396.74,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2014.0,
+    "years_ago": 12.0,
+    "co2_ppm": 398.81,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2015.0,
+    "years_ago": 11.0,
+    "co2_ppm": 401.01,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2016.0,
+    "years_ago": 10.0,
+    "co2_ppm": 404.41,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2017.0,
+    "years_ago": 9.0,
+    "co2_ppm": 406.76,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2018.0,
+    "years_ago": 8.0,
+    "co2_ppm": 408.72,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2019.0,
+    "years_ago": 7.0,
+    "co2_ppm": 411.65,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2020.0,
+    "years_ago": 6.0,
+    "co2_ppm": 414.21,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2021.0,
+    "years_ago": 5.0,
+    "co2_ppm": 416.41,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2022.0,
+    "years_ago": 4.0,
+    "co2_ppm": 418.53,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2023.0,
+    "years_ago": 3.0,
+    "co2_ppm": 421.08,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2024.0,
+    "years_ago": 2.0,
+    "co2_ppm": 424.61,
+    "record": "Direct measurement (Mauna Loa)"
+   },
+   {
+    "year_ce": 2025.0,
+    "years_ago": 1.0,
+    "co2_ppm": 427.35,
+    "record": "Direct measurement (Mauna Loa)"
+   }
+  ],
+  "data-40e4d2d4b74f00db8edeca64deb07d5f": [
+   {
+    "y": 298.6,
+    "label": "Natural peak before 1700: 299 ppm"
+   }
+  ],
+  "data-8e5ff53e57505a6a5398e129df38dfee": [
+   {
+    "year_ce": 2025.0,
+    "years_ago": 1.0,
+    "co2_ppm": 427.35,
+    "record": "Direct measurement (Mauna Loa)",
+    "label": "2025: 427 ppm"
+   }
+  ]
+ }
+}

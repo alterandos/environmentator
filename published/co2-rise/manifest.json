@@ -1,0 +1,526 @@
+{
+  "schema_version": 2,
+  "slug": "co2-rise",
+  "title": "Is CO₂ rising, and is it us?",
+  "summary": "CO₂ is higher than at any time in 800,000 years, the rise is the same at every station on Earth, volcanoes emit about 1% of what humans do, and nature absorbs about half of our emissions rather than adding to them.",
+  "generated_at": "2026-12-09T08:52:52.858425Z",
+  "sources": [
+    {
+      "id": "bereiter-2015-ice-core-co2",
+      "kind": "dataset",
+      "name": "Antarctic ice core CO2 composite, 800,000 years (revised)",
+      "publisher": "Bereiter et al. 2015 / NOAA NCEI",
+      "homepage": "https://www.ncei.noaa.gov/access/paleo-search/study/17975",
+      "licence": "Public domain (NOAA NCEI World Data Service for Paleoclimatology)",
+      "citation": "Bereiter, B., et al. (2015), Revision of the EPICA Dome C CO2 record from 800 to 600 kyr before present. Geophysical Research Letters, 42, 542-549. https://doi.org/10.1002/2014GL061957",
+      "url": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2composite.txt",
+      "retrieved_at": "2026-12-09T08:41:19.699617Z",
+      "sha256": "de57b3967758725b9650717a71bd665ebc87e23d41d3d3ad05c9095a6e7e393f",
+      "note": null
+    },
+    {
+      "id": "noaa-mlo-co2-annual",
+      "kind": "dataset",
+      "name": "Mauna Loa CO2, annual mean",
+      "publisher": "NOAA GML / Scripps",
+      "homepage": "https://gml.noaa.gov/ccgg/trends/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Lan, X., NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends/), and Keeling, R., Scripps Institution of Oceanography (scrippsco2.ucsd.edu). Mauna Loa CO2 record; data before May 1974 from C. D. Keeling, Scripps.",
+      "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.csv",
+      "retrieved_at": "2026-12-09T08:41:20.429036Z",
+      "sha256": "5df206a964928180284f38d0111f35899f016ee00b0a7d945a71659f663b5bdb",
+      "note": null
+    },
+    {
+      "id": "noaa-mlo-co2-monthly",
+      "kind": "dataset",
+      "name": "Mauna Loa CO2, monthly mean",
+      "publisher": "NOAA GML / Scripps",
+      "homepage": "https://gml.noaa.gov/ccgg/trends/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Lan, X., NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends/), and Keeling, R., Scripps Institution of Oceanography (scrippsco2.ucsd.edu). Mauna Loa CO2 record; data before May 1974 from C. D. Keeling, Scripps.",
+      "url": "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.csv",
+      "retrieved_at": "2026-12-09T08:41:21.224489Z",
+      "sha256": "163cadae3baa6dec7d3ae066108b50d1018a78447b1b6fc2b6e3936465549d16",
+      "note": null
+    },
+    {
+      "id": "noaa-insitu-co2-brw",
+      "kind": "dataset",
+      "name": "In-situ CO2, Utqiaġvik (Barrow), Alaska, monthly",
+      "publisher": "NOAA GML",
+      "homepage": "https://gml.noaa.gov/ccgg/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Pétron, G., et al. (2026), Atmospheric Carbon Dioxide Dry Air Mole Fractions from continuous measurements at Mauna Loa, Hawaii, Utqiaġvik, Alaska, American Samoa and South Pole, 1973-present. NOAA Global Monitoring Laboratory. https://doi.org/10.15138/yaf1-bk21",
+      "url": "https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_brw_surface-insitu_1_ccgg_MonthlyData.txt",
+      "retrieved_at": "2026-12-09T08:41:22.069698Z",
+      "sha256": "712bc4275063b09843796ff9910dcbd219d40457f8bf46cffa091112cc13163d",
+      "note": null
+    },
+    {
+      "id": "noaa-insitu-co2-smo",
+      "kind": "dataset",
+      "name": "In-situ CO2, American Samoa, monthly",
+      "publisher": "NOAA GML",
+      "homepage": "https://gml.noaa.gov/ccgg/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Pétron, G., et al. (2026), Atmospheric Carbon Dioxide Dry Air Mole Fractions from continuous measurements at Mauna Loa, Hawaii, Utqiaġvik, Alaska, American Samoa and South Pole, 1973-present. NOAA Global Monitoring Laboratory. https://doi.org/10.15138/yaf1-bk21",
+      "url": "https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_smo_surface-insitu_1_ccgg_MonthlyData.txt",
+      "retrieved_at": "2026-12-09T08:41:22.947369Z",
+      "sha256": "1c1a2cc6befbb385bc555b9e1bfa09e04aec3fbe45061e000cb124963f91d2c9",
+      "note": null
+    },
+    {
+      "id": "noaa-insitu-co2-spo",
+      "kind": "dataset",
+      "name": "In-situ CO2, South Pole, monthly",
+      "publisher": "NOAA GML",
+      "homepage": "https://gml.noaa.gov/ccgg/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Pétron, G., et al. (2026), Atmospheric Carbon Dioxide Dry Air Mole Fractions from continuous measurements at Mauna Loa, Hawaii, Utqiaġvik, Alaska, American Samoa and South Pole, 1973-present. NOAA Global Monitoring Laboratory. https://doi.org/10.15138/yaf1-bk21",
+      "url": "https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_spo_surface-insitu_1_ccgg_MonthlyData.txt",
+      "retrieved_at": "2026-12-09T08:41:23.742753Z",
+      "sha256": "627246df504d2f2f16c8f8cac465b9300b437ffa93e82998edc437c498b86d3d",
+      "note": null
+    },
+    {
+      "id": "smithsonian-gvp",
+      "kind": "literature",
+      "name": "Volcanoes of the World (eruption dates)",
+      "publisher": "Smithsonian Global Volcanism Program",
+      "homepage": "https://volcano.si.edu/",
+      "licence": "Cited values (facts, not reproduced text)",
+      "citation": "Global Volcanism Program, Volcanoes of the World (database). Smithsonian Institution.",
+      "url": null,
+      "retrieved_at": null,
+      "sha256": null,
+      "note": "Start dates of the Agung 1963, El Chichón 1982, Pinatubo 1991 and Mauna Loa 2022 eruptions."
+    },
+    {
+      "id": "owid-co2",
+      "kind": "dataset",
+      "name": "CO2 and greenhouse gas emissions (Global Carbon Budget, processed by OWID)",
+      "publisher": "Global Carbon Budget / Our World in Data",
+      "homepage": "https://github.com/owid/co2-data",
+      "licence": "CC BY 4.0",
+      "citation": "Global Carbon Budget (Friedlingstein et al.), with major processing by Our World in Data. https://ourworldindata.org/co2-and-greenhouse-gas-emissions",
+      "url": "https://nyc3.digitaloceanspaces.com/owid-public/data/co2/owid-co2-data.csv",
+      "retrieved_at": "2026-12-09T08:41:28.039088Z",
+      "sha256": "f659db45a92b7cd295e950c4ee9733104000a331657a96e630e00e1ec95076ca",
+      "note": null
+    },
+    {
+      "id": "gerlach-2011-volcanic-co2",
+      "kind": "literature",
+      "name": "Volcanic versus anthropogenic carbon dioxide",
+      "publisher": "Gerlach (2011), Eos",
+      "homepage": "https://doi.org/10.1029/2011EO240001",
+      "licence": "Cited values (facts, not reproduced text)",
+      "citation": "Gerlach, T. (2011), Volcanic versus anthropogenic carbon dioxide. Eos, Transactions AGU, 92(24), 201-202.",
+      "url": null,
+      "retrieved_at": null,
+      "sha256": null,
+      "note": "Global volcanic CO2 emissions (on land and undersea): preferred estimate 0.26 Gt CO2 per year; published estimates range 0.13-0.44 Gt per year."
+    },
+    {
+      "id": "gcb-ppm-conversion",
+      "kind": "literature",
+      "name": "Global Carbon Budget unit conversions",
+      "publisher": "Friedlingstein et al. (2023), ESSD",
+      "homepage": "https://doi.org/10.5194/essd-15-5301-2023",
+      "licence": "Cited values (facts, not reproduced text)",
+      "citation": "Friedlingstein, P., et al. (2023), Global Carbon Budget 2023. Earth System Science Data, 15, 5301-5369.",
+      "url": null,
+      "retrieved_at": null,
+      "sha256": null,
+      "note": "1 ppm of atmospheric CO2 = 2.124 Gt carbon; 1 Gt carbon = 3.664 Gt CO2 (Table 1)."
+    }
+  ],
+  "datasets": [
+    {
+      "id": "long-record",
+      "title": "Atmospheric CO2 over 800,000 years",
+      "description": "Antarctic ice-core composite until direct measurement began, then Mauna Loa annual means. ppm.",
+      "file": "data/long-record.csv",
+      "rows": 1920,
+      "columns": [
+        {
+          "name": "year_ce",
+          "dtype": "Float64",
+          "description": "Calendar year (negative = BCE)"
+        },
+        {
+          "name": "years_ago",
+          "dtype": "Float64",
+          "description": "Years before the year after the latest measurement"
+        },
+        {
+          "name": "co2_ppm",
+          "dtype": "Float64",
+          "description": "CO2, parts per million"
+        },
+        {
+          "name": "record",
+          "dtype": "String",
+          "description": "Ice core or direct measurement"
+        }
+      ],
+      "source_ids": [
+        "bereiter-2015-ice-core-co2",
+        "noaa-mlo-co2-annual"
+      ]
+    },
+    {
+      "id": "stations-monthly",
+      "title": "Monthly CO2 at four monitoring stations",
+      "description": "Mauna Loa from 1958; Utqiaġvik, American Samoa, South Pole from the 1970s.",
+      "file": "data/stations-monthly.csv",
+      "rows": 2616,
+      "columns": [
+        {
+          "name": "decimal_year",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "station",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "co2_ppm",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "noaa-mlo-co2-monthly",
+        "noaa-insitu-co2-brw",
+        "noaa-insitu-co2-smo",
+        "noaa-insitu-co2-spo"
+      ]
+    },
+    {
+      "id": "major-eruptions",
+      "title": "Major volcanic eruptions since 1958",
+      "description": "Start dates of the largest eruptions during the direct CO2 record.",
+      "file": "data/major-eruptions.csv",
+      "rows": 4,
+      "columns": [
+        {
+          "name": "name",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "decimal_year",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "date",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "label",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "tooltip",
+          "dtype": "String",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "smithsonian-gvp"
+      ]
+    },
+    {
+      "id": "humans-vs-volcanoes",
+      "title": "Annual CO2 emissions: humans vs all volcanoes",
+      "description": "Billion tonnes (Gt) CO2 per year. Volcanic value is a published range.",
+      "file": "data/humans-vs-volcanoes.csv",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "source",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "gt_co2",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "low_gt_co2",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "high_gt_co2",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "owid-co2",
+        "gerlach-2011-volcanic-co2"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "CO2 we emit vs CO2 that stays in the air",
+      "description": "Human emissions (fossil + land use) converted to ppm, and the measured annual rise at Mauna Loa.",
+      "file": "data/budget.csv",
+      "rows": 64,
+      "columns": [
+        {
+          "name": "year",
+          "dtype": "Int64",
+          "description": null
+        },
+        {
+          "name": "emitted_ppm",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "observed_rise_ppm",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "owid-co2",
+        "noaa-mlo-co2-annual",
+        "gcb-ppm-conversion"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "long-view-800k",
+      "title": "CO₂ is higher now than at any point in the last 800,000 years",
+      "subtitle": "Ice cores trap tiny bubbles of ancient air. The modern rise is the vertical line at the far right.",
+      "group": "long-view",
+      "view_label": "800,000 years",
+      "zoomable": true,
+      "alt_text": "Line chart of atmospheric CO2. Ice cores show it ranging between about 174 and 299 ppm for 800,000 years; direct measurements then rise to 427 ppm in 2025.",
+      "spec": "charts/long-view-800k.vl.json",
+      "png": "charts/long-view-800k.png",
+      "svg": "charts/long-view-800k.svg",
+      "dataset_ids": [
+        "long-record"
+      ],
+      "source_ids": [
+        "bereiter-2015-ice-core-co2",
+        "noaa-mlo-co2-annual"
+      ]
+    },
+    {
+      "id": "long-view-2000",
+      "title": "CO₂ is higher now than at any point in the last 800,000 years",
+      "subtitle": "Steady for nearly 2,000 years, then a sharp rise from the 1800s.",
+      "group": "long-view",
+      "view_label": "Last 2,000 years",
+      "zoomable": true,
+      "alt_text": "Line chart of atmospheric CO2. Ice cores show it ranging between about 174 and 299 ppm for 800,000 years; direct measurements then rise to 427 ppm in 2025.",
+      "spec": "charts/long-view-2000.vl.json",
+      "png": "charts/long-view-2000.png",
+      "svg": "charts/long-view-2000.svg",
+      "dataset_ids": [
+        "long-record"
+      ],
+      "source_ids": [
+        "bereiter-2015-ice-core-co2",
+        "noaa-mlo-co2-annual"
+      ]
+    },
+    {
+      "id": "long-view-log",
+      "title": "CO₂ is higher now than at any point in the last 800,000 years",
+      "subtitle": "A log time scale squeezes the deep past and stretches recent decades, so both fit.",
+      "group": "long-view",
+      "view_label": "Both, on one scale",
+      "zoomable": true,
+      "alt_text": "Line chart of atmospheric CO2. Ice cores show it ranging between about 174 and 299 ppm for 800,000 years; direct measurements then rise to 427 ppm in 2025.",
+      "spec": "charts/long-view-log.vl.json",
+      "png": "charts/long-view-log.png",
+      "svg": "charts/long-view-log.svg",
+      "dataset_ids": [
+        "long-record"
+      ],
+      "source_ids": [
+        "bereiter-2015-ice-core-co2",
+        "noaa-mlo-co2-annual"
+      ]
+    },
+    {
+      "id": "stations",
+      "title": "The same rise everywhere, from the Arctic to the South Pole",
+      "subtitle": "Monthly CO₂ at four monitoring stations. Grey lines mark major volcanic eruptions.",
+      "group": null,
+      "view_label": null,
+      "zoomable": true,
+      "alt_text": "Line chart of monthly CO2 at Mauna Loa, Utqiaġvik (Alaska), American Samoa and the South Pole. All four rise together; the Alaska line zig-zags strongly each year, the South Pole line barely at all. Vertical lines mark the Agung, El Chichón, Pinatubo and Mauna Loa eruptions; none causes a visible jump.",
+      "spec": "charts/stations.vl.json",
+      "png": "charts/stations.png",
+      "svg": "charts/stations.svg",
+      "dataset_ids": [
+        "stations-monthly",
+        "major-eruptions"
+      ],
+      "source_ids": [
+        "noaa-mlo-co2-monthly",
+        "noaa-insitu-co2-brw",
+        "noaa-insitu-co2-smo",
+        "noaa-insitu-co2-spo",
+        "smithsonian-gvp"
+      ]
+    },
+    {
+      "id": "humans-vs-volcanoes",
+      "title": "Humans emit about 160 times more CO₂ than all the world's volcanoes",
+      "subtitle": "Billion tonnes of CO₂ per year",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Bar chart. Human emissions: 41.4 billion tonnes of CO2 a year. All volcanoes: about 0.26 billion tonnes, too small to see at this scale.",
+      "spec": "charts/humans-vs-volcanoes.vl.json",
+      "png": "charts/humans-vs-volcanoes.png",
+      "svg": "charts/humans-vs-volcanoes.svg",
+      "dataset_ids": [
+        "humans-vs-volcanoes"
+      ],
+      "source_ids": [
+        "owid-co2",
+        "gerlach-2011-volcanic-co2"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Only about 47% of the CO₂ we emit stays in the air",
+      "subtitle": "ppm per year. The gap between the lines is CO₂ absorbed by oceans and land.",
+      "group": null,
+      "view_label": null,
+      "zoomable": true,
+      "alt_text": "Two lines from 1960 to 2023. Emissions converted to ppm rise steadily to about 5.2 ppm a year; the measured rise is noisier and averages 2.4 ppm a year over 2014-2023, always below the emissions line.",
+      "spec": "charts/budget.vl.json",
+      "png": "charts/budget.png",
+      "svg": "charts/budget.svg",
+      "dataset_ids": [
+        "budget"
+      ],
+      "source_ids": [
+        "owid-co2",
+        "noaa-mlo-co2-annual",
+        "gcb-ppm-conversion"
+      ]
+    }
+  ],
+  "key_figures": [
+    {
+      "id": "latest-ppm",
+      "label": "Mauna Loa average, 2025",
+      "value": 427.35,
+      "unit": "ppm",
+      "display": "427 ppm",
+      "dataset_ids": [
+        "long-record"
+      ]
+    },
+    {
+      "id": "natural-max-ppm",
+      "label": "Highest natural level in 800,000 years",
+      "value": 298.6,
+      "unit": "ppm",
+      "display": "299 ppm",
+      "dataset_ids": [
+        "long-record"
+      ]
+    },
+    {
+      "id": "preindustrial-ppm",
+      "label": "Before the Industrial Revolution (1700s)",
+      "value": 278.394375,
+      "unit": "ppm",
+      "display": "278 ppm",
+      "dataset_ids": [
+        "long-record"
+      ]
+    },
+    {
+      "id": "rise-since-preindustrial",
+      "label": "Increase since the 1700s",
+      "value": 53.5052567064259,
+      "unit": "%",
+      "display": "54%",
+      "dataset_ids": [
+        "long-record"
+      ]
+    },
+    {
+      "id": "human-gt",
+      "label": "Human CO₂ emissions, 2023",
+      "value": 41.41648000000001,
+      "unit": "billion tonnes",
+      "display": "41.4 billion tonnes",
+      "dataset_ids": [
+        "humans-vs-volcanoes"
+      ]
+    },
+    {
+      "id": "volcanic-gt",
+      "label": "All volcanoes, per year",
+      "value": 0.26,
+      "unit": "billion tonnes",
+      "display": "0.26 billion tonnes",
+      "dataset_ids": [
+        "humans-vs-volcanoes"
+      ]
+    },
+    {
+      "id": "human-volcano-ratio",
+      "label": "Human emissions vs volcanoes",
+      "value": 159.29415384615388,
+      "unit": "×",
+      "display": "159×",
+      "dataset_ids": [
+        "humans-vs-volcanoes"
+      ]
+    },
+    {
+      "id": "emitted-ppm",
+      "label": "CO₂ our emissions would add each year (2014–2023 average)",
+      "value": 5.199648910044489,
+      "unit": "ppm",
+      "display": "5.2 ppm",
+      "dataset_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "observed-ppm",
+      "label": "How much CO₂ actually rose each year (2014–2023)",
+      "value": 2.4339999999999975,
+      "unit": "ppm",
+      "display": "2.4 ppm",
+      "dataset_ids": [
+        "budget"
+      ]
+    },
+    {
+      "id": "absorbed-pct",
+      "label": "Share soaked up by oceans and plants",
+      "value": 53.18914714995302,
+      "unit": "%",
+      "display": "53%",
+      "dataset_ids": [
+        "budget"
+      ]
+    }
+  ]
+}

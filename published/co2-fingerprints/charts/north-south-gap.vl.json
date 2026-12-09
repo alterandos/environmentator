@@ -1,0 +1,467 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "name": "data-a169f3722a0fcd1f519b79367ffeaaf9"
+   },
+   "mark": {
+    "type": "point",
+    "color": "#257de0",
+    "opacity": 0.9
+   },
+   "encoding": {
+    "tooltip": [
+     {
+      "field": "year",
+      "format": "d",
+      "title": "Year",
+      "type": "quantitative"
+     },
+     {
+      "field": "fossil_gt",
+      "format": ".0f",
+      "title": "Fossil CO\u2082 emissions (billion tonnes per year)",
+      "type": "quantitative"
+     },
+     {
+      "field": "north_minus_south_ppm",
+      "format": ".1f",
+      "title": "Arctic minus South Pole (ppm)",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": ".0f",
+      "tickMinStep": 1
+     },
+     "field": "fossil_gt",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "Fossil CO\u2082 emissions (billion tonnes per year)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ".1f"
+     },
+     "field": "north_minus_south_ppm",
+     "scale": {
+      "zero": false
+     },
+     "title": "Arctic minus South Pole (ppm)",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "layer": [
+    {
+     "mark": {
+      "type": "point",
+      "color": "#ec4647",
+      "opacity": 1,
+      "size": 96.0
+     },
+     "encoding": {
+      "x": {
+       "field": "fossil_gt",
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "north_minus_south_ppm",
+       "type": "quantitative"
+      }
+     }
+    },
+    {
+     "mark": {
+      "type": "text",
+      "align": "center",
+      "baseline": "middle",
+      "color": "#191919",
+      "dx": 0,
+      "dy": -14
+     },
+     "encoding": {
+      "text": {
+       "field": "label",
+       "type": "nominal"
+      },
+      "x": {
+       "field": "fossil_gt",
+       "type": "quantitative"
+      },
+      "y": {
+       "field": "north_minus_south_ppm",
+       "type": "quantitative"
+      }
+     }
+    }
+   ],
+   "data": {
+    "name": "data-bec0fe1be3ed3b7fe898a6e3558eee6f"
+   }
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-a169f3722a0fcd1f519b79367ffeaaf9": [
+   {
+    "year": 1976,
+    "fossil_gt": 17.989111,
+    "north_minus_south_ppm": 3.580000000000041
+   },
+   {
+    "year": 1977,
+    "fossil_gt": 18.498635,
+    "north_minus_south_ppm": 3.167500000000018
+   },
+   {
+    "year": 1980,
+    "fossil_gt": 19.488523,
+    "north_minus_south_ppm": 3.0883333333333667
+   },
+   {
+    "year": 1981,
+    "fossil_gt": 19.022902,
+    "north_minus_south_ppm": 3.6899999999999977
+   },
+   {
+    "year": 1982,
+    "fossil_gt": 18.871098000000003,
+    "north_minus_south_ppm": 3.380833333333328
+   },
+   {
+    "year": 1984,
+    "fossil_gt": 19.647801,
+    "north_minus_south_ppm": 3.0850000000000364
+   },
+   {
+    "year": 1985,
+    "fossil_gt": 20.311902,
+    "north_minus_south_ppm": 3.00750000000005
+   },
+   {
+    "year": 1986,
+    "fossil_gt": 20.614963,
+    "north_minus_south_ppm": 3.4633333333333667
+   },
+   {
+    "year": 1987,
+    "fossil_gt": 21.250074,
+    "north_minus_south_ppm": 2.7749999999999773
+   },
+   {
+    "year": 1988,
+    "fossil_gt": 22.085131,
+    "north_minus_south_ppm": 3.909999999999968
+   },
+   {
+    "year": 1989,
+    "fossil_gt": 22.386637,
+    "north_minus_south_ppm": 4.185000000000059
+   },
+   {
+    "year": 1990,
+    "fossil_gt": 22.728988,
+    "north_minus_south_ppm": 3.759999999999991
+   },
+   {
+    "year": 1991,
+    "fossil_gt": 23.186101999999998,
+    "north_minus_south_ppm": 4.679166666666674
+   },
+   {
+    "year": 1992,
+    "fossil_gt": 22.528171999999998,
+    "north_minus_south_ppm": 3.4908333333333417
+   },
+   {
+    "year": 1993,
+    "fossil_gt": 22.755787,
+    "north_minus_south_ppm": 2.951666666666654
+   },
+   {
+    "year": 1994,
+    "fossil_gt": 22.992947,
+    "north_minus_south_ppm": 3.4933333333333394
+   },
+   {
+    "year": 1995,
+    "fossil_gt": 23.532084,
+    "north_minus_south_ppm": 3.9341666666666697
+   },
+   {
+    "year": 1996,
+    "fossil_gt": 24.258168,
+    "north_minus_south_ppm": 4.121666666666783
+   },
+   {
+    "year": 1997,
+    "fossil_gt": 24.401906,
+    "north_minus_south_ppm": 3.675833333333287
+   },
+   {
+    "year": 1998,
+    "fossil_gt": 24.303777,
+    "north_minus_south_ppm": 3.847500000000025
+   },
+   {
+    "year": 1999,
+    "fossil_gt": 24.853729,
+    "north_minus_south_ppm": 3.70583333333326
+   },
+   {
+    "year": 2000,
+    "fossil_gt": 25.510553,
+    "north_minus_south_ppm": 4.093333333333305
+   },
+   {
+    "year": 2001,
+    "fossil_gt": 25.706293000000002,
+    "north_minus_south_ppm": 3.9524999999999864
+   },
+   {
+    "year": 2003,
+    "fossil_gt": 27.669490000000003,
+    "north_minus_south_ppm": 4.33416666666659
+   },
+   {
+    "year": 2004,
+    "fossil_gt": 28.632506000000003,
+    "north_minus_south_ppm": 3.828333333333319
+   },
+   {
+    "year": 2005,
+    "fossil_gt": 29.614395000000002,
+    "north_minus_south_ppm": 4.363333333333344
+   },
+   {
+    "year": 2006,
+    "fossil_gt": 30.628396000000002,
+    "north_minus_south_ppm": 4.81583333333333
+   },
+   {
+    "year": 2007,
+    "fossil_gt": 31.534645,
+    "north_minus_south_ppm": 4.232500000000073
+   },
+   {
+    "year": 2008,
+    "fossil_gt": 32.074199,
+    "north_minus_south_ppm": 4.707500000000039
+   },
+   {
+    "year": 2009,
+    "fossil_gt": 31.541922,
+    "north_minus_south_ppm": 4.083333333333371
+   },
+   {
+    "year": 2010,
+    "fossil_gt": 33.355902,
+    "north_minus_south_ppm": 4.81583333333333
+   },
+   {
+    "year": 2011,
+    "fossil_gt": 34.504539,
+    "north_minus_south_ppm": 5.164999999999964
+   },
+   {
+    "year": 2012,
+    "fossil_gt": 35.00002,
+    "north_minus_south_ppm": 5.005833333333271
+   },
+   {
+    "year": 2013,
+    "fossil_gt": 35.301656,
+    "north_minus_south_ppm": 5.082499999999982
+   },
+   {
+    "year": 2014,
+    "fossil_gt": 35.450094,
+    "north_minus_south_ppm": 4.939166666666722
+   },
+   {
+    "year": 2015,
+    "fossil_gt": 35.404898,
+    "north_minus_south_ppm": 4.663333333333355
+   },
+   {
+    "year": 2016,
+    "fossil_gt": 35.416656,
+    "north_minus_south_ppm": 4.305833333333339
+   },
+   {
+    "year": 2017,
+    "fossil_gt": 35.989898000000004,
+    "north_minus_south_ppm": 5.881666666666661
+   },
+   {
+    "year": 2018,
+    "fossil_gt": 36.730426,
+    "north_minus_south_ppm": 5.259999999999991
+   },
+   {
+    "year": 2019,
+    "fossil_gt": 37.104273,
+    "north_minus_south_ppm": 4.9375
+   },
+   {
+    "year": 2020,
+    "fossil_gt": 35.126527,
+    "north_minus_south_ppm": 5.380833333333328
+   },
+   {
+    "year": 2021,
+    "fossil_gt": 36.991734,
+    "north_minus_south_ppm": 5.554166666666731
+   },
+   {
+    "year": 2022,
+    "fossil_gt": 37.293836000000006,
+    "north_minus_south_ppm": 5.8250000000000455
+   },
+   {
+    "year": 2023,
+    "fossil_gt": 37.79157,
+    "north_minus_south_ppm": 5.4908333333333985
+   }
+  ],
+  "data-bec0fe1be3ed3b7fe898a6e3558eee6f": [
+   {
+    "year": 1976,
+    "fossil_gt": 17.989111,
+    "north_minus_south_ppm": 3.580000000000041,
+    "label": "1976"
+   },
+   {
+    "year": 2023,
+    "fossil_gt": 37.79157,
+    "north_minus_south_ppm": 5.4908333333333985,
+    "label": "2023"
+   }
+  ]
+ }
+}

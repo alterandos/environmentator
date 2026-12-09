@@ -1,0 +1,332 @@
+{
+  "schema_version": 2,
+  "slug": "co2-fingerprints",
+  "title": "How we know it's fossil fuels: the fingerprints",
+  "summary": "Carbon isotopes, falling oxygen, a growing north-south gap and an acidifying ocean all point to the same culprit: burning fossil fuels.",
+  "generated_at": "2026-12-09T08:52:49.112099Z",
+  "sources": [
+    {
+      "id": "scripps-d13c-mlo",
+      "kind": "dataset",
+      "name": "δ13C of atmospheric CO2, Mauna Loa, monthly flask",
+      "publisher": "Scripps CO2 Program",
+      "homepage": "https://scrippsco2.ucsd.edu/",
+      "licence": "Freely available with attribution (Scripps CO2 / O2 Programs, UC San Diego)",
+      "citation": "Keeling, C. D., et al. (2005), Atmospheric CO2 and 13CO2 exchange with the terrestrial biosphere and oceans from 1978 to 2000: observations and carbon cycle implications, pp. 83-113 in A History of Atmospheric CO2 and its Effects on Plants, Animals, and Ecosystems (Ehleringer, Cerling, Dearing, eds.), Springer.",
+      "url": "https://keelinglabsites.ucsd.edu/websitedataco2/monthly_flask_c13_mlo.csv",
+      "retrieved_at": "2026-12-09T08:43:29.549551Z",
+      "sha256": "de34d5fc0ba34923ba7c2f0a765d401f01c888cd54e3c4122d4ed3677d628368",
+      "note": null
+    },
+    {
+      "id": "scripps-o2-alt",
+      "kind": "dataset",
+      "name": "Atmospheric O2/N2, Alert, Canada, monthly",
+      "publisher": "Scripps O2 Program",
+      "homepage": "https://scrippso2.ucsd.edu/",
+      "licence": "Freely available with attribution (Scripps CO2 / O2 Programs, UC San Diego)",
+      "citation": "Scripps O2 Program (R. F. Keeling), Scripps Institution of Oceanography. See Keeling, R. F. and Manning, A. C. (2014), Studies of recent changes in atmospheric O2 content, Treatise on Geochemistry (2nd ed.), 5, 385-404.",
+      "url": "https://keelinglabsites.ucsd.edu/websitedatao2/monthly_o2_alt.csv",
+      "retrieved_at": "2026-12-09T08:43:30.697662Z",
+      "sha256": "0da1663e89058ed6255c38844dc78c26ca3bae76165632da8930eb7681ed4561",
+      "note": null
+    },
+    {
+      "id": "scripps-o2-cgo",
+      "kind": "dataset",
+      "name": "Atmospheric O2/N2, Cape Grim, Australia, monthly",
+      "publisher": "Scripps O2 Program",
+      "homepage": "https://scrippso2.ucsd.edu/",
+      "licence": "Freely available with attribution (Scripps CO2 / O2 Programs, UC San Diego)",
+      "citation": "Scripps O2 Program (R. F. Keeling), Scripps Institution of Oceanography. See Keeling, R. F. and Manning, A. C. (2014), Studies of recent changes in atmospheric O2 content, Treatise on Geochemistry (2nd ed.), 5, 385-404.",
+      "url": "https://keelinglabsites.ucsd.edu/websitedatao2/monthly_o2_cgo.csv",
+      "retrieved_at": "2026-12-09T08:43:31.835862Z",
+      "sha256": "74f921ada8095940a39d389875f3301df45b79126d5bf57fe7550be62e593c6d",
+      "note": null
+    },
+    {
+      "id": "noaa-insitu-co2-brw",
+      "kind": "dataset",
+      "name": "In-situ CO2, Utqiaġvik (Barrow), Alaska, monthly",
+      "publisher": "NOAA GML",
+      "homepage": "https://gml.noaa.gov/ccgg/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Pétron, G., et al. (2026), Atmospheric Carbon Dioxide Dry Air Mole Fractions from continuous measurements at Mauna Loa, Hawaii, Utqiaġvik, Alaska, American Samoa and South Pole, 1973-present. NOAA Global Monitoring Laboratory. https://doi.org/10.15138/yaf1-bk21",
+      "url": "https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_brw_surface-insitu_1_ccgg_MonthlyData.txt",
+      "retrieved_at": "2026-12-09T08:41:22.069698Z",
+      "sha256": "712bc4275063b09843796ff9910dcbd219d40457f8bf46cffa091112cc13163d",
+      "note": null
+    },
+    {
+      "id": "noaa-insitu-co2-spo",
+      "kind": "dataset",
+      "name": "In-situ CO2, South Pole, monthly",
+      "publisher": "NOAA GML",
+      "homepage": "https://gml.noaa.gov/ccgg/",
+      "licence": "Public domain (CC0-1.0), NOAA",
+      "citation": "Pétron, G., et al. (2026), Atmospheric Carbon Dioxide Dry Air Mole Fractions from continuous measurements at Mauna Loa, Hawaii, Utqiaġvik, Alaska, American Samoa and South Pole, 1973-present. NOAA Global Monitoring Laboratory. https://doi.org/10.15138/yaf1-bk21",
+      "url": "https://gml.noaa.gov/aftp/data/trace_gases/co2/in-situ/surface/txt/co2_spo_surface-insitu_1_ccgg_MonthlyData.txt",
+      "retrieved_at": "2026-12-09T08:41:23.742753Z",
+      "sha256": "627246df504d2f2f16c8f8cac465b9300b437ffa93e82998edc437c498b86d3d",
+      "note": null
+    },
+    {
+      "id": "owid-co2",
+      "kind": "dataset",
+      "name": "CO2 and greenhouse gas emissions (Global Carbon Budget, processed by OWID)",
+      "publisher": "Global Carbon Budget / Our World in Data",
+      "homepage": "https://github.com/owid/co2-data",
+      "licence": "CC BY 4.0",
+      "citation": "Global Carbon Budget (Friedlingstein et al.), with major processing by Our World in Data. https://ourworldindata.org/co2-and-greenhouse-gas-emissions",
+      "url": "https://nyc3.digitaloceanspaces.com/owid-public/data/co2/owid-co2-data.csv",
+      "retrieved_at": "2026-12-09T08:41:28.039088Z",
+      "sha256": "f659db45a92b7cd295e950c4ee9733104000a331657a96e630e00e1ec95076ca",
+      "note": null
+    },
+    {
+      "id": "hot-surface-co2",
+      "kind": "dataset",
+      "name": "Hawaii Ocean Time-series surface CO2 system (Station ALOHA)",
+      "publisher": "University of Hawaiʻi (HOT)",
+      "homepage": "https://hahana.soest.hawaii.edu/hot/hotco2/hotco2.html",
+      "licence": "Freely available with citation",
+      "citation": "Adapted from Dore, J. E., Lukas, R., Sadler, D. W., Church, M. J., and Karl, D. M. (2009), Physical and biogeochemical modulation of ocean acidification in the central North Pacific. PNAS 106, 12235-12240.",
+      "url": "https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2.txt",
+      "retrieved_at": "2026-12-09T08:43:33.106532Z",
+      "sha256": "4356aa4650188b99f623ac2423e4d5a2af4b189077fd1efd1e2cfd8167161665",
+      "note": null
+    }
+  ],
+  "datasets": [
+    {
+      "id": "d13c-mauna-loa",
+      "title": "Carbon-13 in atmospheric CO2, Mauna Loa",
+      "description": "δ13C (per mil), seasonal cycle removed, measured months only.",
+      "file": "data/d13c-mauna-loa.csv",
+      "rows": 532,
+      "columns": [
+        {
+          "name": "decimal_year",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "d13c_permil",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "scripps-d13c-mlo"
+      ]
+    },
+    {
+      "id": "oxygen",
+      "title": "Atmospheric oxygen (O2/N2 ratio)",
+      "description": "per meg relative to a reference, seasonal cycle removed.",
+      "file": "data/oxygen.csv",
+      "rows": 826,
+      "columns": [
+        {
+          "name": "decimal_year",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "station",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "o2_permeg",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "scripps-o2-alt",
+        "scripps-o2-cgo"
+      ]
+    },
+    {
+      "id": "north-south-gap",
+      "title": "Arctic minus South Pole CO2, vs fossil emissions",
+      "description": "Annual mean CO2 at Utqiaġvik (Alaska) minus the South Pole (complete years only), with that year's fossil CO2 emissions in billion tonnes.",
+      "file": "data/north-south-gap.csv",
+      "rows": 44,
+      "columns": [
+        {
+          "name": "year",
+          "dtype": "Int64",
+          "description": null
+        },
+        {
+          "name": "fossil_gt",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "north_minus_south_ppm",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "noaa-insitu-co2-brw",
+        "noaa-insitu-co2-spo",
+        "owid-co2"
+      ]
+    },
+    {
+      "id": "ocean-ph",
+      "title": "Surface ocean pH, Station ALOHA (Hawaii)",
+      "description": "Calculated in-situ pH of surface seawater, one value per cruise.",
+      "file": "data/ocean-ph.csv",
+      "rows": 346,
+      "columns": [
+        {
+          "name": "decimal_year",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "ph",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "hot-surface-co2"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "isotopes",
+      "title": "The carbon in the air increasingly looks like fossil carbon",
+      "subtitle": "Carbon-13 in CO₂ at Mauna Loa (δ¹³C, ‰). Plants and fossil fuels are low in carbon-13, so adding them pushes this down.",
+      "group": null,
+      "view_label": null,
+      "zoomable": true,
+      "alt_text": "Line chart: δ13C at Mauna Loa falls steadily from about -7.6 in 1980 to about -8.8 recently.",
+      "spec": "charts/isotopes.vl.json",
+      "png": "charts/isotopes.png",
+      "svg": "charts/isotopes.svg",
+      "dataset_ids": [
+        "d13c-mauna-loa"
+      ],
+      "source_ids": [
+        "scripps-d13c-mlo"
+      ]
+    },
+    {
+      "id": "oxygen",
+      "title": "Oxygen is falling, because burning uses it up",
+      "subtitle": "Change in atmospheric oxygen, per meg (seasonal cycle removed). About 5 per meg equals 1 ppm of oxygen.",
+      "group": null,
+      "view_label": null,
+      "zoomable": true,
+      "alt_text": "Two lines, Alert (Arctic) and Cape Grim (Australia), both falling steadily since about 1990.",
+      "spec": "charts/oxygen.vl.json",
+      "png": "charts/oxygen.png",
+      "svg": "charts/oxygen.svg",
+      "dataset_ids": [
+        "oxygen"
+      ],
+      "source_ids": [
+        "scripps-o2-alt",
+        "scripps-o2-cgo"
+      ]
+    },
+    {
+      "id": "north-south-gap",
+      "title": "The more fossil fuel we burn, the bigger the north–south gap",
+      "subtitle": "Each dot is a year: CO₂ in the Arctic minus the South Pole (ppm), against global fossil emissions. Correlation r = 0.89.",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Scatter plot: as yearly fossil emissions grow from about 17 to 37 billion tonnes, the Arctic-minus-South-Pole CO2 difference grows with it.",
+      "spec": "charts/north-south-gap.vl.json",
+      "png": "charts/north-south-gap.png",
+      "svg": "charts/north-south-gap.svg",
+      "dataset_ids": [
+        "north-south-gap"
+      ],
+      "source_ids": [
+        "noaa-insitu-co2-brw",
+        "noaa-insitu-co2-spo",
+        "owid-co2"
+      ]
+    },
+    {
+      "id": "ocean-ph",
+      "title": "The ocean is turning more acidic: it is soaking up CO₂, not releasing it",
+      "subtitle": "Surface seawater pH near Hawaii. Lower pH = more acidic.",
+      "group": null,
+      "view_label": null,
+      "zoomable": true,
+      "alt_text": "Line chart of surface ocean pH at Station ALOHA falling from about 8.11 in 1988.",
+      "spec": "charts/ocean-ph.vl.json",
+      "png": "charts/ocean-ph.png",
+      "svg": "charts/ocean-ph.svg",
+      "dataset_ids": [
+        "ocean-ph"
+      ],
+      "source_ids": [
+        "hot-surface-co2"
+      ]
+    }
+  ],
+  "key_figures": [
+    {
+      "id": "d13c-change-per-decade",
+      "label": "Change in carbon-13 per decade",
+      "value": -0.2609737135099384,
+      "unit": "‰",
+      "display": "-0.26‰",
+      "dataset_ids": [
+        "d13c-mauna-loa"
+      ]
+    },
+    {
+      "id": "o2-per-year",
+      "label": "Oxygen change per year (Alert)",
+      "value": -21.88788704153103,
+      "unit": "per meg",
+      "display": "-22 per meg",
+      "dataset_ids": [
+        "oxygen"
+      ]
+    },
+    {
+      "id": "o2-ppm-per-year",
+      "label": "Oxygen change per year, in ppm",
+      "value": -4.559976466985631,
+      "unit": "ppm",
+      "display": "-4.6 ppm",
+      "dataset_ids": [
+        "oxygen"
+      ]
+    },
+    {
+      "id": "gap-correlation",
+      "label": "Correlation of north–south gap with fossil emissions",
+      "value": 0.8882529828074449,
+      "unit": "",
+      "display": "0.89",
+      "dataset_ids": [
+        "north-south-gap"
+      ]
+    },
+    {
+      "id": "ph-change-per-decade",
+      "label": "Ocean pH change per decade",
+      "value": -0.019425458198207523,
+      "unit": "",
+      "display": "-0.019",
+      "dataset_ids": [
+        "ocean-ph"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4410 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line"
+   },
+   "encoding": {
+    "color": {
+     "field": "station",
+     "scale": {
+      "domain": [
+       "Alert, Canada (Arctic)",
+       "Cape Grim, Australia"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230"
+      ]
+     },
+     "sort": [
+      "Alert, Canada (Arctic)",
+      "Cape Grim, Australia"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "detail": {
+     "field": "station",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickMinStep": 1
+     },
+     "field": "decimal_year",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "Year",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ",.0f"
+     },
+     "field": "o2_permeg",
+     "scale": {
+      "zero": false
+     },
+     "title": "per meg",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point"
+   },
+   "encoding": {
+    "color": {
+     "field": "station",
+     "scale": {
+      "domain": [
+       "Alert, Canada (Arctic)",
+       "Cape Grim, Australia"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230"
+      ]
+     },
+     "sort": [
+      "Alert, Canada (Arctic)",
+      "Cape Grim, Australia"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "opacity": {
+     "condition": {
+      "param": "param_ea8cd0c07e2e054c",
+      "value": 1,
+      "empty": false
+     },
+     "value": 0
+    },
+    "tooltip": [
+     {
+      "field": "station",
+      "title": " ",
+      "type": "nominal"
+     },
+     {
+      "field": "decimal_year",
+      "format": "d",
+      "title": "Year",
+      "type": "quantitative"
+     },
+     {
+      "field": "o2_permeg",
+      "format": ",.0f",
+      "title": "per meg",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickMinStep": 1
+     },
+     "field": "decimal_year",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "Year",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ",.0f"
+     },
+     "field": "o2_permeg",
+     "scale": {
+      "zero": false
+     },
+     "title": "per meg",
+     "type": "quantitative"
+    }
+   },
+   "name": "view_3713785713db264c_1"
+  }
+ ],
+ "data": {
+  "name": "data-86edec6bba70b84cd8fd846125e32a3e"
+ },
+ "params": [
+  {
+   "name": "param_ea8cd0c07e2e054c",
+   "select": {
+    "type": "point",
+    "fields": [
+     "decimal_year",
+     "station"
+    ],
+    "nearest": true,
+    "on": "pointerover"
+   },
+   "views": [
+    "view_3713785713db264c_1"
+   ]
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-86edec6bba70b84cd8fd846125e32a3e": [
+   {
+    "decimal_year": 1989.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -99.39
+   },
+   {
+    "decimal_year": 1989.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -102.64
+   },
+   {
+    "decimal_year": 1991.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -114.36
+   },
+   {
+    "decimal_year": 1991.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -115.32
+   },
+   {
+    "decimal_year": 1991.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -134.69
+   },
+   {
+    "decimal_year": 1991.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -133.97
+   },
+   {
+    "decimal_year": 1991.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -129.74
+   },
+   {
+    "decimal_year": 1991.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -141.11
+   },
+   {
+    "decimal_year": 1991.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -130.46
+   },
+   {
+    "decimal_year": 1991.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -138.07
+   },
+   {
+    "decimal_year": 1991.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -137.53
+   },
+   {
+    "decimal_year": 1992.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -140.71
+   },
+   {
+    "decimal_year": 1992.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -132.71
+   },
+   {
+    "decimal_year": 1992.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -143.9
+   },
+   {
+    "decimal_year": 1992.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -140.9
+   },
+   {
+    "decimal_year": 1992.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -140.0
+   },
+   {
+    "decimal_year": 1992.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -141.01
+   },
+   {
+    "decimal_year": 1992.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -137.16
+   },
+   {
+    "decimal_year": 1992.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -140.37
+   },
+   {
+    "decimal_year": 1992.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -138.16
+   },
+   {
+    "decimal_year": 1992.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -130.85
+   },
+   {
+    "decimal_year": 1992.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -136.98
+   },
+   {
+    "decimal_year": 1992.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -140.85
+   },
+   {
+    "decimal_year": 1993.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -125.66
+   },
+   {
+    "decimal_year": 1993.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -135.52
+   },
+   {
+    "decimal_year": 1993.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -138.38
+   },
+   {
+    "decimal_year": 1993.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -149.39
+   },
+   {
+    "decimal_year": 1993.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -143.25
+   },
+   {
+    "decimal_year": 1993.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -147.89
+   },
+   {
+    "decimal_year": 1993.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -146.59
+   },
+   {
+    "decimal_year": 1993.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -161.71
+   },
+   {
+    "decimal_year": 1993.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -154.07
+   },
+   {
+    "decimal_year": 1993.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -155.27
+   },
+   {
+    "decimal_year": 1993.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -146.28
+   },
+   {
+    "decimal_year": 1993.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -145.16
+   },
+   {
+    "decimal_year": 1994.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -151.86
+   },
+   {
+    "decimal_year": 1994.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -154.29
+   },
+   {
+    "decimal_year": 1994.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -162.02
+   },
+   {
+    "decimal_year": 1994.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -158.06
+   },
+   {
+    "decimal_year": 1994.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -163.45
+   },
+   {
+    "decimal_year": 1994.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -156.67
+   },
+   {
+    "decimal_year": 1994.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -169.48
+   },
+   {
+    "decimal_year": 1994.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -167.02
+   },
+   {
+    "decimal_year": 1994.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -170.14
+   },
+   {
+    "decimal_year": 1994.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -178.99
+   },
+   {
+    "decimal_year": 1994.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -169.8
+   },
+   {
+    "decimal_year": 1994.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -172.11
+   },
+   {
+    "decimal_year": 1995.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -181.57
+   },
+   {
+    "decimal_year": 1995.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -178.27
+   },
+   {
+    "decimal_year": 1995.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -175.53
+   },
+   {
+    "decimal_year": 1995.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -186.6
+   },
+   {
+    "decimal_year": 1995.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -176.98
+   },
+   {
+    "decimal_year": 1995.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -183.93
+   },
+   {
+    "decimal_year": 1995.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -191.22
+   },
+   {
+    "decimal_year": 1995.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -192.34
+   },
+   {
+    "decimal_year": 1995.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -195.3
+   },
+   {
+    "decimal_year": 1995.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -188.31
+   },
+   {
+    "decimal_year": 1995.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -192.97
+   },
+   {
+    "decimal_year": 1995.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -193.97
+   },
+   {
+    "decimal_year": 1996.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -185.37
+   },
+   {
+    "decimal_year": 1996.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -183.6
+   },
+   {
+    "decimal_year": 1996.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -187.28
+   },
+   {
+    "decimal_year": 1996.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -190.09
+   },
+   {
+    "decimal_year": 1996.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -191.86
+   },
+   {
+    "decimal_year": 1996.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -208.49
+   },
+   {
+    "decimal_year": 1996.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -222.88
+   },
+   {
+    "decimal_year": 1996.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -207.54
+   },
+   {
+    "decimal_year": 1996.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -211.75
+   },
+   {
+    "decimal_year": 1996.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -201.9
+   },
+   {
+    "decimal_year": 1996.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -202.23
+   },
+   {
+    "decimal_year": 1996.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -196.12
+   },
+   {
+    "decimal_year": 1997.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -203.2
+   },
+   {
+    "decimal_year": 1997.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -202.59
+   },
+   {
+    "decimal_year": 1997.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -201.37
+   },
+   {
+    "decimal_year": 1997.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -201.6
+   },
+   {
+    "decimal_year": 1997.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -209.13
+   },
+   {
+    "decimal_year": 1997.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -203.09
+   },
+   {
+    "decimal_year": 1997.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -217.64
+   },
+   {
+    "decimal_year": 1997.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -217.11
+   },
+   {
+    "decimal_year": 1997.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -220.13
+   },
+   {
+    "decimal_year": 1997.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -220.45
+   },
+   {
+    "decimal_year": 1997.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -210.97
+   },
+   {
+    "decimal_year": 1997.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -214.1
+   },
+   {
+    "decimal_year": 1998.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -212.3
+   },
+   {
+    "decimal_year": 1998.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -217.42
+   },
+   {
+    "decimal_year": 1998.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -226.71
+   },
+   {
+    "decimal_year": 1998.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -222.15
+   },
+   {
+    "decimal_year": 1998.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -227.86
+   },
+   {
+    "decimal_year": 1998.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -224.97
+   },
+   {
+    "decimal_year": 1998.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -242.19
+   },
+   {
+    "decimal_year": 1998.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -235.27
+   },
+   {
+    "decimal_year": 1998.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -243.13
+   },
+   {
+    "decimal_year": 1998.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -236.7
+   },
+   {
+    "decimal_year": 1998.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -237.83
+   },
+   {
+    "decimal_year": 1998.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -236.07
+   },
+   {
+    "decimal_year": 1999.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -236.31
+   },
+   {
+    "decimal_year": 1999.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -238.38
+   },
+   {
+    "decimal_year": 1999.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -230.08
+   },
+   {
+    "decimal_year": 1999.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -236.14
+   },
+   {
+    "decimal_year": 1999.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -238.75
+   },
+   {
+    "decimal_year": 1999.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -242.71
+   },
+   {
+    "decimal_year": 1999.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -250.41
+   },
+   {
+    "decimal_year": 1999.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -251.98
+   },
+   {
+    "decimal_year": 1999.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -249.95
+   },
+   {
+    "decimal_year": 1999.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -244.45
+   },
+   {
+    "decimal_year": 1999.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -250.04
+   },
+   {
+    "decimal_year": 1999.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -246.9
+   },
+   {
+    "decimal_year": 2000.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -244.16
+   },
+   {
+    "decimal_year": 2000.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -260.75
+   },
+   {
+    "decimal_year": 2000.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -260.39
+   },
+   {
+    "decimal_year": 2000.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -260.54
+   },
+   {
+    "decimal_year": 2000.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -272.06
+   },
+   {
+    "decimal_year": 2000.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -269.98
+   },
+   {
+    "decimal_year": 2000.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -277.67
+   },
+   {
+    "decimal_year": 2000.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -279.54
+   },
+   {
+    "decimal_year": 2000.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -278.16
+   },
+   {
+    "decimal_year": 2000.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -280.1
+   },
+   {
+    "decimal_year": 2000.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -275.25
+   },
+   {
+    "decimal_year": 2000.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -269.62
+   },
+   {
+    "decimal_year": 2001.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -277.78
+   },
+   {
+    "decimal_year": 2001.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -273.81
+   },
+   {
+    "decimal_year": 2001.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -280.58
+   },
+   {
+    "decimal_year": 2001.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -286.83
+   },
+   {
+    "decimal_year": 2001.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -289.84
+   },
+   {
+    "decimal_year": 2001.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -284.06
+   },
+   {
+    "decimal_year": 2001.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -283.01
+   },
+   {
+    "decimal_year": 2001.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -294.39
+   },
+   {
+    "decimal_year": 2001.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -294.19
+   },
+   {
+    "decimal_year": 2001.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -298.9
+   },
+   {
+    "decimal_year": 2001.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -301.22
+   },
+   {
+    "decimal_year": 2001.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -296.78
+   },
+   {
+    "decimal_year": 2002.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -284.34
+   },
+   {
+    "decimal_year": 2002.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -290.22
+   },
+   {
+    "decimal_year": 2002.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -294.63
+   },
+   {
+    "decimal_year": 2002.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -297.5
+   },
+   {
+    "decimal_year": 2002.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -310.03
+   },
+   {
+    "decimal_year": 2002.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -321.97
+   },
+   {
+    "decimal_year": 2002.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -316.63
+   },
+   {
+    "decimal_year": 2002.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -314.24
+   },
+   {
+    "decimal_year": 2002.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -321.42
+   },
+   {
+    "decimal_year": 2002.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -307.33
+   },
+   {
+    "decimal_year": 2002.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -321.86
+   },
+   {
+    "decimal_year": 2003.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -316.59
+   },
+   {
+    "decimal_year": 2003.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -325.94
+   },
+   {
+    "decimal_year": 2003.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -321.96
+   },
+   {
+    "decimal_year": 2003.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -330.62
+   },
+   {
+    "decimal_year": 2003.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -336.12
+   },
+   {
+    "decimal_year": 2003.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -323.31
+   },
+   {
+    "decimal_year": 2003.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -333.86
+   },
+   {
+    "decimal_year": 2003.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -341.37
+   },
+   {
+    "decimal_year": 2003.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -342.19
+   },
+   {
+    "decimal_year": 2003.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -333.85
+   },
+   {
+    "decimal_year": 2003.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -334.2
+   },
+   {
+    "decimal_year": 2003.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -336.52
+   },
+   {
+    "decimal_year": 2004.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -339.42
+   },
+   {
+    "decimal_year": 2004.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -334.38
+   },
+   {
+    "decimal_year": 2004.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -332.79
+   },
+   {
+    "decimal_year": 2004.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -347.74
+   },
+   {
+    "decimal_year": 2004.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -347.76
+   },
+   {
+    "decimal_year": 2004.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -357.06
+   },
+   {
+    "decimal_year": 2004.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -359.66
+   },
+   {
+    "decimal_year": 2004.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -360.31
+   },
+   {
+    "decimal_year": 2004.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -354.49
+   },
+   {
+    "decimal_year": 2004.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -354.08
+   },
+   {
+    "decimal_year": 2004.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -351.7
+   },
+   {
+    "decimal_year": 2004.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -351.24
+   },
+   {
+    "decimal_year": 2005.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -369.38
+   },
+   {
+    "decimal_year": 2005.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -359.59
+   },
+   {
+    "decimal_year": 2005.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -356.56
+   },
+   {
+    "decimal_year": 2005.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -366.54
+   },
+   {
+    "decimal_year": 2005.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -357.99
+   },
+   {
+    "decimal_year": 2005.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -375.84
+   },
+   {
+    "decimal_year": 2005.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -361.66
+   },
+   {
+    "decimal_year": 2005.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -372.24
+   },
+   {
+    "decimal_year": 2005.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -372.29
+   },
+   {
+    "decimal_year": 2005.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -374.87
+   },
+   {
+    "decimal_year": 2005.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -385.56
+   },
+   {
+    "decimal_year": 2005.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -389.56
+   },
+   {
+    "decimal_year": 2006.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -371.41
+   },
+   {
+    "decimal_year": 2006.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -373.37
+   },
+   {
+    "decimal_year": 2006.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -383.01
+   },
+   {
+    "decimal_year": 2006.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -386.34
+   },
+   {
+    "decimal_year": 2006.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -390.43
+   },
+   {
+    "decimal_year": 2006.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -403.46
+   },
+   {
+    "decimal_year": 2006.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -416.24
+   },
+   {
+    "decimal_year": 2006.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -400.79
+   },
+   {
+    "decimal_year": 2006.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -398.74
+   },
+   {
+    "decimal_year": 2006.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -403.15
+   },
+   {
+    "decimal_year": 2006.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -404.81
+   },
+   {
+    "decimal_year": 2006.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -404.38
+   },
+   {
+    "decimal_year": 2007.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -411.94
+   },
+   {
+    "decimal_year": 2007.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -408.23
+   },
+   {
+    "decimal_year": 2007.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -408.25
+   },
+   {
+    "decimal_year": 2007.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -402.67
+   },
+   {
+    "decimal_year": 2007.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -408.69
+   },
+   {
+    "decimal_year": 2007.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -413.16
+   },
+   {
+    "decimal_year": 2007.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -415.3
+   },
+   {
+    "decimal_year": 2007.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -410.37
+   },
+   {
+    "decimal_year": 2007.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -411.61
+   },
+   {
+    "decimal_year": 2007.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -419.26
+   },
+   {
+    "decimal_year": 2007.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -420.37
+   },
+   {
+    "decimal_year": 2007.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -428.91
+   },
+   {
+    "decimal_year": 2008.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -424.76
+   },
+   {
+    "decimal_year": 2008.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -429.94
+   },
+   {
+    "decimal_year": 2008.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -436.07
+   },
+   {
+    "decimal_year": 2008.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -436.33
+   },
+   {
+    "decimal_year": 2008.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -437.9
+   },
+   {
+    "decimal_year": 2008.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -428.23
+   },
+   {
+    "decimal_year": 2008.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -441.77
+   },
+   {
+    "decimal_year": 2008.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -438.9
+   },
+   {
+    "decimal_year": 2008.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -441.63
+   },
+   {
+    "decimal_year": 2008.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -451.45
+   },
+   {
+    "decimal_year": 2008.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -450.29
+   },
+   {
+    "decimal_year": 2009.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -451.78
+   },
+   {
+    "decimal_year": 2009.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -449.41
+   },
+   {
+    "decimal_year": 2009.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -435.34
+   },
+   {
+    "decimal_year": 2009.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -450.72
+   },
+   {
+    "decimal_year": 2009.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -458.31
+   },
+   {
+    "decimal_year": 2009.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -451.26
+   },
+   {
+    "decimal_year": 2009.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -446.98
+   },
+   {
+    "decimal_year": 2009.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -455.16
+   },
+   {
+    "decimal_year": 2009.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -450.12
+   },
+   {
+    "decimal_year": 2009.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -458.26
+   },
+   {
+    "decimal_year": 2009.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -454.55
+   },
+   {
+    "decimal_year": 2010.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -459.15
+   },
+   {
+    "decimal_year": 2010.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -462.92
+   },
+   {
+    "decimal_year": 2010.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -470.25
+   },
+   {
+    "decimal_year": 2010.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -477.07
+   },
+   {
+    "decimal_year": 2010.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -486.61
+   },
+   {
+    "decimal_year": 2010.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -471.18
+   },
+   {
+    "decimal_year": 2010.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -483.01
+   },
+   {
+    "decimal_year": 2010.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -489.4
+   },
+   {
+    "decimal_year": 2010.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -485.41
+   },
+   {
+    "decimal_year": 2010.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -488.74
+   },
+   {
+    "decimal_year": 2010.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -478.17
+   },
+   {
+    "decimal_year": 2011.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -485.19
+   },
+   {
+    "decimal_year": 2011.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -488.03
+   },
+   {
+    "decimal_year": 2011.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -491.35
+   },
+   {
+    "decimal_year": 2011.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -498.08
+   },
+   {
+    "decimal_year": 2011.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -495.08
+   },
+   {
+    "decimal_year": 2011.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -493.53
+   },
+   {
+    "decimal_year": 2011.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -502.9
+   },
+   {
+    "decimal_year": 2011.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -492.63
+   },
+   {
+    "decimal_year": 2011.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -496.82
+   },
+   {
+    "decimal_year": 2011.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -499.3
+   },
+   {
+    "decimal_year": 2011.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -513.3
+   },
+   {
+    "decimal_year": 2011.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -513.46
+   },
+   {
+    "decimal_year": 2012.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -522.39
+   },
+   {
+    "decimal_year": 2012.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -514.33
+   },
+   {
+    "decimal_year": 2012.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -512.85
+   },
+   {
+    "decimal_year": 2012.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -524.13
+   },
+   {
+    "decimal_year": 2012.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -516.07
+   },
+   {
+    "decimal_year": 2012.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -487.82
+   },
+   {
+    "decimal_year": 2012.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -518.57
+   },
+   {
+    "decimal_year": 2012.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -522.44
+   },
+   {
+    "decimal_year": 2012.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -529.7
+   },
+   {
+    "decimal_year": 2012.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -531.71
+   },
+   {
+    "decimal_year": 2012.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -528.06
+   },
+   {
+    "decimal_year": 2012.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -530.78
+   },
+   {
+    "decimal_year": 2013.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -536.81
+   },
+   {
+    "decimal_year": 2013.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -534.98
+   },
+   {
+    "decimal_year": 2013.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -534.65
+   },
+   {
+    "decimal_year": 2013.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -535.73
+   },
+   {
+    "decimal_year": 2013.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -547.41
+   },
+   {
+    "decimal_year": 2013.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -544.97
+   },
+   {
+    "decimal_year": 2013.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -554.88
+   },
+   {
+    "decimal_year": 2013.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -552.49
+   },
+   {
+    "decimal_year": 2013.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -552.99
+   },
+   {
+    "decimal_year": 2013.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -558.72
+   },
+   {
+    "decimal_year": 2013.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -565.08
+   },
+   {
+    "decimal_year": 2013.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -559.08
+   },
+   {
+    "decimal_year": 2014.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -559.69
+   },
+   {
+    "decimal_year": 2014.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -563.35
+   },
+   {
+    "decimal_year": 2014.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -585.12
+   },
+   {
+    "decimal_year": 2014.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -565.96
+   },
+   {
+    "decimal_year": 2014.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -568.21
+   },
+   {
+    "decimal_year": 2014.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -577.23
+   },
+   {
+    "decimal_year": 2014.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -577.25
+   },
+   {
+    "decimal_year": 2014.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -571.35
+   },
+   {
+    "decimal_year": 2014.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -560.79
+   },
+   {
+    "decimal_year": 2014.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -575.19
+   },
+   {
+    "decimal_year": 2014.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -571.04
+   },
+   {
+    "decimal_year": 2014.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -587.99
+   },
+   {
+    "decimal_year": 2015.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -584.5
+   },
+   {
+    "decimal_year": 2015.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -590.47
+   },
+   {
+    "decimal_year": 2015.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -595.77
+   },
+   {
+    "decimal_year": 2015.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -584.62
+   },
+   {
+    "decimal_year": 2015.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -594.0
+   },
+   {
+    "decimal_year": 2015.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -586.3
+   },
+   {
+    "decimal_year": 2015.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -597.28
+   },
+   {
+    "decimal_year": 2015.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -596.14
+   },
+   {
+    "decimal_year": 2015.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -598.75
+   },
+   {
+    "decimal_year": 2015.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -603.83
+   },
+   {
+    "decimal_year": 2015.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -609.29
+   },
+   {
+    "decimal_year": 2015.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -605.63
+   },
+   {
+    "decimal_year": 2016.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -605.63
+   },
+   {
+    "decimal_year": 2016.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -616.02
+   },
+   {
+    "decimal_year": 2016.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -610.24
+   },
+   {
+    "decimal_year": 2016.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -616.84
+   },
+   {
+    "decimal_year": 2016.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -613.35
+   },
+   {
+    "decimal_year": 2016.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -606.98
+   },
+   {
+    "decimal_year": 2016.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -618.75
+   },
+   {
+    "decimal_year": 2016.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -623.14
+   },
+   {
+    "decimal_year": 2016.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -620.68
+   },
+   {
+    "decimal_year": 2016.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -630.24
+   },
+   {
+    "decimal_year": 2016.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -635.02
+   },
+   {
+    "decimal_year": 2016.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -640.17
+   },
+   {
+    "decimal_year": 2017.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -648.12
+   },
+   {
+    "decimal_year": 2017.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -646.93
+   },
+   {
+    "decimal_year": 2017.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -650.49
+   },
+   {
+    "decimal_year": 2017.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -651.19
+   },
+   {
+    "decimal_year": 2017.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -655.88
+   },
+   {
+    "decimal_year": 2017.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -659.81
+   },
+   {
+    "decimal_year": 2017.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -649.82
+   },
+   {
+    "decimal_year": 2017.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -652.9
+   },
+   {
+    "decimal_year": 2017.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -648.89
+   },
+   {
+    "decimal_year": 2017.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -658.02
+   },
+   {
+    "decimal_year": 2017.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -656.45
+   },
+   {
+    "decimal_year": 2017.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -660.37
+   },
+   {
+    "decimal_year": 2018.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -672.11
+   },
+   {
+    "decimal_year": 2018.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -674.62
+   },
+   {
+    "decimal_year": 2018.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -675.36
+   },
+   {
+    "decimal_year": 2018.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -676.88
+   },
+   {
+    "decimal_year": 2018.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -670.86
+   },
+   {
+    "decimal_year": 2018.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -673.56
+   },
+   {
+    "decimal_year": 2018.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -666.83
+   },
+   {
+    "decimal_year": 2018.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -672.32
+   },
+   {
+    "decimal_year": 2018.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -678.53
+   },
+   {
+    "decimal_year": 2018.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -678.16
+   },
+   {
+    "decimal_year": 2018.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -680.23
+   },
+   {
+    "decimal_year": 2018.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -686.72
+   },
+   {
+    "decimal_year": 2019.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -683.01
+   },
+   {
+    "decimal_year": 2019.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -692.7
+   },
+   {
+    "decimal_year": 2019.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -699.89
+   },
+   {
+    "decimal_year": 2019.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -684.85
+   },
+   {
+    "decimal_year": 2019.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -696.01
+   },
+   {
+    "decimal_year": 2019.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -689.77
+   },
+   {
+    "decimal_year": 2019.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -707.5
+   },
+   {
+    "decimal_year": 2019.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -707.02
+   },
+   {
+    "decimal_year": 2019.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -699.71
+   },
+   {
+    "decimal_year": 2019.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -707.79
+   },
+   {
+    "decimal_year": 2019.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -714.85
+   },
+   {
+    "decimal_year": 2019.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -716.19
+   },
+   {
+    "decimal_year": 2020.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -718.9
+   },
+   {
+    "decimal_year": 2020.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -729.79
+   },
+   {
+    "decimal_year": 2020.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -725.1
+   },
+   {
+    "decimal_year": 2020.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -730.75
+   },
+   {
+    "decimal_year": 2020.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -728.19
+   },
+   {
+    "decimal_year": 2020.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -719.59
+   },
+   {
+    "decimal_year": 2020.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -728.11
+   },
+   {
+    "decimal_year": 2020.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -718.9
+   },
+   {
+    "decimal_year": 2020.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -728.9
+   },
+   {
+    "decimal_year": 2020.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -735.67
+   },
+   {
+    "decimal_year": 2020.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -746.11
+   },
+   {
+    "decimal_year": 2020.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -737.57
+   },
+   {
+    "decimal_year": 2021.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -743.7
+   },
+   {
+    "decimal_year": 2021.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -751.17
+   },
+   {
+    "decimal_year": 2021.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -749.27
+   },
+   {
+    "decimal_year": 2021.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -742.94
+   },
+   {
+    "decimal_year": 2021.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -745.77
+   },
+   {
+    "decimal_year": 2021.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -754.86
+   },
+   {
+    "decimal_year": 2021.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -736.67
+   },
+   {
+    "decimal_year": 2021.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -736.43
+   },
+   {
+    "decimal_year": 2021.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -755.96
+   },
+   {
+    "decimal_year": 2021.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -752.91
+   },
+   {
+    "decimal_year": 2021.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -769.78
+   },
+   {
+    "decimal_year": 2021.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -765.68
+   },
+   {
+    "decimal_year": 2022.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -787.27
+   },
+   {
+    "decimal_year": 2022.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -779.68
+   },
+   {
+    "decimal_year": 2022.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -776.46
+   },
+   {
+    "decimal_year": 2022.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -771.6
+   },
+   {
+    "decimal_year": 2022.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -778.46
+   },
+   {
+    "decimal_year": 2022.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -787.05
+   },
+   {
+    "decimal_year": 2022.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -762.2
+   },
+   {
+    "decimal_year": 2022.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -782.86
+   },
+   {
+    "decimal_year": 2022.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -772.76
+   },
+   {
+    "decimal_year": 2022.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -776.97
+   },
+   {
+    "decimal_year": 2022.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -790.7
+   },
+   {
+    "decimal_year": 2022.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -784.71
+   },
+   {
+    "decimal_year": 2023.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -792.57
+   },
+   {
+    "decimal_year": 2023.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -790.85
+   },
+   {
+    "decimal_year": 2023.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -794.33
+   },
+   {
+    "decimal_year": 2023.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -798.84
+   },
+   {
+    "decimal_year": 2023.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -803.6
+   },
+   {
+    "decimal_year": 2023.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -799.18
+   },
+   {
+    "decimal_year": 2023.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -792.87
+   },
+   {
+    "decimal_year": 2023.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -798.3
+   },
+   {
+    "decimal_year": 2023.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -808.16
+   },
+   {
+    "decimal_year": 2023.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -805.78
+   },
+   {
+    "decimal_year": 2023.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -806.69
+   },
+   {
+    "decimal_year": 2023.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -820.02
+   },
+   {
+    "decimal_year": 2024.041,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -824.01
+   },
+   {
+    "decimal_year": 2024.1257,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -817.81
+   },
+   {
+    "decimal_year": 2024.2049,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -822.71
+   },
+   {
+    "decimal_year": 2024.2896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -831.82
+   },
+   {
+    "decimal_year": 2024.3716,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -833.73
+   },
+   {
+    "decimal_year": 2024.4563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -827.62
+   },
+   {
+    "decimal_year": 2024.5383,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -817.6
+   },
+   {
+    "decimal_year": 2024.623,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -826.11
+   },
+   {
+    "decimal_year": 2024.7077,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -835.47
+   },
+   {
+    "decimal_year": 2024.7896,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -844.57
+   },
+   {
+    "decimal_year": 2024.8743,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -855.75
+   },
+   {
+    "decimal_year": 2024.9563,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -845.45
+   },
+   {
+    "decimal_year": 2025.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -850.13
+   },
+   {
+    "decimal_year": 2025.126,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -858.81
+   },
+   {
+    "decimal_year": 2025.2027,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -859.08
+   },
+   {
+    "decimal_year": 2025.2877,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -859.04
+   },
+   {
+    "decimal_year": 2025.3699,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -857.16
+   },
+   {
+    "decimal_year": 2025.4548,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -858.93
+   },
+   {
+    "decimal_year": 2025.537,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -837.05
+   },
+   {
+    "decimal_year": 2025.6219,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -834.43
+   },
+   {
+    "decimal_year": 2025.7068,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -860.76
+   },
+   {
+    "decimal_year": 2025.789,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -862.49
+   },
+   {
+    "decimal_year": 2025.874,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -868.19
+   },
+   {
+    "decimal_year": 2025.9562,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -871.92
+   },
+   {
+    "decimal_year": 2026.0411,
+    "station": "Alert, Canada (Arctic)",
+    "o2_permeg": -887.72
+   },
+   {
+    "decimal_year": 1991.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -105.09
+   },
+   {
+    "decimal_year": 1991.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -85.52
+   },
+   {
+    "decimal_year": 1991.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -77.7
+   },
+   {
+    "decimal_year": 1991.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -85.81
+   },
+   {
+    "decimal_year": 1991.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -86.88
+   },
+   {
+    "decimal_year": 1991.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -86.9
+   },
+   {
+    "decimal_year": 1991.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -93.34
+   },
+   {
+    "decimal_year": 1991.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -100.01
+   },
+   {
+    "decimal_year": 1991.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -104.98
+   },
+   {
+    "decimal_year": 1991.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -92.05
+   },
+   {
+    "decimal_year": 1992.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -83.75
+   },
+   {
+    "decimal_year": 1992.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -78.4
+   },
+   {
+    "decimal_year": 1992.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -91.24
+   },
+   {
+    "decimal_year": 1992.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -102.35
+   },
+   {
+    "decimal_year": 1992.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -104.0
+   },
+   {
+    "decimal_year": 1992.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -107.31
+   },
+   {
+    "decimal_year": 1992.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -108.78
+   },
+   {
+    "decimal_year": 1992.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -111.71
+   },
+   {
+    "decimal_year": 1992.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -116.26
+   },
+   {
+    "decimal_year": 1992.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -129.67
+   },
+   {
+    "decimal_year": 1992.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -119.04
+   },
+   {
+    "decimal_year": 1992.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -120.29
+   },
+   {
+    "decimal_year": 1993.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -103.42
+   },
+   {
+    "decimal_year": 1993.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -103.41
+   },
+   {
+    "decimal_year": 1993.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -115.74
+   },
+   {
+    "decimal_year": 1993.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -113.4
+   },
+   {
+    "decimal_year": 1993.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -117.96
+   },
+   {
+    "decimal_year": 1993.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -111.45
+   },
+   {
+    "decimal_year": 1993.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -113.92
+   },
+   {
+    "decimal_year": 1993.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -114.61
+   },
+   {
+    "decimal_year": 1993.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -121.08
+   },
+   {
+    "decimal_year": 1993.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -115.36
+   },
+   {
+    "decimal_year": 1993.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -131.56
+   },
+   {
+    "decimal_year": 1993.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -125.67
+   },
+   {
+    "decimal_year": 1994.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -137.84
+   },
+   {
+    "decimal_year": 1994.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -128.65
+   },
+   {
+    "decimal_year": 1994.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -129.53
+   },
+   {
+    "decimal_year": 1994.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -129.58
+   },
+   {
+    "decimal_year": 1994.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -130.88
+   },
+   {
+    "decimal_year": 1994.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -128.57
+   },
+   {
+    "decimal_year": 1994.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -129.67
+   },
+   {
+    "decimal_year": 1994.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -136.03
+   },
+   {
+    "decimal_year": 1994.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -139.92
+   },
+   {
+    "decimal_year": 1994.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -139.89
+   },
+   {
+    "decimal_year": 1994.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -152.1
+   },
+   {
+    "decimal_year": 1994.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -146.29
+   },
+   {
+    "decimal_year": 1995.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -140.07
+   },
+   {
+    "decimal_year": 1995.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -139.8
+   },
+   {
+    "decimal_year": 1995.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -141.91
+   },
+   {
+    "decimal_year": 1995.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -152.42
+   },
+   {
+    "decimal_year": 1995.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -149.63
+   },
+   {
+    "decimal_year": 1995.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -148.15
+   },
+   {
+    "decimal_year": 1995.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -151.62
+   },
+   {
+    "decimal_year": 1995.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -153.75
+   },
+   {
+    "decimal_year": 1995.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -159.69
+   },
+   {
+    "decimal_year": 1995.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -171.31
+   },
+   {
+    "decimal_year": 1995.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -161.13
+   },
+   {
+    "decimal_year": 1995.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -167.47
+   },
+   {
+    "decimal_year": 1996.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -169.14
+   },
+   {
+    "decimal_year": 1996.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -166.86
+   },
+   {
+    "decimal_year": 1996.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -168.21
+   },
+   {
+    "decimal_year": 1996.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -156.63
+   },
+   {
+    "decimal_year": 1996.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -164.97
+   },
+   {
+    "decimal_year": 1996.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -159.25
+   },
+   {
+    "decimal_year": 1996.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -163.72
+   },
+   {
+    "decimal_year": 1996.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -164.12
+   },
+   {
+    "decimal_year": 1996.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -174.07
+   },
+   {
+    "decimal_year": 1996.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -171.74
+   },
+   {
+    "decimal_year": 1996.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -182.8
+   },
+   {
+    "decimal_year": 1996.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -172.88
+   },
+   {
+    "decimal_year": 1997.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -170.82
+   },
+   {
+    "decimal_year": 1997.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -182.35
+   },
+   {
+    "decimal_year": 1997.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -184.14
+   },
+   {
+    "decimal_year": 1997.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -179.04
+   },
+   {
+    "decimal_year": 1997.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -183.94
+   },
+   {
+    "decimal_year": 1997.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -189.1
+   },
+   {
+    "decimal_year": 1997.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -183.85
+   },
+   {
+    "decimal_year": 1997.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -182.09
+   },
+   {
+    "decimal_year": 1997.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -189.16
+   },
+   {
+    "decimal_year": 1997.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -188.0
+   },
+   {
+    "decimal_year": 1997.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -187.9
+   },
+   {
+    "decimal_year": 1997.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -192.64
+   },
+   {
+    "decimal_year": 1998.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -193.56
+   },
+   {
+    "decimal_year": 1998.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -192.16
+   },
+   {
+    "decimal_year": 1998.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -201.38
+   },
+   {
+    "decimal_year": 1998.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -194.94
+   },
+   {
+    "decimal_year": 1998.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -201.2
+   },
+   {
+    "decimal_year": 1998.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -201.46
+   },
+   {
+    "decimal_year": 1998.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -204.43
+   },
+   {
+    "decimal_year": 1998.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -205.62
+   },
+   {
+    "decimal_year": 1998.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -210.51
+   },
+   {
+    "decimal_year": 1998.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -212.84
+   },
+   {
+    "decimal_year": 1998.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -210.91
+   },
+   {
+    "decimal_year": 1998.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -216.83
+   },
+   {
+    "decimal_year": 1999.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -212.32
+   },
+   {
+    "decimal_year": 1999.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -221.8
+   },
+   {
+    "decimal_year": 1999.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -223.96
+   },
+   {
+    "decimal_year": 1999.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -214.76
+   },
+   {
+    "decimal_year": 1999.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -223.71
+   },
+   {
+    "decimal_year": 1999.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -219.1
+   },
+   {
+    "decimal_year": 1999.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -225.76
+   },
+   {
+    "decimal_year": 1999.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -226.94
+   },
+   {
+    "decimal_year": 1999.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -222.89
+   },
+   {
+    "decimal_year": 1999.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -223.86
+   },
+   {
+    "decimal_year": 1999.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -230.02
+   },
+   {
+    "decimal_year": 1999.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -232.65
+   },
+   {
+    "decimal_year": 2000.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -244.25
+   },
+   {
+    "decimal_year": 2000.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -239.18
+   },
+   {
+    "decimal_year": 2000.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -238.86
+   },
+   {
+    "decimal_year": 2000.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -237.49
+   },
+   {
+    "decimal_year": 2000.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -239.56
+   },
+   {
+    "decimal_year": 2000.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -237.86
+   },
+   {
+    "decimal_year": 2000.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -241.07
+   },
+   {
+    "decimal_year": 2000.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -245.11
+   },
+   {
+    "decimal_year": 2000.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -248.81
+   },
+   {
+    "decimal_year": 2000.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -254.42
+   },
+   {
+    "decimal_year": 2000.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -254.65
+   },
+   {
+    "decimal_year": 2000.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -250.44
+   },
+   {
+    "decimal_year": 2001.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -247.13
+   },
+   {
+    "decimal_year": 2001.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -251.65
+   },
+   {
+    "decimal_year": 2001.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -256.01
+   },
+   {
+    "decimal_year": 2001.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -258.35
+   },
+   {
+    "decimal_year": 2001.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -256.76
+   },
+   {
+    "decimal_year": 2001.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -256.73
+   },
+   {
+    "decimal_year": 2001.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -264.22
+   },
+   {
+    "decimal_year": 2001.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -264.45
+   },
+   {
+    "decimal_year": 2001.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -270.73
+   },
+   {
+    "decimal_year": 2001.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -269.81
+   },
+   {
+    "decimal_year": 2001.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -260.56
+   },
+   {
+    "decimal_year": 2001.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -265.7
+   },
+   {
+    "decimal_year": 2002.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -274.42
+   },
+   {
+    "decimal_year": 2002.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -271.19
+   },
+   {
+    "decimal_year": 2002.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -275.78
+   },
+   {
+    "decimal_year": 2002.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -275.41
+   },
+   {
+    "decimal_year": 2002.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -278.67
+   },
+   {
+    "decimal_year": 2002.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -276.15
+   },
+   {
+    "decimal_year": 2002.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -276.78
+   },
+   {
+    "decimal_year": 2002.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -279.3
+   },
+   {
+    "decimal_year": 2002.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -285.77
+   },
+   {
+    "decimal_year": 2002.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -283.41
+   },
+   {
+    "decimal_year": 2002.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -287.51
+   },
+   {
+    "decimal_year": 2003.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -284.04
+   },
+   {
+    "decimal_year": 2003.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -299.27
+   },
+   {
+    "decimal_year": 2003.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -292.88
+   },
+   {
+    "decimal_year": 2003.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -299.18
+   },
+   {
+    "decimal_year": 2003.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -299.72
+   },
+   {
+    "decimal_year": 2003.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -300.09
+   },
+   {
+    "decimal_year": 2003.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -294.76
+   },
+   {
+    "decimal_year": 2003.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -301.51
+   },
+   {
+    "decimal_year": 2003.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -307.4
+   },
+   {
+    "decimal_year": 2003.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -309.43
+   },
+   {
+    "decimal_year": 2003.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -303.66
+   },
+   {
+    "decimal_year": 2003.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -313.61
+   },
+   {
+    "decimal_year": 2004.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -307.5
+   },
+   {
+    "decimal_year": 2004.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -308.99
+   },
+   {
+    "decimal_year": 2004.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -318.57
+   },
+   {
+    "decimal_year": 2004.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -320.41
+   },
+   {
+    "decimal_year": 2004.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -321.5
+   },
+   {
+    "decimal_year": 2004.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -325.23
+   },
+   {
+    "decimal_year": 2004.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -326.96
+   },
+   {
+    "decimal_year": 2004.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -327.34
+   },
+   {
+    "decimal_year": 2004.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -324.72
+   },
+   {
+    "decimal_year": 2004.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -326.56
+   },
+   {
+    "decimal_year": 2004.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -327.56
+   },
+   {
+    "decimal_year": 2004.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -325.83
+   },
+   {
+    "decimal_year": 2005.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -333.24
+   },
+   {
+    "decimal_year": 2005.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -324.53
+   },
+   {
+    "decimal_year": 2005.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -335.88
+   },
+   {
+    "decimal_year": 2005.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -336.15
+   },
+   {
+    "decimal_year": 2005.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -334.32
+   },
+   {
+    "decimal_year": 2005.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -337.85
+   },
+   {
+    "decimal_year": 2005.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -340.28
+   },
+   {
+    "decimal_year": 2005.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -342.84
+   },
+   {
+    "decimal_year": 2005.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -344.16
+   },
+   {
+    "decimal_year": 2005.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -346.54
+   },
+   {
+    "decimal_year": 2005.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -344.53
+   },
+   {
+    "decimal_year": 2005.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -334.73
+   },
+   {
+    "decimal_year": 2006.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -354.08
+   },
+   {
+    "decimal_year": 2006.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -356.7
+   },
+   {
+    "decimal_year": 2006.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -347.97
+   },
+   {
+    "decimal_year": 2006.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -350.96
+   },
+   {
+    "decimal_year": 2006.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -351.71
+   },
+   {
+    "decimal_year": 2006.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -355.0
+   },
+   {
+    "decimal_year": 2006.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -358.37
+   },
+   {
+    "decimal_year": 2006.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -358.38
+   },
+   {
+    "decimal_year": 2006.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -352.42
+   },
+   {
+    "decimal_year": 2006.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -367.87
+   },
+   {
+    "decimal_year": 2006.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -360.41
+   },
+   {
+    "decimal_year": 2006.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -371.84
+   },
+   {
+    "decimal_year": 2007.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -374.02
+   },
+   {
+    "decimal_year": 2007.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -379.44
+   },
+   {
+    "decimal_year": 2007.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -367.01
+   },
+   {
+    "decimal_year": 2007.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -381.87
+   },
+   {
+    "decimal_year": 2007.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -380.21
+   },
+   {
+    "decimal_year": 2007.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -380.49
+   },
+   {
+    "decimal_year": 2007.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -379.88
+   },
+   {
+    "decimal_year": 2007.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -379.74
+   },
+   {
+    "decimal_year": 2007.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -387.49
+   },
+   {
+    "decimal_year": 2007.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -382.75
+   },
+   {
+    "decimal_year": 2007.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -372.84
+   },
+   {
+    "decimal_year": 2008.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -396.74
+   },
+   {
+    "decimal_year": 2008.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -403.44
+   },
+   {
+    "decimal_year": 2008.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -400.01
+   },
+   {
+    "decimal_year": 2008.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -398.59
+   },
+   {
+    "decimal_year": 2008.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -401.33
+   },
+   {
+    "decimal_year": 2008.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -403.85
+   },
+   {
+    "decimal_year": 2008.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -402.38
+   },
+   {
+    "decimal_year": 2008.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -413.3
+   },
+   {
+    "decimal_year": 2008.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -410.24
+   },
+   {
+    "decimal_year": 2008.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -410.89
+   },
+   {
+    "decimal_year": 2008.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -410.31
+   },
+   {
+    "decimal_year": 2008.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -415.06
+   },
+   {
+    "decimal_year": 2009.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -415.78
+   },
+   {
+    "decimal_year": 2009.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -417.69
+   },
+   {
+    "decimal_year": 2009.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -417.47
+   },
+   {
+    "decimal_year": 2009.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -419.56
+   },
+   {
+    "decimal_year": 2009.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -416.0
+   },
+   {
+    "decimal_year": 2009.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -420.74
+   },
+   {
+    "decimal_year": 2009.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -421.41
+   },
+   {
+    "decimal_year": 2009.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -424.57
+   },
+   {
+    "decimal_year": 2009.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -422.99
+   },
+   {
+    "decimal_year": 2009.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -421.67
+   },
+   {
+    "decimal_year": 2009.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -432.24
+   },
+   {
+    "decimal_year": 2010.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -426.58
+   },
+   {
+    "decimal_year": 2010.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -429.58
+   },
+   {
+    "decimal_year": 2010.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -431.54
+   },
+   {
+    "decimal_year": 2010.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -442.07
+   },
+   {
+    "decimal_year": 2010.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -437.35
+   },
+   {
+    "decimal_year": 2010.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -446.95
+   },
+   {
+    "decimal_year": 2010.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -447.14
+   },
+   {
+    "decimal_year": 2010.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -455.12
+   },
+   {
+    "decimal_year": 2010.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -452.53
+   },
+   {
+    "decimal_year": 2010.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -456.8
+   },
+   {
+    "decimal_year": 2011.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -449.9
+   },
+   {
+    "decimal_year": 2011.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -465.89
+   },
+   {
+    "decimal_year": 2011.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -458.09
+   },
+   {
+    "decimal_year": 2011.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -461.87
+   },
+   {
+    "decimal_year": 2011.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -463.08
+   },
+   {
+    "decimal_year": 2011.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -463.89
+   },
+   {
+    "decimal_year": 2011.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -464.61
+   },
+   {
+    "decimal_year": 2011.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -459.06
+   },
+   {
+    "decimal_year": 2011.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -465.96
+   },
+   {
+    "decimal_year": 2011.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -473.93
+   },
+   {
+    "decimal_year": 2011.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -477.57
+   },
+   {
+    "decimal_year": 2011.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -473.93
+   },
+   {
+    "decimal_year": 2012.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -474.41
+   },
+   {
+    "decimal_year": 2012.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -476.07
+   },
+   {
+    "decimal_year": 2012.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -482.67
+   },
+   {
+    "decimal_year": 2012.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -484.73
+   },
+   {
+    "decimal_year": 2012.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -485.32
+   },
+   {
+    "decimal_year": 2012.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -486.15
+   },
+   {
+    "decimal_year": 2012.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -489.39
+   },
+   {
+    "decimal_year": 2012.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -500.58
+   },
+   {
+    "decimal_year": 2012.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -487.98
+   },
+   {
+    "decimal_year": 2012.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -494.05
+   },
+   {
+    "decimal_year": 2012.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -495.19
+   },
+   {
+    "decimal_year": 2012.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -500.92
+   },
+   {
+    "decimal_year": 2013.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -511.1
+   },
+   {
+    "decimal_year": 2013.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -496.5
+   },
+   {
+    "decimal_year": 2013.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -523.22
+   },
+   {
+    "decimal_year": 2013.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -507.3
+   },
+   {
+    "decimal_year": 2013.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -509.09
+   },
+   {
+    "decimal_year": 2013.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -513.15
+   },
+   {
+    "decimal_year": 2013.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -507.9
+   },
+   {
+    "decimal_year": 2013.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -518.25
+   },
+   {
+    "decimal_year": 2013.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -511.86
+   },
+   {
+    "decimal_year": 2013.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -521.9
+   },
+   {
+    "decimal_year": 2013.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -519.11
+   },
+   {
+    "decimal_year": 2013.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -532.48
+   },
+   {
+    "decimal_year": 2014.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -536.28
+   },
+   {
+    "decimal_year": 2014.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -529.87
+   },
+   {
+    "decimal_year": 2014.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -533.34
+   },
+   {
+    "decimal_year": 2014.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -532.5
+   },
+   {
+    "decimal_year": 2014.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -537.51
+   },
+   {
+    "decimal_year": 2014.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -533.97
+   },
+   {
+    "decimal_year": 2014.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -537.36
+   },
+   {
+    "decimal_year": 2014.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -543.03
+   },
+   {
+    "decimal_year": 2014.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -538.52
+   },
+   {
+    "decimal_year": 2014.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -528.25
+   },
+   {
+    "decimal_year": 2014.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -542.7
+   },
+   {
+    "decimal_year": 2014.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -543.58
+   },
+   {
+    "decimal_year": 2015.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -544.56
+   },
+   {
+    "decimal_year": 2015.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -552.43
+   },
+   {
+    "decimal_year": 2015.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -558.05
+   },
+   {
+    "decimal_year": 2015.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -560.6
+   },
+   {
+    "decimal_year": 2015.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -562.34
+   },
+   {
+    "decimal_year": 2015.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -562.4
+   },
+   {
+    "decimal_year": 2015.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -574.97
+   },
+   {
+    "decimal_year": 2015.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -568.78
+   },
+   {
+    "decimal_year": 2015.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -568.21
+   },
+   {
+    "decimal_year": 2015.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -575.56
+   },
+   {
+    "decimal_year": 2015.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -583.16
+   },
+   {
+    "decimal_year": 2015.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -578.88
+   },
+   {
+    "decimal_year": 2016.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -581.83
+   },
+   {
+    "decimal_year": 2016.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -583.89
+   },
+   {
+    "decimal_year": 2016.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -589.83
+   },
+   {
+    "decimal_year": 2016.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -586.83
+   },
+   {
+    "decimal_year": 2016.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -590.65
+   },
+   {
+    "decimal_year": 2016.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -593.79
+   },
+   {
+    "decimal_year": 2016.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -598.56
+   },
+   {
+    "decimal_year": 2016.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -600.83
+   },
+   {
+    "decimal_year": 2016.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -590.07
+   },
+   {
+    "decimal_year": 2016.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -600.79
+   },
+   {
+    "decimal_year": 2016.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -596.02
+   },
+   {
+    "decimal_year": 2016.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -606.93
+   },
+   {
+    "decimal_year": 2017.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -597.23
+   },
+   {
+    "decimal_year": 2017.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -605.52
+   },
+   {
+    "decimal_year": 2017.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -608.03
+   },
+   {
+    "decimal_year": 2017.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -605.22
+   },
+   {
+    "decimal_year": 2017.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -606.1
+   },
+   {
+    "decimal_year": 2017.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -619.01
+   },
+   {
+    "decimal_year": 2017.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -612.19
+   },
+   {
+    "decimal_year": 2017.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -618.26
+   },
+   {
+    "decimal_year": 2017.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -619.53
+   },
+   {
+    "decimal_year": 2017.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -616.83
+   },
+   {
+    "decimal_year": 2017.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -625.94
+   },
+   {
+    "decimal_year": 2017.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -620.67
+   },
+   {
+    "decimal_year": 2018.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -637.18
+   },
+   {
+    "decimal_year": 2018.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -634.84
+   },
+   {
+    "decimal_year": 2018.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -634.98
+   },
+   {
+    "decimal_year": 2018.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -634.23
+   },
+   {
+    "decimal_year": 2018.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -632.34
+   },
+   {
+    "decimal_year": 2018.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -640.08
+   },
+   {
+    "decimal_year": 2018.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -639.55
+   },
+   {
+    "decimal_year": 2018.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -654.56
+   },
+   {
+    "decimal_year": 2018.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -650.72
+   },
+   {
+    "decimal_year": 2018.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -662.82
+   },
+   {
+    "decimal_year": 2018.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -642.78
+   },
+   {
+    "decimal_year": 2019.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -658.99
+   },
+   {
+    "decimal_year": 2019.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -660.13
+   },
+   {
+    "decimal_year": 2019.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -651.76
+   },
+   {
+    "decimal_year": 2019.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -664.26
+   },
+   {
+    "decimal_year": 2019.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -660.28
+   },
+   {
+    "decimal_year": 2019.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -659.75
+   },
+   {
+    "decimal_year": 2019.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -674.74
+   },
+   {
+    "decimal_year": 2019.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -677.81
+   },
+   {
+    "decimal_year": 2019.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -669.13
+   },
+   {
+    "decimal_year": 2019.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -673.16
+   },
+   {
+    "decimal_year": 2019.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -677.57
+   },
+   {
+    "decimal_year": 2019.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -680.11
+   },
+   {
+    "decimal_year": 2020.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -668.32
+   },
+   {
+    "decimal_year": 2020.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -676.63
+   },
+   {
+    "decimal_year": 2020.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -679.92
+   },
+   {
+    "decimal_year": 2020.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -684.08
+   },
+   {
+    "decimal_year": 2020.3716,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -689.01
+   },
+   {
+    "decimal_year": 2020.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -693.32
+   },
+   {
+    "decimal_year": 2020.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -695.46
+   },
+   {
+    "decimal_year": 2020.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -692.78
+   },
+   {
+    "decimal_year": 2020.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -701.07
+   },
+   {
+    "decimal_year": 2020.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -699.71
+   },
+   {
+    "decimal_year": 2020.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -710.04
+   },
+   {
+    "decimal_year": 2021.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -703.14
+   },
+   {
+    "decimal_year": 2021.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -700.43
+   },
+   {
+    "decimal_year": 2021.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -716.96
+   },
+   {
+    "decimal_year": 2021.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -711.35
+   },
+   {
+    "decimal_year": 2021.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -717.65
+   },
+   {
+    "decimal_year": 2021.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -720.11
+   },
+   {
+    "decimal_year": 2021.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -725.98
+   },
+   {
+    "decimal_year": 2021.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -719.64
+   },
+   {
+    "decimal_year": 2021.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -720.76
+   },
+   {
+    "decimal_year": 2021.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -718.22
+   },
+   {
+    "decimal_year": 2022.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -752.06
+   },
+   {
+    "decimal_year": 2022.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -726.9
+   },
+   {
+    "decimal_year": 2022.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -738.92
+   },
+   {
+    "decimal_year": 2022.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -742.38
+   },
+   {
+    "decimal_year": 2022.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -747.98
+   },
+   {
+    "decimal_year": 2022.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -748.37
+   },
+   {
+    "decimal_year": 2022.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -746.29
+   },
+   {
+    "decimal_year": 2022.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -750.03
+   },
+   {
+    "decimal_year": 2022.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -744.05
+   },
+   {
+    "decimal_year": 2022.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -754.28
+   },
+   {
+    "decimal_year": 2022.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -762.54
+   },
+   {
+    "decimal_year": 2023.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -748.2
+   },
+   {
+    "decimal_year": 2023.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -765.64
+   },
+   {
+    "decimal_year": 2023.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -761.02
+   },
+   {
+    "decimal_year": 2023.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -766.73
+   },
+   {
+    "decimal_year": 2023.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -787.87
+   },
+   {
+    "decimal_year": 2023.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -769.56
+   },
+   {
+    "decimal_year": 2023.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -765.5
+   },
+   {
+    "decimal_year": 2023.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -771.8
+   },
+   {
+    "decimal_year": 2023.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -775.9
+   },
+   {
+    "decimal_year": 2023.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -768.73
+   },
+   {
+    "decimal_year": 2023.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -774.76
+   },
+   {
+    "decimal_year": 2024.041,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -803.22
+   },
+   {
+    "decimal_year": 2024.1257,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -786.59
+   },
+   {
+    "decimal_year": 2024.2049,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -783.82
+   },
+   {
+    "decimal_year": 2024.2896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -782.61
+   },
+   {
+    "decimal_year": 2024.4563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -799.3
+   },
+   {
+    "decimal_year": 2024.5383,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -808.27
+   },
+   {
+    "decimal_year": 2024.623,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -789.28
+   },
+   {
+    "decimal_year": 2024.7077,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -804.55
+   },
+   {
+    "decimal_year": 2024.7896,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -806.61
+   },
+   {
+    "decimal_year": 2024.8743,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -803.64
+   },
+   {
+    "decimal_year": 2024.9563,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -808.97
+   },
+   {
+    "decimal_year": 2025.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -810.66
+   },
+   {
+    "decimal_year": 2025.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -819.86
+   },
+   {
+    "decimal_year": 2025.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -818.62
+   },
+   {
+    "decimal_year": 2025.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -820.05
+   },
+   {
+    "decimal_year": 2025.3699,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -830.08
+   },
+   {
+    "decimal_year": 2025.4548,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -825.24
+   },
+   {
+    "decimal_year": 2025.537,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -824.84
+   },
+   {
+    "decimal_year": 2025.6219,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -823.87
+   },
+   {
+    "decimal_year": 2025.7068,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -835.32
+   },
+   {
+    "decimal_year": 2025.789,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -829.25
+   },
+   {
+    "decimal_year": 2025.874,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -824.9
+   },
+   {
+    "decimal_year": 2025.9562,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -829.68
+   },
+   {
+    "decimal_year": 2026.0411,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -839.76
+   },
+   {
+    "decimal_year": 2026.126,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -825.22
+   },
+   {
+    "decimal_year": 2026.2027,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -838.93
+   },
+   {
+    "decimal_year": 2026.2877,
+    "station": "Cape Grim, Australia",
+    "o2_permeg": -835.22
+   }
+  ]
+ }
+}

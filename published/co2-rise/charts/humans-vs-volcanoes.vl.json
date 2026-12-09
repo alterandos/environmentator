@@ -1,0 +1,248 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "color": "#257de0",
+    "size": 24
+   },
+   "encoding": {
+    "tooltip": [
+     {
+      "field": "source",
+      "title": " ",
+      "type": "nominal"
+     },
+     {
+      "field": "gt_co2",
+      "format": ",.2f",
+      "title": "Central estimate",
+      "type": "quantitative"
+     },
+     {
+      "field": "low_gt_co2",
+      "format": ",.2f",
+      "title": "Low",
+      "type": "quantitative"
+     },
+     {
+      "field": "high_gt_co2",
+      "format": ",.2f",
+      "title": "High",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "field": "gt_co2",
+     "title": "Billion tonnes of CO\u2082 per year",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "labelLimit": 320
+     },
+     "field": "source",
+     "sort": null,
+     "title": null,
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#191919",
+    "strokeWidth": 1.5
+   },
+   "encoding": {
+    "x": {
+     "field": "low_gt_co2",
+     "type": "quantitative"
+    },
+    "x2": {
+     "field": "high_gt_co2"
+    },
+    "y": {
+     "axis": {
+      "labelLimit": 320
+     },
+     "field": "source",
+     "sort": null,
+     "title": null,
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "color": "#191919",
+    "dx": 6
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "_label_x",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "labelLimit": 320
+     },
+     "field": "source",
+     "sort": null,
+     "title": null,
+     "type": "nominal"
+    }
+   }
+  }
+ ],
+ "data": {
+  "name": "data-4485d6196e582f753add6e0eede620f5"
+ },
+ "height": 120.0,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-4485d6196e582f753add6e0eede620f5": [
+   {
+    "source": "Humans (2023): fossil fuels, cement, land clearing",
+    "gt_co2": 41.41648000000001,
+    "low_gt_co2": 41.41648000000001,
+    "high_gt_co2": 41.41648000000001,
+    "label": "41.4 billion tonnes",
+    "_label_x": 41.41648000000001
+   },
+   {
+    "source": "All volcanoes on Earth, on land and undersea",
+    "gt_co2": 0.26,
+    "low_gt_co2": 0.13,
+    "high_gt_co2": 0.44,
+    "label": "0.26 billion tonnes (estimates 0.13 to 0.44)",
+    "_label_x": 0.44
+   }
+  ]
+ }
+}
