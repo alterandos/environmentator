@@ -203,3 +203,39 @@ GCB_PPM_CONVERSION = Reference(
     ),
     note="1 ppm of atmospheric CO2 = 2.124 Gt carbon; 1 Gt carbon = 3.664 Gt CO2 (Table 1).",
 )
+
+
+# --- Inequality and footprints ---------------------------------------------------------------
+
+WID_ALL = Source(
+    id="wid-all",
+    name="World Inequality Database, full bulk dataset (all countries and regions)",
+    publisher="World Inequality Lab (WID.world)",
+    url="https://wid.world/bulk_download/wid_all_data.zip",  # type: ignore[arg-type]
+    homepage="https://wid.world/data/",  # type: ignore[arg-type]
+    # WID publishes no licence text (its terms-of-use page returned 404 in Dec 2026). Confirm
+    # republishing terms with WID before this investigation is published widely.
+    licence="Free to download; reuse terms unconfirmed (see investigations/emissions_by_income)",
+    citation=(
+        "World Inequality Database, WID.world (2026). Carbon footprints by income group follow "
+        "Chancel, L. (2022), Global carbon inequality over 1990-2019. Nature Sustainability, 5, "
+        "931-938. https://doi.org/10.1038/s41893-022-00955-z"
+    ),
+    filename="wid_all_data.zip",
+)
+
+CHANCEL_2022 = Reference(
+    id="chancel-2022",
+    name="Global carbon inequality over 1990-2019",
+    publisher="Chancel (2022), Nature Sustainability",
+    homepage="https://doi.org/10.1038/s41893-022-00955-z",  # type: ignore[arg-type]
+    citation=(
+        "Chancel, L. (2022), Global carbon inequality over 1990-2019. Nature Sustainability, 5, "
+        "931-938. https://doi.org/10.1038/s41893-022-00955-z"
+    ),
+    note=(
+        "Abstract: in 2019 the bottom 50% of the world population emit 12% of global emissions "
+        "and the top 10% emit 48%; 63% of global inequality in individual emissions is within "
+        "countries. Only these values are used, as a cross-check on our own rebuild."
+    ),
+)

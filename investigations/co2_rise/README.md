@@ -62,3 +62,13 @@ All are in `enviro.catalogue`. **Datasets** (downloaded and hashed):
 - **Volcanic CO₂** is not measured globally. It is extrapolated from measured volcanoes plus
   models of undersea degassing. Large eruptions emit ~0.01–0.05 Gt, which is negligible on an
   annual scale.
+
+## Open questions
+
+Objections raised in the article's question boxes that deserve a fuller answer of their own
+(see `docs/STYLE.md § Fair questions`). Answered briefly inline for now.
+
+- **How reliable is the CO₂ record?** Ice cores (dating, smoothing, gas diffusion) and the
+  Mauna Loa method. Currently links to the ice-cores explainer; a full article could compare
+  independent cores and the Law Dome–Mauna Loa overlap with real data.
+- **Isn't Mauna Loa measuring its own volcano?** How readings are flagged, with data.

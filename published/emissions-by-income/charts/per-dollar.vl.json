@@ -1,0 +1,1050 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "color": "#257de0"
+   },
+   "encoding": {
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
+      "tickMinStep": 1
+     },
+     "field": "percentile",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "World income percentile (poorest \u2192 richest)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ",.1f"
+     },
+     "field": "t_per_10k_income",
+     "scale": {
+      "zero": true
+     },
+     "title": "Tonnes CO\u2082e per $10,000 of income",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "color": "#257de0"
+   },
+   "encoding": {
+    "opacity": {
+     "condition": {
+      "param": "param_747d185a7d4d0970",
+      "value": 1,
+      "empty": false
+     },
+     "value": 0
+    },
+    "tooltip": [
+     {
+      "field": "percentile",
+      "format": "d",
+      "title": "World income percentile (poorest \u2192 richest)",
+      "type": "quantitative"
+     },
+     {
+      "field": "t_per_10k_income",
+      "format": ",.1f",
+      "title": "Tonnes CO\u2082e per $10,000 of income",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
+      "tickMinStep": 1
+     },
+     "field": "percentile",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "World income percentile (poorest \u2192 richest)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ",.1f"
+     },
+     "field": "t_per_10k_income",
+     "scale": {
+      "zero": true
+     },
+     "title": "Tonnes CO\u2082e per $10,000 of income",
+     "type": "quantitative"
+    }
+   },
+   "name": "view_027cb609ad0c8939_1"
+  }
+ ],
+ "data": {
+  "name": "data-c2c212695d815e9fb6997dd23da62168"
+ },
+ "params": [
+  {
+   "name": "param_747d185a7d4d0970",
+   "select": {
+    "type": "point",
+    "fields": [
+     "percentile"
+    ],
+    "nearest": true,
+    "on": "pointerover"
+   },
+   "views": [
+    "view_027cb609ad0c8939_1"
+   ]
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-c2c212695d815e9fb6997dd23da62168": [
+   {
+    "percentile": 11,
+    "entry_income_ppp_usd": 1056.207,
+    "income_ppp_usd": 1179.518,
+    "consumption_t": 1.425,
+    "investment_t": 0.09,
+    "total_t": 1.51,
+    "t_per_10k_income": 12.805
+   },
+   {
+    "percentile": 12,
+    "entry_income_ppp_usd": 1278.85,
+    "income_ppp_usd": 1404.935,
+    "consumption_t": 1.196,
+    "investment_t": 0.096,
+    "total_t": 1.292,
+    "t_per_10k_income": 9.196
+   },
+   {
+    "percentile": 13,
+    "entry_income_ppp_usd": 1511.368,
+    "income_ppp_usd": 1638.601,
+    "consumption_t": 1.0,
+    "investment_t": 0.067,
+    "total_t": 1.067,
+    "t_per_10k_income": 6.512
+   },
+   {
+    "percentile": 14,
+    "entry_income_ppp_usd": 1745.587,
+    "income_ppp_usd": 1847.55,
+    "consumption_t": 1.613,
+    "investment_t": 0.118,
+    "total_t": 1.732,
+    "t_per_10k_income": 9.373
+   },
+   {
+    "percentile": 15,
+    "entry_income_ppp_usd": 1976.409,
+    "income_ppp_usd": 2082.144,
+    "consumption_t": 1.244,
+    "investment_t": 0.136,
+    "total_t": 1.376,
+    "t_per_10k_income": 6.609
+   },
+   {
+    "percentile": 16,
+    "entry_income_ppp_usd": 2208.927,
+    "income_ppp_usd": 2313.289,
+    "consumption_t": 1.396,
+    "investment_t": 0.161,
+    "total_t": 1.557,
+    "t_per_10k_income": 6.73
+   },
+   {
+    "percentile": 17,
+    "entry_income_ppp_usd": 2433.04,
+    "income_ppp_usd": 2539.417,
+    "consumption_t": 1.118,
+    "investment_t": 0.096,
+    "total_t": 1.215,
+    "t_per_10k_income": 4.783
+   },
+   {
+    "percentile": 18,
+    "entry_income_ppp_usd": 2673.964,
+    "income_ppp_usd": 2770.261,
+    "consumption_t": 1.768,
+    "investment_t": 0.186,
+    "total_t": 1.955,
+    "t_per_10k_income": 7.056
+   },
+   {
+    "percentile": 19,
+    "entry_income_ppp_usd": 2896.45,
+    "income_ppp_usd": 3005.89,
+    "consumption_t": 1.354,
+    "investment_t": 0.197,
+    "total_t": 1.546,
+    "t_per_10k_income": 5.144
+   },
+   {
+    "percentile": 20,
+    "entry_income_ppp_usd": 3124.18,
+    "income_ppp_usd": 3251.018,
+    "consumption_t": 1.319,
+    "investment_t": 0.123,
+    "total_t": 1.444,
+    "t_per_10k_income": 4.441
+   },
+   {
+    "percentile": 21,
+    "entry_income_ppp_usd": 3372.641,
+    "income_ppp_usd": 3462.735,
+    "consumption_t": 1.497,
+    "investment_t": 0.231,
+    "total_t": 1.728,
+    "t_per_10k_income": 4.99
+   },
+   {
+    "percentile": 22,
+    "entry_income_ppp_usd": 3579.779,
+    "income_ppp_usd": 3659.858,
+    "consumption_t": 1.361,
+    "investment_t": 0.26,
+    "total_t": 1.622,
+    "t_per_10k_income": 4.431
+   },
+   {
+    "percentile": 23,
+    "entry_income_ppp_usd": 3705.398,
+    "income_ppp_usd": 3811.512,
+    "consumption_t": 1.478,
+    "investment_t": 0.174,
+    "total_t": 1.647,
+    "t_per_10k_income": 4.321
+   },
+   {
+    "percentile": 24,
+    "entry_income_ppp_usd": 3900.837,
+    "income_ppp_usd": 3993.58,
+    "consumption_t": 1.518,
+    "investment_t": 0.266,
+    "total_t": 1.784,
+    "t_per_10k_income": 4.466
+   },
+   {
+    "percentile": 25,
+    "entry_income_ppp_usd": 4065.839,
+    "income_ppp_usd": 4169.324,
+    "consumption_t": 1.372,
+    "investment_t": 0.168,
+    "total_t": 1.539,
+    "t_per_10k_income": 3.692
+   },
+   {
+    "percentile": 26,
+    "entry_income_ppp_usd": 4295.118,
+    "income_ppp_usd": 4363.095,
+    "consumption_t": 1.522,
+    "investment_t": 0.285,
+    "total_t": 1.808,
+    "t_per_10k_income": 4.143
+   },
+   {
+    "percentile": 27,
+    "entry_income_ppp_usd": 4449.251,
+    "income_ppp_usd": 4517.199,
+    "consumption_t": 1.29,
+    "investment_t": 0.189,
+    "total_t": 1.475,
+    "t_per_10k_income": 3.264
+   },
+   {
+    "percentile": 28,
+    "entry_income_ppp_usd": 4611.978,
+    "income_ppp_usd": 4670.01,
+    "consumption_t": 1.525,
+    "investment_t": 0.328,
+    "total_t": 1.853,
+    "t_per_10k_income": 3.968
+   },
+   {
+    "percentile": 29,
+    "entry_income_ppp_usd": 4729.109,
+    "income_ppp_usd": 4804.389,
+    "consumption_t": 1.595,
+    "investment_t": 0.31,
+    "total_t": 1.905,
+    "t_per_10k_income": 3.964
+   },
+   {
+    "percentile": 30,
+    "entry_income_ppp_usd": 4888.813,
+    "income_ppp_usd": 4981.938,
+    "consumption_t": 1.799,
+    "investment_t": 0.197,
+    "total_t": 1.996,
+    "t_per_10k_income": 4.006
+   },
+   {
+    "percentile": 31,
+    "entry_income_ppp_usd": 5113.084,
+    "income_ppp_usd": 5172.294,
+    "consumption_t": 1.694,
+    "investment_t": 0.321,
+    "total_t": 2.015,
+    "t_per_10k_income": 3.895
+   },
+   {
+    "percentile": 32,
+    "entry_income_ppp_usd": 5252.381,
+    "income_ppp_usd": 5367.938,
+    "consumption_t": 1.771,
+    "investment_t": 0.34,
+    "total_t": 2.105,
+    "t_per_10k_income": 3.922
+   },
+   {
+    "percentile": 33,
+    "entry_income_ppp_usd": 5432.338,
+    "income_ppp_usd": 5527.283,
+    "consumption_t": 1.445,
+    "investment_t": 0.219,
+    "total_t": 1.664,
+    "t_per_10k_income": 3.011
+   },
+   {
+    "percentile": 34,
+    "entry_income_ppp_usd": 5602.321,
+    "income_ppp_usd": 5721.38,
+    "consumption_t": 1.821,
+    "investment_t": 0.34,
+    "total_t": 2.163,
+    "t_per_10k_income": 3.78
+   },
+   {
+    "percentile": 35,
+    "entry_income_ppp_usd": 5801.623,
+    "income_ppp_usd": 5920.739,
+    "consumption_t": 1.573,
+    "investment_t": 0.226,
+    "total_t": 1.799,
+    "t_per_10k_income": 3.038
+   },
+   {
+    "percentile": 36,
+    "entry_income_ppp_usd": 6025.559,
+    "income_ppp_usd": 6116.971,
+    "consumption_t": 1.818,
+    "investment_t": 0.367,
+    "total_t": 2.185,
+    "t_per_10k_income": 3.573
+   },
+   {
+    "percentile": 37,
+    "entry_income_ppp_usd": 6200.75,
+    "income_ppp_usd": 6334.444,
+    "consumption_t": 1.918,
+    "investment_t": 0.381,
+    "total_t": 2.292,
+    "t_per_10k_income": 3.618
+   },
+   {
+    "percentile": 38,
+    "entry_income_ppp_usd": 6401.171,
+    "income_ppp_usd": 6544.182,
+    "consumption_t": 2.02,
+    "investment_t": 0.232,
+    "total_t": 2.252,
+    "t_per_10k_income": 3.441
+   },
+   {
+    "percentile": 39,
+    "entry_income_ppp_usd": 6661.038,
+    "income_ppp_usd": 6761.389,
+    "consumption_t": 1.958,
+    "investment_t": 0.372,
+    "total_t": 2.33,
+    "t_per_10k_income": 3.446
+   },
+   {
+    "percentile": 40,
+    "entry_income_ppp_usd": 6903.759,
+    "income_ppp_usd": 7027.671,
+    "consumption_t": 1.99,
+    "investment_t": 0.412,
+    "total_t": 2.397,
+    "t_per_10k_income": 3.41
+   },
+   {
+    "percentile": 41,
+    "entry_income_ppp_usd": 7120.889,
+    "income_ppp_usd": 7272.208,
+    "consumption_t": 1.897,
+    "investment_t": 0.313,
+    "total_t": 2.21,
+    "t_per_10k_income": 3.038
+   },
+   {
+    "percentile": 42,
+    "entry_income_ppp_usd": 7386.969,
+    "income_ppp_usd": 7504.008,
+    "consumption_t": 1.979,
+    "investment_t": 0.372,
+    "total_t": 2.351,
+    "t_per_10k_income": 3.133
+   },
+   {
+    "percentile": 43,
+    "entry_income_ppp_usd": 7655.498,
+    "income_ppp_usd": 7753.963,
+    "consumption_t": 1.991,
+    "investment_t": 0.427,
+    "total_t": 2.419,
+    "t_per_10k_income": 3.119
+   },
+   {
+    "percentile": 44,
+    "entry_income_ppp_usd": 7880.894,
+    "income_ppp_usd": 8037.624,
+    "consumption_t": 2.557,
+    "investment_t": 0.436,
+    "total_t": 2.987,
+    "t_per_10k_income": 3.716
+   },
+   {
+    "percentile": 45,
+    "entry_income_ppp_usd": 8195.094,
+    "income_ppp_usd": 8314.051,
+    "consumption_t": 2.159,
+    "investment_t": 0.461,
+    "total_t": 2.619,
+    "t_per_10k_income": 3.15
+   },
+   {
+    "percentile": 46,
+    "entry_income_ppp_usd": 8439.499,
+    "income_ppp_usd": 8608.89,
+    "consumption_t": 2.099,
+    "investment_t": 0.285,
+    "total_t": 2.377,
+    "t_per_10k_income": 2.761
+   },
+   {
+    "percentile": 47,
+    "entry_income_ppp_usd": 8776.645,
+    "income_ppp_usd": 8908.777,
+    "consumption_t": 2.178,
+    "investment_t": 0.48,
+    "total_t": 2.658,
+    "t_per_10k_income": 2.984
+   },
+   {
+    "percentile": 48,
+    "entry_income_ppp_usd": 9064.045,
+    "income_ppp_usd": 9226.413,
+    "consumption_t": 2.354,
+    "investment_t": 0.466,
+    "total_t": 2.82,
+    "t_per_10k_income": 3.057
+   },
+   {
+    "percentile": 49,
+    "entry_income_ppp_usd": 9409.152,
+    "income_ppp_usd": 9584.797,
+    "consumption_t": 2.735,
+    "investment_t": 0.464,
+    "total_t": 3.193,
+    "t_per_10k_income": 3.331
+   },
+   {
+    "percentile": 50,
+    "entry_income_ppp_usd": 9804.109,
+    "income_ppp_usd": 9952.008,
+    "consumption_t": 2.582,
+    "investment_t": 0.48,
+    "total_t": 3.063,
+    "t_per_10k_income": 3.077
+   },
+   {
+    "percentile": 51,
+    "entry_income_ppp_usd": 10202.05,
+    "income_ppp_usd": 10345.402,
+    "consumption_t": 2.596,
+    "investment_t": 0.484,
+    "total_t": 3.071,
+    "t_per_10k_income": 2.968
+   },
+   {
+    "percentile": 52,
+    "entry_income_ppp_usd": 10528.635,
+    "income_ppp_usd": 10672.534,
+    "consumption_t": 2.524,
+    "investment_t": 0.517,
+    "total_t": 3.044,
+    "t_per_10k_income": 2.852
+   },
+   {
+    "percentile": 53,
+    "entry_income_ppp_usd": 10804.68,
+    "income_ppp_usd": 11055.016,
+    "consumption_t": 2.642,
+    "investment_t": 0.505,
+    "total_t": 3.138,
+    "t_per_10k_income": 2.839
+   },
+   {
+    "percentile": 54,
+    "entry_income_ppp_usd": 11272.389,
+    "income_ppp_usd": 11448.588,
+    "consumption_t": 2.908,
+    "investment_t": 0.522,
+    "total_t": 3.43,
+    "t_per_10k_income": 2.996
+   },
+   {
+    "percentile": 55,
+    "entry_income_ppp_usd": 11715.737,
+    "income_ppp_usd": 11844.367,
+    "consumption_t": 2.97,
+    "investment_t": 0.527,
+    "total_t": 3.5,
+    "t_per_10k_income": 2.955
+   },
+   {
+    "percentile": 56,
+    "entry_income_ppp_usd": 12044.9,
+    "income_ppp_usd": 12302.011,
+    "consumption_t": 2.811,
+    "investment_t": 0.536,
+    "total_t": 3.326,
+    "t_per_10k_income": 2.704
+   },
+   {
+    "percentile": 57,
+    "entry_income_ppp_usd": 12477.746,
+    "income_ppp_usd": 12769.105,
+    "consumption_t": 2.944,
+    "investment_t": 0.539,
+    "total_t": 3.483,
+    "t_per_10k_income": 2.727
+   },
+   {
+    "percentile": 58,
+    "entry_income_ppp_usd": 12996.156,
+    "income_ppp_usd": 13255.028,
+    "consumption_t": 3.448,
+    "investment_t": 0.752,
+    "total_t": 4.191,
+    "t_per_10k_income": 3.162
+   },
+   {
+    "percentile": 59,
+    "entry_income_ppp_usd": 13519.27,
+    "income_ppp_usd": 13752.653,
+    "consumption_t": 3.086,
+    "investment_t": 0.58,
+    "total_t": 3.666,
+    "t_per_10k_income": 2.665
+   },
+   {
+    "percentile": 60,
+    "entry_income_ppp_usd": 14028.713,
+    "income_ppp_usd": 14279.794,
+    "consumption_t": 3.195,
+    "investment_t": 0.599,
+    "total_t": 3.786,
+    "t_per_10k_income": 2.652
+   },
+   {
+    "percentile": 61,
+    "entry_income_ppp_usd": 14583.376,
+    "income_ppp_usd": 14839.262,
+    "consumption_t": 3.46,
+    "investment_t": 0.666,
+    "total_t": 4.114,
+    "t_per_10k_income": 2.772
+   },
+   {
+    "percentile": 62,
+    "entry_income_ppp_usd": 15133.489,
+    "income_ppp_usd": 15392.047,
+    "consumption_t": 3.487,
+    "investment_t": 0.778,
+    "total_t": 4.253,
+    "t_per_10k_income": 2.763
+   },
+   {
+    "percentile": 63,
+    "entry_income_ppp_usd": 15692.521,
+    "income_ppp_usd": 16100.972,
+    "consumption_t": 3.866,
+    "investment_t": 0.737,
+    "total_t": 4.607,
+    "t_per_10k_income": 2.861
+   },
+   {
+    "percentile": 64,
+    "entry_income_ppp_usd": 16399.912,
+    "income_ppp_usd": 16798.069,
+    "consumption_t": 3.807,
+    "investment_t": 0.7,
+    "total_t": 4.497,
+    "t_per_10k_income": 2.677
+   },
+   {
+    "percentile": 65,
+    "entry_income_ppp_usd": 17253.539,
+    "income_ppp_usd": 17524.997,
+    "consumption_t": 3.931,
+    "investment_t": 0.994,
+    "total_t": 4.909,
+    "t_per_10k_income": 2.801
+   },
+   {
+    "percentile": 66,
+    "entry_income_ppp_usd": 17737.047,
+    "income_ppp_usd": 18196.767,
+    "consumption_t": 3.901,
+    "investment_t": 0.817,
+    "total_t": 4.709,
+    "t_per_10k_income": 2.588
+   },
+   {
+    "percentile": 67,
+    "entry_income_ppp_usd": 18548.292,
+    "income_ppp_usd": 18973.023,
+    "consumption_t": 4.337,
+    "investment_t": 0.861,
+    "total_t": 5.191,
+    "t_per_10k_income": 2.736
+   },
+   {
+    "percentile": 68,
+    "entry_income_ppp_usd": 19421.827,
+    "income_ppp_usd": 19792.301,
+    "consumption_t": 4.436,
+    "investment_t": 0.905,
+    "total_t": 5.334,
+    "t_per_10k_income": 2.695
+   },
+   {
+    "percentile": 69,
+    "entry_income_ppp_usd": 20253.611,
+    "income_ppp_usd": 20624.147,
+    "consumption_t": 4.498,
+    "investment_t": 1.015,
+    "total_t": 5.505,
+    "t_per_10k_income": 2.669
+   },
+   {
+    "percentile": 70,
+    "entry_income_ppp_usd": 21039.587,
+    "income_ppp_usd": 21478.801,
+    "consumption_t": 4.88,
+    "investment_t": 1.079,
+    "total_t": 5.963,
+    "t_per_10k_income": 2.776
+   },
+   {
+    "percentile": 71,
+    "entry_income_ppp_usd": 21945.578,
+    "income_ppp_usd": 22272.82,
+    "consumption_t": 4.385,
+    "investment_t": 1.123,
+    "total_t": 5.496,
+    "t_per_10k_income": 2.467
+   },
+   {
+    "percentile": 72,
+    "entry_income_ppp_usd": 22569.463,
+    "income_ppp_usd": 23132.068,
+    "consumption_t": 5.044,
+    "investment_t": 1.207,
+    "total_t": 6.237,
+    "t_per_10k_income": 2.696
+   },
+   {
+    "percentile": 73,
+    "entry_income_ppp_usd": 23508.788,
+    "income_ppp_usd": 24097.308,
+    "consumption_t": 5.327,
+    "investment_t": 1.171,
+    "total_t": 6.483,
+    "t_per_10k_income": 2.69
+   },
+   {
+    "percentile": 74,
+    "entry_income_ppp_usd": 24475.649,
+    "income_ppp_usd": 25120.82,
+    "consumption_t": 5.574,
+    "investment_t": 1.253,
+    "total_t": 6.818,
+    "t_per_10k_income": 2.714
+   },
+   {
+    "percentile": 75,
+    "entry_income_ppp_usd": 25575.484,
+    "income_ppp_usd": 26205.794,
+    "consumption_t": 5.544,
+    "investment_t": 1.279,
+    "total_t": 6.813,
+    "t_per_10k_income": 2.6
+   },
+   {
+    "percentile": 76,
+    "entry_income_ppp_usd": 26757.755,
+    "income_ppp_usd": 27364.463,
+    "consumption_t": 5.693,
+    "investment_t": 1.406,
+    "total_t": 7.066,
+    "t_per_10k_income": 2.582
+   },
+   {
+    "percentile": 77,
+    "entry_income_ppp_usd": 27976.535,
+    "income_ppp_usd": 28557.284,
+    "consumption_t": 5.278,
+    "investment_t": 1.507,
+    "total_t": 6.788,
+    "t_per_10k_income": 2.377
+   },
+   {
+    "percentile": 78,
+    "entry_income_ppp_usd": 28915.476,
+    "income_ppp_usd": 29723.219,
+    "consumption_t": 6.305,
+    "investment_t": 1.44,
+    "total_t": 7.7,
+    "t_per_10k_income": 2.591
+   },
+   {
+    "percentile": 79,
+    "entry_income_ppp_usd": 30304.763,
+    "income_ppp_usd": 31117.711,
+    "consumption_t": 6.182,
+    "investment_t": 1.515,
+    "total_t": 7.678,
+    "t_per_10k_income": 2.467
+   },
+   {
+    "percentile": 80,
+    "entry_income_ppp_usd": 31910.386,
+    "income_ppp_usd": 32711.809,
+    "consumption_t": 6.26,
+    "investment_t": 1.545,
+    "total_t": 7.759,
+    "t_per_10k_income": 2.372
+   },
+   {
+    "percentile": 81,
+    "entry_income_ppp_usd": 33544.296,
+    "income_ppp_usd": 34425.076,
+    "consumption_t": 6.92,
+    "investment_t": 1.741,
+    "total_t": 8.637,
+    "t_per_10k_income": 2.509
+   },
+   {
+    "percentile": 82,
+    "entry_income_ppp_usd": 35316.942,
+    "income_ppp_usd": 36421.381,
+    "consumption_t": 7.282,
+    "investment_t": 1.484,
+    "total_t": 8.712,
+    "t_per_10k_income": 2.392
+   },
+   {
+    "percentile": 83,
+    "entry_income_ppp_usd": 37682.986,
+    "income_ppp_usd": 38419.245,
+    "consumption_t": 6.526,
+    "investment_t": 1.933,
+    "total_t": 8.407,
+    "t_per_10k_income": 2.188
+   },
+   {
+    "percentile": 84,
+    "entry_income_ppp_usd": 39357.668,
+    "income_ppp_usd": 40476.863,
+    "consumption_t": 7.721,
+    "investment_t": 1.864,
+    "total_t": 9.525,
+    "t_per_10k_income": 2.353
+   },
+   {
+    "percentile": 85,
+    "entry_income_ppp_usd": 41678.5,
+    "income_ppp_usd": 43030.575,
+    "consumption_t": 8.219,
+    "investment_t": 1.713,
+    "total_t": 9.87,
+    "t_per_10k_income": 2.294
+   },
+   {
+    "percentile": 86,
+    "entry_income_ppp_usd": 44305.049,
+    "income_ppp_usd": 45821.365,
+    "consumption_t": 8.573,
+    "investment_t": 1.926,
+    "total_t": 10.434,
+    "t_per_10k_income": 2.277
+   },
+   {
+    "percentile": 87,
+    "entry_income_ppp_usd": 47076.897,
+    "income_ppp_usd": 48417.135,
+    "consumption_t": 9.137,
+    "investment_t": 1.942,
+    "total_t": 11.012,
+    "t_per_10k_income": 2.274
+   },
+   {
+    "percentile": 88,
+    "entry_income_ppp_usd": 49705.416,
+    "income_ppp_usd": 51286.317,
+    "consumption_t": 8.337,
+    "investment_t": 1.722,
+    "total_t": 9.967,
+    "t_per_10k_income": 1.943
+   },
+   {
+    "percentile": 89,
+    "entry_income_ppp_usd": 52992.231,
+    "income_ppp_usd": 54767.524,
+    "consumption_t": 9.506,
+    "investment_t": 2.74,
+    "total_t": 12.133,
+    "t_per_10k_income": 2.215
+   },
+   {
+    "percentile": 90,
+    "entry_income_ppp_usd": 57107.731,
+    "income_ppp_usd": 58793.865,
+    "consumption_t": 8.392,
+    "investment_t": 3.042,
+    "total_t": 11.364,
+    "t_per_10k_income": 1.933
+   },
+   {
+    "percentile": 91,
+    "entry_income_ppp_usd": 60653.67,
+    "income_ppp_usd": 63612.298,
+    "consumption_t": 9.967,
+    "investment_t": 3.539,
+    "total_t": 13.341,
+    "t_per_10k_income": 2.097
+   },
+   {
+    "percentile": 92,
+    "entry_income_ppp_usd": 65617.959,
+    "income_ppp_usd": 68033.491,
+    "consumption_t": 10.14,
+    "investment_t": 1.989,
+    "total_t": 12.016,
+    "t_per_10k_income": 1.766
+   },
+   {
+    "percentile": 93,
+    "entry_income_ppp_usd": 71380.719,
+    "income_ppp_usd": 73959.989,
+    "consumption_t": 10.106,
+    "investment_t": 4.609,
+    "total_t": 14.58,
+    "t_per_10k_income": 1.971
+   },
+   {
+    "percentile": 94,
+    "entry_income_ppp_usd": 76852.317,
+    "income_ppp_usd": 80831.629,
+    "consumption_t": 11.508,
+    "investment_t": 4.388,
+    "total_t": 15.696,
+    "t_per_10k_income": 1.942
+   },
+   {
+    "percentile": 95,
+    "entry_income_ppp_usd": 84689.961,
+    "income_ppp_usd": 89900.886,
+    "consumption_t": 12.515,
+    "investment_t": 3.608,
+    "total_t": 15.918,
+    "t_per_10k_income": 1.771
+   },
+   {
+    "percentile": 96,
+    "entry_income_ppp_usd": 95320.191,
+    "income_ppp_usd": 100090.053,
+    "consumption_t": 12.059,
+    "investment_t": 6.779,
+    "total_t": 18.654,
+    "t_per_10k_income": 1.864
+   },
+   {
+    "percentile": 97,
+    "entry_income_ppp_usd": 106039.056,
+    "income_ppp_usd": 116217.276,
+    "consumption_t": 14.913,
+    "investment_t": 4.587,
+    "total_t": 19.257,
+    "t_per_10k_income": 1.657
+   },
+   {
+    "percentile": 98,
+    "entry_income_ppp_usd": 127000.199,
+    "income_ppp_usd": 138326.069,
+    "consumption_t": 15.615,
+    "investment_t": 10.352,
+    "total_t": 25.73,
+    "t_per_10k_income": 1.86
+   },
+   {
+    "percentile": 99,
+    "entry_income_ppp_usd": 154784.8,
+    "income_ppp_usd": 182704.958,
+    "consumption_t": 18.621,
+    "investment_t": 12.364,
+    "total_t": 30.728,
+    "t_per_10k_income": 1.682
+   },
+   {
+    "percentile": 100,
+    "entry_income_ppp_usd": 225447.058,
+    "income_ppp_usd": 543793.259,
+    "consumption_t": 30.916,
+    "investment_t": 49.898,
+    "total_t": 79.739,
+    "t_per_10k_income": 1.466
+   }
+  ]
+ }
+}

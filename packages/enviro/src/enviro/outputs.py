@@ -40,11 +40,12 @@ class KeyFigure:
     unit: str
     datasets: list[Dataset]
     fmt: str = ",.1f"
+    prefix: str = ""  # e.g. "$": Python format specs can't add a currency sign
 
     @property
     def display(self) -> str:
         sep = "" if not self.unit or self.unit[0] in "%°×‰" else " "
-        return f"{format(self.value, self.fmt)}{sep}{self.unit}"
+        return f"{self.prefix}{format(self.value, self.fmt)}{sep}{self.unit}"
 
 
 @dataclass(frozen=True)

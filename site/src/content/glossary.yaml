@@ -20,3 +20,19 @@ el-nino:
     A natural warming of the surface of the tropical Pacific that recurs every two to seven
     years. It shifts weather around the world for a year or so, often bringing drought to
     tropical forests.
+ppp:
+  term: PPP (purchasing power parity)
+  definition: >-
+    A way of converting money between countries that allows for local prices. A dollar buys
+    more in India than in Switzerland, so PPP incomes compare what people can actually buy, not
+    what their pay is worth at the bank.
+percentile:
+  term: Percentile
+  definition: >-
+    One hundredth of a group, ranked from lowest to highest. Being in the world's 90th income
+    percentile means earning more than 90% of the world's people.
+co2e:
+  term: CO₂e (CO₂ equivalent)
+  definition: >-
+    A single unit for all greenhouse gases. Methane, nitrous oxide and others are counted as the
+    amount of CO₂ that would cause the same warming over 100 years.

@@ -1,0 +1,1286 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line"
+   },
+   "encoding": {
+    "color": {
+     "field": "basis",
+     "scale": {
+      "domain": [
+       "Spending + investments",
+       "Spending only"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230"
+      ]
+     },
+     "sort": [
+      "Spending + investments",
+      "Spending only"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "detail": {
+     "field": "basis",
+     "type": "nominal"
+    },
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
+      "tickMinStep": 1
+     },
+     "field": "percentile",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "World income percentile (poorest \u2192 richest)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ",.0f"
+     },
+     "field": "t",
+     "scale": {
+      "zero": true
+     },
+     "title": "Tonnes CO\u2082e per person",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point"
+   },
+   "encoding": {
+    "color": {
+     "field": "basis",
+     "scale": {
+      "domain": [
+       "Spending + investments",
+       "Spending only"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230"
+      ]
+     },
+     "sort": [
+      "Spending + investments",
+      "Spending only"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "opacity": {
+     "condition": {
+      "param": "param_cdda6a080cf8dc4c",
+      "value": 1,
+      "empty": false
+     },
+     "value": 0
+    },
+    "tooltip": [
+     {
+      "field": "basis",
+      "title": " ",
+      "type": "nominal"
+     },
+     {
+      "field": "percentile",
+      "format": "d",
+      "title": "World income percentile (poorest \u2192 richest)",
+      "type": "quantitative"
+     },
+     {
+      "field": "t",
+      "format": ",.0f",
+      "title": "Tonnes CO\u2082e per person",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
+      "tickMinStep": 1
+     },
+     "field": "percentile",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "World income percentile (poorest \u2192 richest)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": ",.0f"
+     },
+     "field": "t",
+     "scale": {
+      "zero": true
+     },
+     "title": "Tonnes CO\u2082e per person",
+     "type": "quantitative"
+    }
+   },
+   "name": "view_e0a991c620487293_1"
+  }
+ ],
+ "data": {
+  "name": "data-6cef5badbcc1aaacb93e68b96721f32a"
+ },
+ "params": [
+  {
+   "name": "param_cdda6a080cf8dc4c",
+   "select": {
+    "type": "point",
+    "fields": [
+     "percentile",
+     "basis"
+    ],
+    "nearest": true,
+    "on": "pointerover"
+   },
+   "views": [
+    "view_e0a991c620487293_1"
+   ]
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-6cef5badbcc1aaacb93e68b96721f32a": [
+   {
+    "percentile": 1,
+    "basis": "Spending + investments",
+    "t": 1.773
+   },
+   {
+    "percentile": 2,
+    "basis": "Spending + investments",
+    "t": 1.971
+   },
+   {
+    "percentile": 3,
+    "basis": "Spending + investments",
+    "t": 1.006
+   },
+   {
+    "percentile": 4,
+    "basis": "Spending + investments",
+    "t": 1.616
+   },
+   {
+    "percentile": 5,
+    "basis": "Spending + investments",
+    "t": 1.578
+   },
+   {
+    "percentile": 6,
+    "basis": "Spending + investments",
+    "t": 1.368
+   },
+   {
+    "percentile": 7,
+    "basis": "Spending + investments",
+    "t": 1.428
+   },
+   {
+    "percentile": 8,
+    "basis": "Spending + investments",
+    "t": 1.352
+   },
+   {
+    "percentile": 9,
+    "basis": "Spending + investments",
+    "t": 1.493
+   },
+   {
+    "percentile": 10,
+    "basis": "Spending + investments",
+    "t": 0.973
+   },
+   {
+    "percentile": 11,
+    "basis": "Spending + investments",
+    "t": 1.51
+   },
+   {
+    "percentile": 12,
+    "basis": "Spending + investments",
+    "t": 1.292
+   },
+   {
+    "percentile": 13,
+    "basis": "Spending + investments",
+    "t": 1.067
+   },
+   {
+    "percentile": 14,
+    "basis": "Spending + investments",
+    "t": 1.732
+   },
+   {
+    "percentile": 15,
+    "basis": "Spending + investments",
+    "t": 1.376
+   },
+   {
+    "percentile": 16,
+    "basis": "Spending + investments",
+    "t": 1.557
+   },
+   {
+    "percentile": 17,
+    "basis": "Spending + investments",
+    "t": 1.215
+   },
+   {
+    "percentile": 18,
+    "basis": "Spending + investments",
+    "t": 1.955
+   },
+   {
+    "percentile": 19,
+    "basis": "Spending + investments",
+    "t": 1.546
+   },
+   {
+    "percentile": 20,
+    "basis": "Spending + investments",
+    "t": 1.444
+   },
+   {
+    "percentile": 21,
+    "basis": "Spending + investments",
+    "t": 1.728
+   },
+   {
+    "percentile": 22,
+    "basis": "Spending + investments",
+    "t": 1.622
+   },
+   {
+    "percentile": 23,
+    "basis": "Spending + investments",
+    "t": 1.647
+   },
+   {
+    "percentile": 24,
+    "basis": "Spending + investments",
+    "t": 1.784
+   },
+   {
+    "percentile": 25,
+    "basis": "Spending + investments",
+    "t": 1.539
+   },
+   {
+    "percentile": 26,
+    "basis": "Spending + investments",
+    "t": 1.808
+   },
+   {
+    "percentile": 27,
+    "basis": "Spending + investments",
+    "t": 1.475
+   },
+   {
+    "percentile": 28,
+    "basis": "Spending + investments",
+    "t": 1.853
+   },
+   {
+    "percentile": 29,
+    "basis": "Spending + investments",
+    "t": 1.905
+   },
+   {
+    "percentile": 30,
+    "basis": "Spending + investments",
+    "t": 1.996
+   },
+   {
+    "percentile": 31,
+    "basis": "Spending + investments",
+    "t": 2.015
+   },
+   {
+    "percentile": 32,
+    "basis": "Spending + investments",
+    "t": 2.105
+   },
+   {
+    "percentile": 33,
+    "basis": "Spending + investments",
+    "t": 1.664
+   },
+   {
+    "percentile": 34,
+    "basis": "Spending + investments",
+    "t": 2.163
+   },
+   {
+    "percentile": 35,
+    "basis": "Spending + investments",
+    "t": 1.799
+   },
+   {
+    "percentile": 36,
+    "basis": "Spending + investments",
+    "t": 2.185
+   },
+   {
+    "percentile": 37,
+    "basis": "Spending + investments",
+    "t": 2.292
+   },
+   {
+    "percentile": 38,
+    "basis": "Spending + investments",
+    "t": 2.252
+   },
+   {
+    "percentile": 39,
+    "basis": "Spending + investments",
+    "t": 2.33
+   },
+   {
+    "percentile": 40,
+    "basis": "Spending + investments",
+    "t": 2.397
+   },
+   {
+    "percentile": 41,
+    "basis": "Spending + investments",
+    "t": 2.21
+   },
+   {
+    "percentile": 42,
+    "basis": "Spending + investments",
+    "t": 2.351
+   },
+   {
+    "percentile": 43,
+    "basis": "Spending + investments",
+    "t": 2.419
+   },
+   {
+    "percentile": 44,
+    "basis": "Spending + investments",
+    "t": 2.987
+   },
+   {
+    "percentile": 45,
+    "basis": "Spending + investments",
+    "t": 2.619
+   },
+   {
+    "percentile": 46,
+    "basis": "Spending + investments",
+    "t": 2.377
+   },
+   {
+    "percentile": 47,
+    "basis": "Spending + investments",
+    "t": 2.658
+   },
+   {
+    "percentile": 48,
+    "basis": "Spending + investments",
+    "t": 2.82
+   },
+   {
+    "percentile": 49,
+    "basis": "Spending + investments",
+    "t": 3.193
+   },
+   {
+    "percentile": 50,
+    "basis": "Spending + investments",
+    "t": 3.063
+   },
+   {
+    "percentile": 51,
+    "basis": "Spending + investments",
+    "t": 3.071
+   },
+   {
+    "percentile": 52,
+    "basis": "Spending + investments",
+    "t": 3.044
+   },
+   {
+    "percentile": 53,
+    "basis": "Spending + investments",
+    "t": 3.138
+   },
+   {
+    "percentile": 54,
+    "basis": "Spending + investments",
+    "t": 3.43
+   },
+   {
+    "percentile": 55,
+    "basis": "Spending + investments",
+    "t": 3.5
+   },
+   {
+    "percentile": 56,
+    "basis": "Spending + investments",
+    "t": 3.326
+   },
+   {
+    "percentile": 57,
+    "basis": "Spending + investments",
+    "t": 3.483
+   },
+   {
+    "percentile": 58,
+    "basis": "Spending + investments",
+    "t": 4.191
+   },
+   {
+    "percentile": 59,
+    "basis": "Spending + investments",
+    "t": 3.666
+   },
+   {
+    "percentile": 60,
+    "basis": "Spending + investments",
+    "t": 3.786
+   },
+   {
+    "percentile": 61,
+    "basis": "Spending + investments",
+    "t": 4.114
+   },
+   {
+    "percentile": 62,
+    "basis": "Spending + investments",
+    "t": 4.253
+   },
+   {
+    "percentile": 63,
+    "basis": "Spending + investments",
+    "t": 4.607
+   },
+   {
+    "percentile": 64,
+    "basis": "Spending + investments",
+    "t": 4.497
+   },
+   {
+    "percentile": 65,
+    "basis": "Spending + investments",
+    "t": 4.909
+   },
+   {
+    "percentile": 66,
+    "basis": "Spending + investments",
+    "t": 4.709
+   },
+   {
+    "percentile": 67,
+    "basis": "Spending + investments",
+    "t": 5.191
+   },
+   {
+    "percentile": 68,
+    "basis": "Spending + investments",
+    "t": 5.334
+   },
+   {
+    "percentile": 69,
+    "basis": "Spending + investments",
+    "t": 5.505
+   },
+   {
+    "percentile": 70,
+    "basis": "Spending + investments",
+    "t": 5.963
+   },
+   {
+    "percentile": 71,
+    "basis": "Spending + investments",
+    "t": 5.496
+   },
+   {
+    "percentile": 72,
+    "basis": "Spending + investments",
+    "t": 6.237
+   },
+   {
+    "percentile": 73,
+    "basis": "Spending + investments",
+    "t": 6.483
+   },
+   {
+    "percentile": 74,
+    "basis": "Spending + investments",
+    "t": 6.818
+   },
+   {
+    "percentile": 75,
+    "basis": "Spending + investments",
+    "t": 6.813
+   },
+   {
+    "percentile": 76,
+    "basis": "Spending + investments",
+    "t": 7.066
+   },
+   {
+    "percentile": 77,
+    "basis": "Spending + investments",
+    "t": 6.788
+   },
+   {
+    "percentile": 78,
+    "basis": "Spending + investments",
+    "t": 7.7
+   },
+   {
+    "percentile": 79,
+    "basis": "Spending + investments",
+    "t": 7.678
+   },
+   {
+    "percentile": 80,
+    "basis": "Spending + investments",
+    "t": 7.759
+   },
+   {
+    "percentile": 81,
+    "basis": "Spending + investments",
+    "t": 8.637
+   },
+   {
+    "percentile": 82,
+    "basis": "Spending + investments",
+    "t": 8.712
+   },
+   {
+    "percentile": 83,
+    "basis": "Spending + investments",
+    "t": 8.407
+   },
+   {
+    "percentile": 84,
+    "basis": "Spending + investments",
+    "t": 9.525
+   },
+   {
+    "percentile": 85,
+    "basis": "Spending + investments",
+    "t": 9.87
+   },
+   {
+    "percentile": 86,
+    "basis": "Spending + investments",
+    "t": 10.434
+   },
+   {
+    "percentile": 87,
+    "basis": "Spending + investments",
+    "t": 11.012
+   },
+   {
+    "percentile": 88,
+    "basis": "Spending + investments",
+    "t": 9.967
+   },
+   {
+    "percentile": 89,
+    "basis": "Spending + investments",
+    "t": 12.133
+   },
+   {
+    "percentile": 90,
+    "basis": "Spending + investments",
+    "t": 11.364
+   },
+   {
+    "percentile": 91,
+    "basis": "Spending + investments",
+    "t": 13.341
+   },
+   {
+    "percentile": 92,
+    "basis": "Spending + investments",
+    "t": 12.016
+   },
+   {
+    "percentile": 93,
+    "basis": "Spending + investments",
+    "t": 14.58
+   },
+   {
+    "percentile": 94,
+    "basis": "Spending + investments",
+    "t": 15.696
+   },
+   {
+    "percentile": 95,
+    "basis": "Spending + investments",
+    "t": 15.918
+   },
+   {
+    "percentile": 96,
+    "basis": "Spending + investments",
+    "t": 18.654
+   },
+   {
+    "percentile": 97,
+    "basis": "Spending + investments",
+    "t": 19.257
+   },
+   {
+    "percentile": 98,
+    "basis": "Spending + investments",
+    "t": 25.73
+   },
+   {
+    "percentile": 99,
+    "basis": "Spending + investments",
+    "t": 30.728
+   },
+   {
+    "percentile": 100,
+    "basis": "Spending + investments",
+    "t": 79.739
+   },
+   {
+    "percentile": 1,
+    "basis": "Spending only",
+    "t": 1.773
+   },
+   {
+    "percentile": 2,
+    "basis": "Spending only",
+    "t": 1.971
+   },
+   {
+    "percentile": 3,
+    "basis": "Spending only",
+    "t": 1.006
+   },
+   {
+    "percentile": 4,
+    "basis": "Spending only",
+    "t": 1.616
+   },
+   {
+    "percentile": 5,
+    "basis": "Spending only",
+    "t": 1.598
+   },
+   {
+    "percentile": 6,
+    "basis": "Spending only",
+    "t": 1.361
+   },
+   {
+    "percentile": 7,
+    "basis": "Spending only",
+    "t": 1.41
+   },
+   {
+    "percentile": 8,
+    "basis": "Spending only",
+    "t": 1.319
+   },
+   {
+    "percentile": 9,
+    "basis": "Spending only",
+    "t": 1.439
+   },
+   {
+    "percentile": 10,
+    "basis": "Spending only",
+    "t": 0.932
+   },
+   {
+    "percentile": 11,
+    "basis": "Spending only",
+    "t": 1.425
+   },
+   {
+    "percentile": 12,
+    "basis": "Spending only",
+    "t": 1.196
+   },
+   {
+    "percentile": 13,
+    "basis": "Spending only",
+    "t": 1.0
+   },
+   {
+    "percentile": 14,
+    "basis": "Spending only",
+    "t": 1.613
+   },
+   {
+    "percentile": 15,
+    "basis": "Spending only",
+    "t": 1.244
+   },
+   {
+    "percentile": 16,
+    "basis": "Spending only",
+    "t": 1.396
+   },
+   {
+    "percentile": 17,
+    "basis": "Spending only",
+    "t": 1.118
+   },
+   {
+    "percentile": 18,
+    "basis": "Spending only",
+    "t": 1.768
+   },
+   {
+    "percentile": 19,
+    "basis": "Spending only",
+    "t": 1.354
+   },
+   {
+    "percentile": 20,
+    "basis": "Spending only",
+    "t": 1.319
+   },
+   {
+    "percentile": 21,
+    "basis": "Spending only",
+    "t": 1.497
+   },
+   {
+    "percentile": 22,
+    "basis": "Spending only",
+    "t": 1.361
+   },
+   {
+    "percentile": 23,
+    "basis": "Spending only",
+    "t": 1.478
+   },
+   {
+    "percentile": 24,
+    "basis": "Spending only",
+    "t": 1.518
+   },
+   {
+    "percentile": 25,
+    "basis": "Spending only",
+    "t": 1.372
+   },
+   {
+    "percentile": 26,
+    "basis": "Spending only",
+    "t": 1.522
+   },
+   {
+    "percentile": 27,
+    "basis": "Spending only",
+    "t": 1.29
+   },
+   {
+    "percentile": 28,
+    "basis": "Spending only",
+    "t": 1.525
+   },
+   {
+    "percentile": 29,
+    "basis": "Spending only",
+    "t": 1.595
+   },
+   {
+    "percentile": 30,
+    "basis": "Spending only",
+    "t": 1.799
+   },
+   {
+    "percentile": 31,
+    "basis": "Spending only",
+    "t": 1.694
+   },
+   {
+    "percentile": 32,
+    "basis": "Spending only",
+    "t": 1.771
+   },
+   {
+    "percentile": 33,
+    "basis": "Spending only",
+    "t": 1.445
+   },
+   {
+    "percentile": 34,
+    "basis": "Spending only",
+    "t": 1.821
+   },
+   {
+    "percentile": 35,
+    "basis": "Spending only",
+    "t": 1.573
+   },
+   {
+    "percentile": 36,
+    "basis": "Spending only",
+    "t": 1.818
+   },
+   {
+    "percentile": 37,
+    "basis": "Spending only",
+    "t": 1.918
+   },
+   {
+    "percentile": 38,
+    "basis": "Spending only",
+    "t": 2.02
+   },
+   {
+    "percentile": 39,
+    "basis": "Spending only",
+    "t": 1.958
+   },
+   {
+    "percentile": 40,
+    "basis": "Spending only",
+    "t": 1.99
+   },
+   {
+    "percentile": 41,
+    "basis": "Spending only",
+    "t": 1.897
+   },
+   {
+    "percentile": 42,
+    "basis": "Spending only",
+    "t": 1.979
+   },
+   {
+    "percentile": 43,
+    "basis": "Spending only",
+    "t": 1.991
+   },
+   {
+    "percentile": 44,
+    "basis": "Spending only",
+    "t": 2.557
+   },
+   {
+    "percentile": 45,
+    "basis": "Spending only",
+    "t": 2.159
+   },
+   {
+    "percentile": 46,
+    "basis": "Spending only",
+    "t": 2.099
+   },
+   {
+    "percentile": 47,
+    "basis": "Spending only",
+    "t": 2.178
+   },
+   {
+    "percentile": 48,
+    "basis": "Spending only",
+    "t": 2.354
+   },
+   {
+    "percentile": 49,
+    "basis": "Spending only",
+    "t": 2.735
+   },
+   {
+    "percentile": 50,
+    "basis": "Spending only",
+    "t": 2.582
+   },
+   {
+    "percentile": 51,
+    "basis": "Spending only",
+    "t": 2.596
+   },
+   {
+    "percentile": 52,
+    "basis": "Spending only",
+    "t": 2.524
+   },
+   {
+    "percentile": 53,
+    "basis": "Spending only",
+    "t": 2.642
+   },
+   {
+    "percentile": 54,
+    "basis": "Spending only",
+    "t": 2.908
+   },
+   {
+    "percentile": 55,
+    "basis": "Spending only",
+    "t": 2.97
+   },
+   {
+    "percentile": 56,
+    "basis": "Spending only",
+    "t": 2.811
+   },
+   {
+    "percentile": 57,
+    "basis": "Spending only",
+    "t": 2.944
+   },
+   {
+    "percentile": 58,
+    "basis": "Spending only",
+    "t": 3.448
+   },
+   {
+    "percentile": 59,
+    "basis": "Spending only",
+    "t": 3.086
+   },
+   {
+    "percentile": 60,
+    "basis": "Spending only",
+    "t": 3.195
+   },
+   {
+    "percentile": 61,
+    "basis": "Spending only",
+    "t": 3.46
+   },
+   {
+    "percentile": 62,
+    "basis": "Spending only",
+    "t": 3.487
+   },
+   {
+    "percentile": 63,
+    "basis": "Spending only",
+    "t": 3.866
+   },
+   {
+    "percentile": 64,
+    "basis": "Spending only",
+    "t": 3.807
+   },
+   {
+    "percentile": 65,
+    "basis": "Spending only",
+    "t": 3.931
+   },
+   {
+    "percentile": 66,
+    "basis": "Spending only",
+    "t": 3.901
+   },
+   {
+    "percentile": 67,
+    "basis": "Spending only",
+    "t": 4.337
+   },
+   {
+    "percentile": 68,
+    "basis": "Spending only",
+    "t": 4.436
+   },
+   {
+    "percentile": 69,
+    "basis": "Spending only",
+    "t": 4.498
+   },
+   {
+    "percentile": 70,
+    "basis": "Spending only",
+    "t": 4.88
+   },
+   {
+    "percentile": 71,
+    "basis": "Spending only",
+    "t": 4.385
+   },
+   {
+    "percentile": 72,
+    "basis": "Spending only",
+    "t": 5.044
+   },
+   {
+    "percentile": 73,
+    "basis": "Spending only",
+    "t": 5.327
+   },
+   {
+    "percentile": 74,
+    "basis": "Spending only",
+    "t": 5.574
+   },
+   {
+    "percentile": 75,
+    "basis": "Spending only",
+    "t": 5.544
+   },
+   {
+    "percentile": 76,
+    "basis": "Spending only",
+    "t": 5.693
+   },
+   {
+    "percentile": 77,
+    "basis": "Spending only",
+    "t": 5.278
+   },
+   {
+    "percentile": 78,
+    "basis": "Spending only",
+    "t": 6.305
+   },
+   {
+    "percentile": 79,
+    "basis": "Spending only",
+    "t": 6.182
+   },
+   {
+    "percentile": 80,
+    "basis": "Spending only",
+    "t": 6.26
+   },
+   {
+    "percentile": 81,
+    "basis": "Spending only",
+    "t": 6.92
+   },
+   {
+    "percentile": 82,
+    "basis": "Spending only",
+    "t": 7.282
+   },
+   {
+    "percentile": 83,
+    "basis": "Spending only",
+    "t": 6.526
+   },
+   {
+    "percentile": 84,
+    "basis": "Spending only",
+    "t": 7.721
+   },
+   {
+    "percentile": 85,
+    "basis": "Spending only",
+    "t": 8.219
+   },
+   {
+    "percentile": 86,
+    "basis": "Spending only",
+    "t": 8.573
+   },
+   {
+    "percentile": 87,
+    "basis": "Spending only",
+    "t": 9.137
+   },
+   {
+    "percentile": 88,
+    "basis": "Spending only",
+    "t": 8.337
+   },
+   {
+    "percentile": 89,
+    "basis": "Spending only",
+    "t": 9.506
+   },
+   {
+    "percentile": 90,
+    "basis": "Spending only",
+    "t": 8.392
+   },
+   {
+    "percentile": 91,
+    "basis": "Spending only",
+    "t": 9.967
+   },
+   {
+    "percentile": 92,
+    "basis": "Spending only",
+    "t": 10.14
+   },
+   {
+    "percentile": 93,
+    "basis": "Spending only",
+    "t": 10.106
+   },
+   {
+    "percentile": 94,
+    "basis": "Spending only",
+    "t": 11.508
+   },
+   {
+    "percentile": 95,
+    "basis": "Spending only",
+    "t": 12.515
+   },
+   {
+    "percentile": 96,
+    "basis": "Spending only",
+    "t": 12.059
+   },
+   {
+    "percentile": 97,
+    "basis": "Spending only",
+    "t": 14.913
+   },
+   {
+    "percentile": 98,
+    "basis": "Spending only",
+    "t": 15.615
+   },
+   {
+    "percentile": 99,
+    "basis": "Spending only",
+    "t": 18.621
+   },
+   {
+    "percentile": 100,
+    "basis": "Spending only",
+    "t": 30.916
+   }
+  ]
+ }
+}

@@ -1,0 +1,129 @@
+country,group,basis,per_person_t
+Australia,Bottom 50%,Spending + investments,11.117
+Australia,Bottom 50%,Spending only,10.098
+Australia,Middle 40%,Spending + investments,22.125
+Australia,Middle 40%,Spending only,16.447
+Australia,Top 1%,Spending + investments,180.547
+Australia,Top 1%,Spending only,39.965
+Australia,Top 10%,Spending + investments,51.628
+Australia,Top 10%,Spending only,23.074
+Brazil,Bottom 50%,Spending + investments,2.56
+Brazil,Bottom 50%,Spending only,2.486
+Brazil,Middle 40%,Spending + investments,4.501
+Brazil,Middle 40%,Spending only,4.095
+Brazil,Top 1%,Spending + investments,49.694
+Brazil,Top 1%,Spending only,19.524
+Brazil,Top 10%,Spending + investments,15.178
+Brazil,Top 10%,Spending only,9.024
+Canada,Bottom 50%,Spending + investments,10.992
+Canada,Bottom 50%,Spending only,10.346
+Canada,Middle 40%,Spending + investments,20.072
+Canada,Middle 40%,Spending only,17.034
+Canada,Top 1%,Spending + investments,218.418
+Canada,Top 1%,Spending only,58.669
+Canada,Top 10%,Spending + investments,58.908
+Canada,Top 10%,Spending only,30.171
+China,Bottom 50%,Spending + investments,3.578
+China,Bottom 50%,Spending only,2.654
+China,Middle 40%,Spending + investments,7.336
+China,Middle 40%,Spending only,4.791
+China,Top 1%,Spending + investments,133.694
+China,Top 1%,Spending only,22.611
+China,Top 10%,Spending + investments,33.013
+China,Top 10%,Spending only,10.238
+Germany,Bottom 50%,Spending + investments,6.758
+Germany,Bottom 50%,Spending only,6.346
+Germany,Middle 40%,Spending + investments,11.913
+Germany,Middle 40%,Spending only,10.099
+Germany,Top 1%,Spending + investments,108.656
+Germany,Top 1%,Spending only,32.714
+Germany,Top 10%,Spending + investments,31.084
+Germany,Top 10%,Spending only,17.172
+France,Bottom 50%,Spending + investments,5.601
+France,Bottom 50%,Spending only,5.171
+France,Middle 40%,Spending + investments,9.224
+France,Middle 40%,Spending only,7.797
+France,Top 1%,Spending + investments,65.087
+France,Top 1%,Spending only,22.521
+France,Top 10%,Spending + investments,21.732
+France,Top 10%,Spending only,12.548
+United Kingdom,Bottom 50%,Spending + investments,6.232
+United Kingdom,Bottom 50%,Spending only,5.833
+United Kingdom,Middle 40%,Spending + investments,10.864
+United Kingdom,Middle 40%,Spending only,9.232
+United Kingdom,Top 1%,Spending + investments,70.349
+United Kingdom,Top 1%,Spending only,30.871
+United Kingdom,Top 10%,Spending + investments,24.663
+United Kingdom,Top 10%,Spending only,15.692
+Indonesia,Bottom 50%,Spending + investments,1.593
+Indonesia,Bottom 50%,Spending only,1.418
+Indonesia,Middle 40%,Spending + investments,3.414
+Indonesia,Middle 40%,Spending only,2.776
+Indonesia,Top 1%,Spending + investments,38.718
+Indonesia,Top 1%,Spending only,14.956
+Indonesia,Top 10%,Spending + investments,11.103
+Indonesia,Top 10%,Spending only,6.451
+India,Bottom 50%,Spending + investments,1.071
+India,Bottom 50%,Spending only,0.882
+India,Middle 40%,Spending + investments,1.911
+India,Middle 40%,Spending only,1.487
+India,Top 1%,Spending + investments,31.708
+India,Top 1%,Spending only,12.365
+India,Top 10%,Spending + investments,8.749
+India,Top 10%,Spending only,4.941
+Japan,Bottom 50%,Spending + investments,7.169
+Japan,Bottom 50%,Spending only,6.707
+Japan,Middle 40%,Spending + investments,11.845
+Japan,Middle 40%,Spending only,10.503
+Japan,Top 1%,Spending + investments,103.931
+Japan,Top 1%,Spending only,38.634
+Japan,Top 10%,Spending + investments,35.632
+Japan,Top 10%,Spending only,21.907
+Nigeria,Bottom 50%,Spending + investments,0.876
+Nigeria,Bottom 50%,Spending only,0.856
+Nigeria,Middle 40%,Spending + investments,1.839
+Nigeria,Middle 40%,Spending only,1.774
+Nigeria,Top 1%,Spending + investments,8.215
+Nigeria,Top 1%,Spending only,7.455
+Nigeria,Top 10%,Spending + investments,4.256
+Nigeria,Top 10%,Spending only,4.003
+Russia,Bottom 50%,Spending + investments,7.003
+Russia,Bottom 50%,Spending only,6.648
+Russia,Middle 40%,Spending + investments,11.629
+Russia,Middle 40%,Spending only,10.219
+Russia,Top 1%,Spending + investments,173.149
+Russia,Top 1%,Spending only,53.228
+Russia,Top 10%,Spending + investments,41.132
+Russia,Top 10%,Spending only,21.482
+Saudi Arabia,Bottom 50%,Spending + investments,11.524
+Saudi Arabia,Bottom 50%,Spending only,10.513
+Saudi Arabia,Middle 40%,Spending + investments,20.85
+Saudi Arabia,Middle 40%,Spending only,18.44
+Saudi Arabia,Top 1%,Spending + investments,234.966
+Saudi Arabia,Top 1%,Spending only,95.097
+Saudi Arabia,Top 10%,Spending + investments,73.703
+Saudi Arabia,Top 10%,Spending only,43.933
+United States,Bottom 50%,Spending + investments,12.112
+United States,Bottom 50%,Spending only,11.466
+United States,Middle 40%,Spending + investments,22.413
+United States,Middle 40%,Spending only,19.427
+United States,Top 1%,Spending + investments,197.745
+United States,Top 1%,Spending only,62.746
+United States,Top 10%,Spending + investments,61.037
+United States,Top 10%,Spending only,33.448
+South Africa,Bottom 50%,Spending + investments,3.521
+South Africa,Bottom 50%,Spending only,3.465
+South Africa,Middle 40%,Spending + investments,6.735
+South Africa,Middle 40%,Spending only,6.35
+South Africa,Top 1%,Spending + investments,84.835
+South Africa,Top 1%,Spending only,28.821
+South Africa,Top 10%,Spending + investments,27.811
+South Africa,Top 10%,Spending only,16.863
+World,Bottom 50%,Spending + investments,1.89
+World,Bottom 50%,Spending only,1.667
+World,Middle 40%,Spending + investments,6.315
+World,Middle 40%,Spending only,5.145
+World,Top 10%,Spending + investments,24.566
+World,Top 10%,Spending only,14.629
+World,Top 1%,Spending + investments,79.739
+World,Top 1%,Spending only,30.916

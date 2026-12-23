@@ -1,0 +1,22 @@
+---
+/**
+ * Opens a question article: the claim in its fairest form, then the main lines of evidence.
+ * Deliberately no verdict: the evidence makes the case (docs/STYLE.md § Tone).
+ * Usage in MDX:
+ *   <Claim text="Global warming stopped in 1998.">…the main lines of evidence…</Claim>
+ */
+interface Props {
+  text: string;
+}
+const { text } = Astro.props;
+---
+
+<aside class="claim">
+  <p class="claim__text">
+    <span class="claim__tag">The claim</span> “{text}”
+  </p>
+  <div class="claim__evidence">
+    <span class="claim__tag">What the evidence shows</span>
+    <slot />
+  </div>
+</aside>

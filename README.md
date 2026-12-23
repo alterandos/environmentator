@@ -5,6 +5,7 @@ and on Substack.
 
 - **How it fits together:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **How we write code, charts and articles:** [docs/CONVENTIONS.md](docs/CONVENTIONS.md)
+- **Article style and tone:** [docs/STYLE.md](docs/STYLE.md)
 - **Why it's built this way:** [docs/adr/](docs/adr/)
 - **Instructions for AI agents (and a quick command reference):** [CLAUDE.md](CLAUDE.md)
 

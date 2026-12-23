@@ -53,19 +53,29 @@ class Source(BaseModel):
         if self.cache_path.exists() and self.meta_path.exists() and not refresh:
             return self.cache_path
 
-        response = httpx.get(
-            str(self.url), timeout=_TIMEOUT, headers=_HEADERS, follow_redirects=True
-        )
-        response.raise_for_status()
-        content = response.content
-
+        # Stream to a temporary file: some sources (e.g. the WID bulk zip) are close to 1 GB, and
+        # a failed download must never leave a truncated file where a cached one is expected.
         self.cache_path.parent.mkdir(parents=True, exist_ok=True)
-        self.cache_path.write_bytes(content)
+        partial = self.cache_path.with_suffix(self.cache_path.suffix + ".part")
+        digest, size = hashlib.sha256(), 0
+        with (
+            httpx.stream(
+                "GET", str(self.url), timeout=_TIMEOUT, headers=_HEADERS, follow_redirects=True
+            ) as response,
+            partial.open("wb") as out,
+        ):
+            response.raise_for_status()
+            for chunk in response.iter_bytes(chunk_size=1 << 20):
+                out.write(chunk)
+                digest.update(chunk)
+                size += len(chunk)
+        partial.replace(self.cache_path)
+
         retrieval = Retrieval(
             url=str(self.url),
             retrieved_at=datetime.now(UTC),
-            sha256=hashlib.sha256(content).hexdigest(),
-            bytes=len(content),
+            sha256=digest.hexdigest(),
+            bytes=size,
         )
         self.meta_path.write_text(
             retrieval.model_dump_json(indent=2), encoding="utf-8", newline="\n"

@@ -1,0 +1,749 @@
+{
+  "schema_version": 2,
+  "slug": "emissions-by-income",
+  "title": "How much more do the rich emit?",
+  "summary": "Carbon footprints by income, worldwide and country by country: who emits what, how much depends on counting investments, and why the rich still emit less per dollar.",
+  "generated_at": "2026-12-16T08:48:01.577591Z",
+  "sources": [
+    {
+      "id": "wid-all",
+      "kind": "dataset",
+      "name": "World Inequality Database, full bulk dataset (all countries and regions)",
+      "publisher": "World Inequality Lab (WID.world)",
+      "homepage": "https://wid.world/data/",
+      "licence": "Free to download; reuse terms unconfirmed (see investigations/emissions_by_income)",
+      "citation": "World Inequality Database, WID.world (2026). Carbon footprints by income group follow Chancel, L. (2022), Global carbon inequality over 1990-2019. Nature Sustainability, 5, 931-938. https://doi.org/10.1038/s41893-022-00955-z",
+      "url": "https://wid.world/bulk_download/wid_all_data.zip",
+      "retrieved_at": "2026-12-15T23:19:45.747379Z",
+      "sha256": "741278c1f67a0027f024d19a46525730e562ad3f2fb4b374ecde68b19543126e",
+      "note": null
+    },
+    {
+      "id": "chancel-2022",
+      "kind": "literature",
+      "name": "Global carbon inequality over 1990-2019",
+      "publisher": "Chancel (2022), Nature Sustainability",
+      "homepage": "https://doi.org/10.1038/s41893-022-00955-z",
+      "licence": "Cited values (facts, not reproduced text)",
+      "citation": "Chancel, L. (2022), Global carbon inequality over 1990-2019. Nature Sustainability, 5, 931-938. https://doi.org/10.1038/s41893-022-00955-z",
+      "url": null,
+      "retrieved_at": null,
+      "sha256": null,
+      "note": "Abstract: in 2019 the bottom 50% of the world population emit 12% of global emissions and the top 10% emit 48%; 63% of global inequality in individual emissions is within countries. Only these values are used, as a cross-check on our own rebuild."
+    }
+  ],
+  "datasets": [
+    {
+      "id": "global-shares",
+      "title": "Share of world emissions by global income group",
+      "description": "Everyone in the world ranked by pre-tax income per adult (PPP), cut into groups. 'Spending + investments' adds emissions of firms, attributed to their owners; 'Spending only' counts household consumption and government spending. The split starts in 1995. The top 1% is part of the top 10%.",
+      "file": "data/global-shares.csv",
+      "rows": 200,
+      "columns": [
+        {
+          "name": "year",
+          "dtype": "Int64",
+          "description": null
+        },
+        {
+          "name": "group",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "basis",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "population_share_pct",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "emissions_share_pct",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "per_person_t",
+          "dtype": "Float64",
+          "description": "Tonnes CO₂e per person per year"
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "gradient",
+      "title": "Carbon footprint by global income percentile, 2019",
+      "description": "Average footprint (tonnes CO₂e per person) and income (PPP US dollars at 2025 prices, per adult) for each 1% of the world population, poorest to richest. Emissions per $10,000 are left blank below $1,000 of income.",
+      "file": "data/gradient.csv",
+      "rows": 100,
+      "columns": [
+        {
+          "name": "percentile",
+          "dtype": "Int64",
+          "description": null
+        },
+        {
+          "name": "entry_income_ppp_usd",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "income_ppp_usd",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "consumption_t",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "investment_t",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "total_t",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "t_per_10k_income",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "country-groups",
+      "title": "Footprints by income group within countries, 2019",
+      "description": "WID's within-country groups (each country's own bottom 50%, middle 40%, top 10%, top 1%), in tonnes CO₂e per person. 'World' is our global rebuild.",
+      "file": "data/country-groups.csv",
+      "rows": 128,
+      "columns": [
+        {
+          "name": "country",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "group",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "basis",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "per_person_t",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "in-global-top-10",
+      "title": "Share of each country's people in the world's richest 10%, 2019",
+      "description": "By pre-tax income per adult, in PPP US dollars at 2025 prices.",
+      "file": "data/in-global-top-10.csv",
+      "rows": 170,
+      "columns": [
+        {
+          "name": "country",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "country_name",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "pct_in_top",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "inequality-split",
+      "title": "Global carbon inequality: within vs between countries",
+      "description": "Theil index of per-person footprints (spending + investments), split into the part due to differences within countries and between country averages.",
+      "file": "data/inequality-split.csv",
+      "rows": 25,
+      "columns": [
+        {
+          "name": "year",
+          "dtype": "Int64",
+          "description": null
+        },
+        {
+          "name": "within_country_pct",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "between_country_pct",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "growth",
+      "title": "Change in per-person footprint by global income percentile, 1995-2019",
+      "description": "Spending + investments. Each year is ranked afresh, so a percentile is a position in the distribution, not the same people.",
+      "file": "data/growth.csv",
+      "rows": 20,
+      "columns": [
+        {
+          "name": "percentile",
+          "dtype": "Int64",
+          "description": null
+        },
+        {
+          "name": "change_pct",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "top1-equivalent",
+      "title": "The poorest group that emits as much as the richest 1%, 2019",
+      "description": "Share of the world's people, counting up from the poorest (by income), whose combined emissions equal those of the richest 1%.",
+      "file": "data/top1-equivalent.csv",
+      "rows": 2,
+      "columns": [
+        {
+          "name": "basis",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "poorest_pct",
+          "dtype": "Float64",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "ranking-comparison",
+      "title": "Share of world emissions, by ranking method, 2019",
+      "description": "Spending + investments. Our rebuild ranked by income and by emissions, beside the shares Chancel (2022) published (ranked by emissions).",
+      "file": "data/ranking-comparison.csv",
+      "rows": 10,
+      "columns": [
+        {
+          "name": "group",
+          "dtype": "String",
+          "description": null
+        },
+        {
+          "name": "emissions_share_pct",
+          "dtype": "Float64",
+          "description": null
+        },
+        {
+          "name": "ranking",
+          "dtype": "String",
+          "description": null
+        }
+      ],
+      "source_ids": [
+        "wid-all",
+        "chancel-2022"
+      ]
+    }
+  ],
+  "charts": [
+    {
+      "id": "shares",
+      "title": "The richest 10% cause 41% of emissions; the poorest half, 16%",
+      "subtitle": "Share of world population and of world greenhouse-gas emissions, 2019. People ranked by income. Includes emissions of the companies people own. The top 1% is part of the top 10%.",
+      "group": "shares",
+      "view_label": "Spending + investments",
+      "zoomable": false,
+      "alt_text": "Bar chart. The top 10% are 10% of people and 41% of emissions; the bottom 50% are half of people and 16% of emissions.",
+      "spec": "charts/shares.vl.json",
+      "png": "charts/shares.png",
+      "svg": "charts/shares.svg",
+      "dataset_ids": [
+        "global-shares"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "shares-spending",
+      "title": "The richest 10% cause 34% of emissions; the poorest half, 19%",
+      "subtitle": "Share of world population and of world greenhouse-gas emissions, 2019. People ranked by income. Counts only what people buy and what governments spend on them, so it leaves out emissions from building factories, machines and housing. The top 1% is part of the top 10%.",
+      "group": "shares",
+      "view_label": "Spending only",
+      "zoomable": false,
+      "alt_text": "Bar chart. The top 10% are 10% of people and 34% of emissions; the bottom 50% are half of people and 19% of emissions.",
+      "spec": "charts/shares-spending.vl.json",
+      "png": "charts/shares-spending.png",
+      "svg": "charts/shares-spending.svg",
+      "dataset_ids": [
+        "global-shares"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "gradient",
+      "title": "The richest 1% average 80 tonnes each; the middle of the world, 3 tonnes",
+      "subtitle": "Average carbon footprint at each 1% of the world's people, poorest to richest, 2019 (tonnes CO₂e per person per year). The gap between the lines is emissions of companies people own.",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Two lines rising slowly across the first 80 percentiles, then sharply in the top few, where the line including investments pulls far above spending only.",
+      "spec": "charts/gradient.vl.json",
+      "png": "charts/gradient.png",
+      "svg": "charts/gradient.svg",
+      "dataset_ids": [
+        "gradient"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "per-dollar",
+      "title": "Per dollar of income, the rich emit less, but far more in total",
+      "subtitle": "Tonnes CO₂e per $10,000 of income, by world income percentile, 2019. About 3.1 t in the middle, 1.5 t at the top 1%. Percentiles with incomes under $1,000 a year are left out.",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Line falling from left to right: richer percentiles emit less per dollar.",
+      "spec": "charts/per-dollar.vl.json",
+      "png": "charts/per-dollar.png",
+      "svg": "charts/per-dollar.svg",
+      "dataset_ids": [
+        "gradient"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "countries",
+      "title": "In every country shown, the richest 10% emit 4 to 9 times as much per person as the poorest half",
+      "subtitle": "Carbon footprint per person by income group within each country, 2019 (tonnes CO₂e). Each country's own groups; 'World' ranks everyone together. Narrowest gap: France; widest: China.",
+      "group": "countries",
+      "view_label": "Spending + investments",
+      "zoomable": false,
+      "alt_text": "Dot plot with a row per country and dots for the bottom 50%, middle 40% and top 10%. Rich countries sit far to the right; the top 10% is always furthest right.",
+      "spec": "charts/countries.vl.json",
+      "png": "charts/countries.png",
+      "svg": "charts/countries.svg",
+      "dataset_ids": [
+        "country-groups"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "countries-spending",
+      "title": "In every country shown, the richest 10% emit 2 to 6 times as much per person as the poorest half",
+      "subtitle": "Carbon footprint per person by income group within each country, 2019 (tonnes CO₂e). Each country's own groups; 'World' ranks everyone together. Narrowest gap: Australia; widest: India.",
+      "group": "countries",
+      "view_label": "Spending only",
+      "zoomable": false,
+      "alt_text": "Dot plot with a row per country and dots for the bottom 50%, middle 40% and top 10%. Rich countries sit far to the right; the top 10% is always furthest right.",
+      "spec": "charts/countries-spending.vl.json",
+      "png": "charts/countries-spending.png",
+      "svg": "charts/countries-spending.svg",
+      "dataset_ids": [
+        "country-groups"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "in-global-top-10",
+      "title": "44% of Americans and 41% of Britons are in the world's richest 10%",
+      "subtitle": "Share of each country's people whose income puts them in the global top 10%, 2019. Incomes are adjusted for local prices (PPP).",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Bar chart: around 40-50% in rich countries, under 10% in China, India and Brazil.",
+      "spec": "charts/in-global-top-10.vl.json",
+      "png": "charts/in-global-top-10.png",
+      "svg": "charts/in-global-top-10.svg",
+      "dataset_ids": [
+        "in-global-top-10"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "inequality-split",
+      "title": "Most carbon inequality is now inside countries, not between them",
+      "subtitle": "Share of global inequality in personal carbon footprints that comes from gaps within countries (Theil index). 35% in 1995, 57% in 2019.",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Line rising from 35% in 1995 to 57% in 2019.",
+      "spec": "charts/inequality-split.vl.json",
+      "png": "charts/inequality-split.png",
+      "svg": "charts/inequality-split.svg",
+      "dataset_ids": [
+        "inequality-split"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "growth",
+      "title": "Since 1995, footprints fell only for the world's upper-middle (85th to 95th percentile), and rose for everyone else",
+      "subtitle": "Change in average footprint for each 5% of the world's people, poorest to richest, 1995 to 2019 (spending + investments). Positions in the distribution, not the same people.",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Line showing % change in footprint across world income percentiles.",
+      "spec": "charts/growth.vl.json",
+      "png": "charts/growth.png",
+      "svg": "charts/growth.svg",
+      "dataset_ids": [
+        "growth"
+      ],
+      "source_ids": [
+        "wid-all"
+      ]
+    },
+    {
+      "id": "ranking",
+      "title": "Ranking people by income gives a smaller share for the top than ranking by emissions",
+      "subtitle": "Share of world emissions, 2019, spending + investments. The often-quoted figures rank people by how much they emit, not by how much they earn.",
+      "group": null,
+      "view_label": null,
+      "zoomable": false,
+      "alt_text": "Grouped bars comparing shares under income ranking, emissions ranking and the published paper.",
+      "spec": "charts/ranking.vl.json",
+      "png": "charts/ranking.png",
+      "svg": "charts/ranking.svg",
+      "dataset_ids": [
+        "ranking-comparison"
+      ],
+      "source_ids": [
+        "wid-all",
+        "chancel-2022"
+      ]
+    }
+  ],
+  "key_figures": [
+    {
+      "id": "year",
+      "label": "Latest year of data",
+      "value": 2019.0,
+      "unit": "",
+      "display": "2019",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top10-share",
+      "label": "Top 10% share of world emissions",
+      "value": 41.442,
+      "unit": "%",
+      "display": "41%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top1-share",
+      "label": "Top 1% share of world emissions",
+      "value": 13.452,
+      "unit": "%",
+      "display": "13%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "bottom50-share",
+      "label": "Bottom 50% share of world emissions",
+      "value": 15.943,
+      "unit": "%",
+      "display": "16%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top10-share-spending",
+      "label": "Top 10% share, spending only",
+      "value": 33.682,
+      "unit": "%",
+      "display": "34%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top1-share-spending",
+      "label": "Top 1% share, spending only",
+      "value": 7.118,
+      "unit": "%",
+      "display": "7%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "bottom50-share-spending",
+      "label": "Bottom 50% share, spending only",
+      "value": 19.191,
+      "unit": "%",
+      "display": "19%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top10-per-person",
+      "label": "Top 10% footprint per person",
+      "value": 24.566,
+      "unit": "t CO₂e",
+      "display": "25 t CO₂e",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top1-per-person",
+      "label": "Top 1% footprint per person",
+      "value": 79.739,
+      "unit": "t CO₂e",
+      "display": "80 t CO₂e",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "bottom50-per-person",
+      "label": "Bottom 50% footprint per person",
+      "value": 1.89,
+      "unit": "t CO₂e",
+      "display": "1.9 t CO₂e",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top1-per-person-spending",
+      "label": "Top 1% footprint per person, spending only",
+      "value": 30.916,
+      "unit": "t CO₂e",
+      "display": "31 t CO₂e",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top10-vs-bottom50",
+      "label": "Top 10% vs bottom 50%, per person",
+      "value": 12.997883597883598,
+      "unit": "×",
+      "display": "13×",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top1-vs-bottom50",
+      "label": "Top 1% vs bottom 50%, per person",
+      "value": 42.1899470899471,
+      "unit": "×",
+      "display": "42×",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "poorest-matching-top1",
+      "label": "Poorest share of people emitting as much as the top 1%",
+      "value": 44.9,
+      "unit": "%",
+      "display": "45%",
+      "dataset_ids": [
+        "top1-equivalent"
+      ]
+    },
+    {
+      "id": "poorest-matching-top1-spending",
+      "label": "Poorest share emitting as much as the top 1%, spending only",
+      "value": 21.8,
+      "unit": "%",
+      "display": "22%",
+      "dataset_ids": [
+        "top1-equivalent"
+      ]
+    },
+    {
+      "id": "top1-investment-share",
+      "label": "Share of the top 1%'s footprint from investments",
+      "value": 61.22850800737406,
+      "unit": "%",
+      "display": "61%",
+      "dataset_ids": [
+        "global-shares"
+      ]
+    },
+    {
+      "id": "top1-threshold",
+      "label": "Income to enter the world's top 1% (per adult, PPP $)",
+      "value": 225000.0,
+      "unit": "",
+      "display": "$225,000",
+      "dataset_ids": [
+        "gradient"
+      ]
+    },
+    {
+      "id": "top10-threshold",
+      "label": "Income to enter the world's top 10% (per adult, PPP $)",
+      "value": 60700.0,
+      "unit": "",
+      "display": "$60,700",
+      "dataset_ids": [
+        "gradient"
+      ]
+    },
+    {
+      "id": "pct-us-in-top10",
+      "label": "Americans in the world's top 10%",
+      "value": 44.0,
+      "unit": "%",
+      "display": "44%",
+      "dataset_ids": [
+        "in-global-top-10"
+      ]
+    },
+    {
+      "id": "pct-gb-in-top10",
+      "label": "Britons in the world's top 10%",
+      "value": 41.0,
+      "unit": "%",
+      "display": "41%",
+      "dataset_ids": [
+        "in-global-top-10"
+      ]
+    },
+    {
+      "id": "pct-cn-in-top10",
+      "label": "Chinese in the world's top 10%",
+      "value": 6.0,
+      "unit": "%",
+      "display": "6%",
+      "dataset_ids": [
+        "in-global-top-10"
+      ]
+    },
+    {
+      "id": "pct-in-in-top10",
+      "label": "Indians in the world's top 10%",
+      "value": 4.0,
+      "unit": "%",
+      "display": "4%",
+      "dataset_ids": [
+        "in-global-top-10"
+      ]
+    },
+    {
+      "id": "within-first",
+      "label": "Inequality within countries, 1995",
+      "value": 35.095,
+      "unit": "%",
+      "display": "35%",
+      "dataset_ids": [
+        "inequality-split"
+      ]
+    },
+    {
+      "id": "within-latest",
+      "label": "Inequality within countries, 2019",
+      "value": 57.395,
+      "unit": "%",
+      "display": "57%",
+      "dataset_ids": [
+        "inequality-split"
+      ]
+    },
+    {
+      "id": "intensity-median",
+      "label": "Tonnes per $10,000 of income, middle of the world",
+      "value": 3.077,
+      "unit": "t",
+      "display": "3.1 t",
+      "dataset_ids": [
+        "gradient"
+      ]
+    },
+    {
+      "id": "intensity-top1",
+      "label": "Tonnes per $10,000 of income, top 1%",
+      "value": 1.466,
+      "unit": "t",
+      "display": "1.5 t",
+      "dataset_ids": [
+        "gradient"
+      ]
+    },
+    {
+      "id": "top10-share-emitters",
+      "label": "Top 10% of emitters' share",
+      "value": 44.78,
+      "unit": "%",
+      "display": "45%",
+      "dataset_ids": [
+        "ranking-comparison"
+      ]
+    },
+    {
+      "id": "bottom50-share-emitters",
+      "label": "Bottom 50% of emitters' share",
+      "value": 12.579,
+      "unit": "%",
+      "display": "13%",
+      "dataset_ids": [
+        "ranking-comparison"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+---
+/**
+ * A fair question: the obvious objection to the evidence just shown, with a short answer and,
+ * when one exists, a link to the fuller answer. See docs/STYLE.md § Fair questions.
+ * Usage in MDX:
+ *   <Question ask="But are ice cores reliable?" explainer="ice-cores">Short answer.</Question>
+ *   <Question ask="…" article="how-we-know-its-fossil-fuels">Short answer.</Question>
+ * Links are checked at build time: a missing (or, in production, draft) target fails the build.
+ */
+import { getEntry } from "astro:content";
+
+interface Props {
+  ask: string;
+  article?: string;
+  explainer?: string;
+  label?: string; // link text; defaults to the target's title
+}
+const { ask, article, explainer, label } = Astro.props;
+if (article && explainer) throw new Error("<Question> takes article or explainer, not both");
+
+let href: string | undefined;
+let title: string | undefined;
+if (article) {
+  const entry = await getEntry("articles", article);
+  if (!entry) throw new Error(`No article "${article}"`);
+  if (entry.data.draft && !import.meta.env.DEV) {
+    throw new Error(`<Question> links to draft article "${article}"`);
+  }
+  href = `/articles/${entry.id}/`;
+  title = entry.data.title;
+} else if (explainer) {
+  const entry = await getEntry("explainers", explainer);
+  if (!entry) throw new Error(`No explainer "${explainer}"`);
+  href = `/explainers/${entry.id}/`;
+  title = entry.data.title;
+}
+---
+
+<aside class="question">
+  <p class="question__ask">
+    <span class="question__tag">A fair question</span>
+    {ask}
+  </p>
+  <div class="question__answer"><slot /></div>
+  {href && <a class="question__more" href={href}>{label ?? title} →</a>}
+</aside>

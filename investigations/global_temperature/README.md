@@ -27,3 +27,11 @@ Public domain. See `enviro.catalogue.GISTEMP_GLOBAL`.
   trend.
 - One dataset only. Cross-checking with HadCRUT5, Berkeley Earth and ERA5 would strengthen the
   piece. They agree closely, but the article should show that, not assert it.
+
+## Open questions
+
+Objections raised in the article's question boxes that deserve a fuller answer of their own
+(see `docs/STYLE.md § Fair questions`).
+
+- **Wasn't there a real slowdown in the 2000s?** The surface-warming slowdown of roughly
+  1998–2012, what caused it, and ocean heat content over the same period.

@@ -208,27 +208,54 @@ main {
   font-weight: 600;
 }
 
-/* Myth card */
-.myth {
+/* Claim box: opens a question article */
+.claim {
   padding: var(--space-6);
   background: var(--color-surface);
   border-left: var(--space-1) solid var(--color-accent);
   border-radius: var(--radius-sm);
 }
-.myth p {
+.claim p {
   margin: 0 0 var(--space-2);
 }
-.myth__claim {
+.claim__text {
   font-size: var(--font-size-lg);
   font-weight: 600;
 }
-.myth__tag {
+.claim__evidence {
+  margin-top: var(--space-4);
+}
+.claim__tag,
+.question__tag {
   display: block;
   font-size: var(--font-size-xs);
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-ink-secondary);
+}
+
+/* Fair question: the obvious objection, answered */
+.question {
+  margin-block: var(--space-6);
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+.question p {
+  margin: 0 0 var(--space-2);
+}
+.question__ask {
+  font-weight: 600;
+}
+.question__answer > :last-child {
+  margin-bottom: 0;
+}
+.question__more {
+  display: inline-block;
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
 }
 
 /* Masthead nav */

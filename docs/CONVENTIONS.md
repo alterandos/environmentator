@@ -83,9 +83,9 @@ Based on the dataviz method this project adopted. Colour comes last.
 
 ## Writing (articles)
 
-- Audience: curious non-specialists. Plain words, short sentences, explain units.
-- Lead with the answer, then the evidence, then the caveats.
-- When refuting a claim, state it fairly in its strongest form first.
+Tone, structure and how we argue are in **`docs/STYLE.md`**; read it before writing or editing
+any article, explainer or glossary entry. The mechanics:
+
 - Every factual number comes from `<Num>` or a figure. No hand-typed statistics.
 - A term a general reader may not know gets a hover card the first time it appears. Two tiers:
   - **Glossary term** (`<Term id="…">`, `src/content/glossary.yaml`): a simple thing that one or
@@ -94,11 +94,11 @@ Based on the dataviz method this project adopted. Colour comes last.
   - **Explainer** (`<Explain id="…">`, `src/content/explainers/`): a concept that needs a proper
     explanation (isotopes, the carbon cycle, ppm). Its own page; the card is the `summary`.
   If a glossary definition needs a third sentence, it's an explainer.
-- Write for adults. Plain words, not childish ones ("rises and falls", not "zig-zags"), and no
-  smug or promotional phrasing ("here's the clincher", "settles it", "rounding error"). Let the
-  evidence carry the argument.
 - Main articles stay simple. Detailed evidence goes in a companion article, linked with
   `<GoDeeper article="…" />`.
+- Question articles open with `<Claim text="…">` (the claim, then the evidence; no verdict) and
+  answer obvious objections with `<Question ask="…">`, linking to a fuller answer with
+  `article=` or `explainer=` when one exists. Both are described in `STYLE.md`.
 - **Inline components (`<Num>`, `<Explain>`, `<Term>`) never start a line.** MDX treats a line-initial
   component as a block and splits the paragraph. MDX files and the inline components are in
   `site/.prettierignore`, because Prettier reflows them into exactly that shape.

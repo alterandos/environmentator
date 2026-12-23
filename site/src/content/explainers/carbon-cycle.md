@@ -11,11 +11,11 @@ emissions.
 **Before industrialisation, they balanced.** CO₂ stayed within about 260–285 ppm for the
 10,000 years before 1800. Natural sources and natural sinks cancelled out.
 
-**Now they don't, and in the opposite direction to what sceptics claim.** Measurements show the
+**Now they don't, and nature is on the absorbing side.** Measurements show the
 ocean and the land are each absorbing more CO₂ than they release, together roughly half of what
 we emit. That's why the air gains only about 2.5 ppm a year when our emissions alone would add
 about 5.
 
-**Why this settles the question.** If nature were the source of the rise, the air would gain more
+**Why this matters.** If nature were the source of the rise, the air would gain more
 than we emit, not less. A bank account that grows by less than you deposit isn't being topped up
 by someone else.

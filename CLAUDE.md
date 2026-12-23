@@ -78,9 +78,12 @@ generating, **open the PNG and look at it** for collisions and clipping.
 
 ## Articles
 
+**Read `docs/STYLE.md` before writing or editing any article, explainer or glossary entry.** No
+verdicts, no condescension; lay out the evidence and answer the obvious objections.
+
 MDX in `site/src/content/articles/`. Use `<Figure chart="slug/id-or-group" />`,
 `<Num of="slug/id" />`, `<Explain id="…">term</Explain>`, `<Term id="…">term</Term>`, `<StatRow of={[…]} />`,
-`<Myth claim="…" verdict="False">…</Myth>`, `<GoDeeper article="…" />`. **Never start a line
+`<Claim text="…">…</Claim>`, `<Question ask="…" article="…">…</Question>`, `<GoDeeper article="…" />`. **Never start a line
 with `<Num>`, `<Explain>` or `<Term>`**: MDX splits the paragraph there. Prettier doesn't touch MDX. New article components go in
 `site/src/components/` and get exported from `components/mdx.ts`.
 

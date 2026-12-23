@@ -353,3 +353,132 @@ def event_markers(frame: pl.DataFrame, *, x: XAxis, label: str, tooltip: str) ->
         .encode(text=f"{label}:N")
     )
     return alt.layer(rules, earlier, last)
+
+
+def _series_colour(frame: pl.DataFrame, series: str, order: Sequence[str] | None) -> alt.Color:
+    """Categorical colour by entity, in token order, with a legend."""
+    domain = list(order) if order else frame[series].unique(maintain_order=True).to_list()
+    return alt.Color(
+        f"{series}:N",
+        title=None,
+        scale=alt.Scale(domain=domain, range=tokens().categorical[: len(domain)]),
+        sort=domain,
+        legend=alt.Legend(orient="top", direction="horizontal"),
+    )
+
+
+def bars(
+    frame: pl.DataFrame,
+    *,
+    category: str,
+    value: str,
+    x_title: str,
+    label: str,
+    series: str | None = None,
+    order: Sequence[str] | None = None,
+    category_order: Sequence[str] | None = None,
+    value_format: str = ",.1f",
+) -> ChartType:
+    """Horizontal bars, one per category, or grouped side by side per `series` (in `order`).
+
+    `label` is a column of display text placed just past each bar's end, in ink. Categories keep
+    `category_order` (default: as they appear in the frame).
+    """
+    t = tokens()
+    cats = (
+        list(category_order)
+        if category_order
+        else frame[category].unique(maintain_order=True).to_list()
+    )
+    y_enc = alt.Y(
+        f"{category}:N",
+        title=None,
+        sort=cats,
+        axis=alt.Axis(labelLimit=320, labelExpr="split(datum.label, '\\n')"),
+    )
+    tooltip = [
+        alt.Tooltip(f"{category}:N", title=" "),
+        alt.Tooltip(f"{value}:Q", title=x_title, format=value_format),
+    ]
+    x_enc = alt.X(
+        f"{value}:Q",
+        title=x_title,
+        axis=alt.Axis(format=value_format, tickCount={"expr": f"ceil(width / {PX_PER_TICK})"}),
+    )
+    if series is None:
+        n_series = 1
+        base = alt.Chart(frame).encode(y=y_enc)
+        bar_size = t.chart["bar_max_width"]
+        bar = base.mark_bar(
+            size=bar_size, cornerRadiusEnd=t.chart["corner_radius"], color=t.categorical[0]
+        ).encode(x=x_enc, tooltip=tooltip)
+    else:
+        n_series = len(order) if order else frame[series].n_unique()
+        offset = alt.YOffset(f"{series}:N", sort=list(order) if order else None)
+        tooltip.insert(1, alt.Tooltip(f"{series}:N", title="Measure"))
+        base = alt.Chart(frame).encode(y=y_enc, yOffset=offset)
+        bar_size = t.chart["bar_max_width"] * 0.75
+        bar = base.mark_bar(size=bar_size, cornerRadiusEnd=t.chart["corner_radius"]).encode(
+            x=x_enc, tooltip=tooltip, color=_series_colour(frame, series, order)
+        )
+    text = base.mark_text(align="left", dx=6, color=t.color["ink"]).encode(
+        x=f"{value}:Q", text=f"{label}:N"
+    )
+    height = len(cats) * (bar_size * n_series + t.chart["bar_max_width"] * 1.2)
+    return alt.layer(bar, text).properties(height=height)
+
+
+def dot_rows(
+    frame: pl.DataFrame,
+    *,
+    category: str,
+    value: str,
+    series: str,
+    x_title: str,
+    order: Sequence[str] | None = None,
+    category_order: Sequence[str] | None = None,
+    value_format: str = ",.1f",
+) -> ChartType:
+    """One row per category with a dot per series, joined by a grey line from lowest to highest.
+
+    For comparing a few groups (e.g. income groups) across many categories (e.g. countries).
+    """
+    t = tokens()
+    cats = (
+        list(category_order)
+        if category_order
+        else frame[category].unique(maintain_order=True).to_list()
+    )
+    y_enc = alt.Y(f"{category}:N", title=None, sort=cats, axis=alt.Axis(labelLimit=320))
+    x_enc = alt.X(
+        f"{value}:Q",
+        title=x_title,
+        axis=alt.Axis(format=value_format, tickCount={"expr": f"ceil(width / {PX_PER_TICK})"}),
+    )
+    span = frame.group_by(category).agg(lo=pl.col(value).min(), hi=pl.col(value).max())
+    rule = (
+        alt.Chart(span)
+        .mark_rule(color=t.chart["context"], strokeWidth=2)
+        .encode(y=y_enc, x=alt.X("lo:Q"), x2="hi:Q")
+    )
+    dots = (
+        alt.Chart(frame)
+        .mark_point(
+            filled=True,
+            opacity=1,
+            size=t.chart["point_size"] * 1.2,
+            stroke=t.color["surface"],
+            strokeWidth=1.5,
+        )
+        .encode(
+            y=y_enc,
+            x=x_enc,
+            color=_series_colour(frame, series, order),
+            tooltip=[
+                alt.Tooltip(f"{category}:N", title=" "),
+                alt.Tooltip(f"{series}:N", title="Group"),
+                alt.Tooltip(f"{value}:Q", title=x_title, format=value_format),
+            ],
+        )
+    )
+    return alt.layer(rule, dots).properties(height=len(cats) * t.chart["bar_max_width"] * 1.4)

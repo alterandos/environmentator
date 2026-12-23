@@ -1,0 +1,320 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "color": "#257de0"
+   },
+   "encoding": {
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
+      "tickMinStep": 1
+     },
+     "field": "percentile",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "World income percentile (poorest \u2192 richest)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": "+.0f"
+     },
+     "field": "change_pct",
+     "scale": {
+      "zero": true
+     },
+     "title": "% change in footprint",
+     "type": "quantitative"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "color": "#257de0"
+   },
+   "encoding": {
+    "opacity": {
+     "condition": {
+      "param": "param_747d185a7d4d0970",
+      "value": 1,
+      "empty": false
+     },
+     "value": 0
+    },
+    "tooltip": [
+     {
+      "field": "percentile",
+      "format": "d",
+      "title": "World income percentile (poorest \u2192 richest)",
+      "type": "quantitative"
+     },
+     {
+      "field": "change_pct",
+      "format": "+.0f",
+      "title": "% change in footprint",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": "d",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      },
+      "tickMinStep": 1
+     },
+     "field": "percentile",
+     "scale": {
+      "nice": false,
+      "zero": false
+     },
+     "title": "World income percentile (poorest \u2192 richest)",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "format": "+.0f"
+     },
+     "field": "change_pct",
+     "scale": {
+      "zero": true
+     },
+     "title": "% change in footprint",
+     "type": "quantitative"
+    }
+   },
+   "name": "view_40a6e581f476a21c_1"
+  }
+ ],
+ "data": {
+  "name": "data-857b1cbc77e7998449e10bcb21989306"
+ },
+ "params": [
+  {
+   "name": "param_747d185a7d4d0970",
+   "select": {
+    "type": "point",
+    "fields": [
+     "percentile"
+    ],
+    "nearest": true,
+    "on": "pointerover"
+   },
+   "views": [
+    "view_40a6e581f476a21c_1"
+   ]
+  }
+ ],
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-857b1cbc77e7998449e10bcb21989306": [
+   {
+    "percentile": 5,
+    "change_pct": 11.662
+   },
+   {
+    "percentile": 10,
+    "change_pct": 39.863
+   },
+   {
+    "percentile": 15,
+    "change_pct": 28.318
+   },
+   {
+    "percentile": 20,
+    "change_pct": 19.213
+   },
+   {
+    "percentile": 25,
+    "change_pct": 24.332
+   },
+   {
+    "percentile": 30,
+    "change_pct": 34.555
+   },
+   {
+    "percentile": 35,
+    "change_pct": 26.347
+   },
+   {
+    "percentile": 40,
+    "change_pct": 35.23
+   },
+   {
+    "percentile": 45,
+    "change_pct": 29.552
+   },
+   {
+    "percentile": 50,
+    "change_pct": 28.995
+   },
+   {
+    "percentile": 55,
+    "change_pct": 24.81
+   },
+   {
+    "percentile": 60,
+    "change_pct": 20.84
+   },
+   {
+    "percentile": 65,
+    "change_pct": 31.435
+   },
+   {
+    "percentile": 70,
+    "change_pct": 34.041
+   },
+   {
+    "percentile": 75,
+    "change_pct": 26.015
+   },
+   {
+    "percentile": 80,
+    "change_pct": 13.988
+   },
+   {
+    "percentile": 85,
+    "change_pct": 2.243
+   },
+   {
+    "percentile": 90,
+    "change_pct": -4.598
+   },
+   {
+    "percentile": 95,
+    "change_pct": -9.758
+   },
+   {
+    "percentile": 100,
+    "change_pct": 7.199
+   }
+  ]
+ }
+}

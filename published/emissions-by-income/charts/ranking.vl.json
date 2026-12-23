@@ -1,0 +1,294 @@
+{
+ "config": {
+  "background": "#ffffff",
+  "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "padding": 12,
+  "view": {
+   "stroke": null,
+   "continuousWidth": 640,
+   "continuousHeight": 360
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "labelFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "labelFontSize": 11,
+   "titleColor": "#666666",
+   "titleFont": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+   "titleFontSize": 11,
+   "titleFontWeight": "normal",
+   "tickSize": 0,
+   "labelPadding": 6,
+   "gridColor": "#e7e7e7",
+   "gridWidth": 1,
+   "domainColor": "#c2c2c2"
+  },
+  "axisX": {
+   "grid": false
+  },
+  "axisY": {
+   "domain": false,
+   "titleAngle": 0,
+   "titleAlign": "left",
+   "titleY": -12
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "labelFontSize": 13,
+   "titleColor": "#666666",
+   "titleFontSize": 11,
+   "orient": "top",
+   "offset": 28,
+   "labelLimit": 0,
+   "symbolStrokeWidth": 2
+  },
+  "title": {
+   "color": "#191919",
+   "subtitleColor": "#666666",
+   "fontSize": 21,
+   "subtitleFontSize": 13,
+   "anchor": "start",
+   "offset": 16
+  },
+  "range": {
+   "category": [
+    "#257de0",
+    "#f47230",
+    "#00b894",
+    "#f2a600",
+    "#ee7fac",
+    "#008a17",
+    "#6a4ce2",
+    "#ec4647"
+   ],
+   "ordinal": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "ramp": [
+    "#cce3fd",
+    "#9dc8f7",
+    "#6aabf1",
+    "#338ced",
+    "#2370cd",
+    "#1757ac",
+    "#0e3d7e"
+   ],
+   "diverging": [
+    "#0e3d7e",
+    "#2370cd",
+    "#6aabf1",
+    "#cce3fd",
+    "#efefef",
+    "#fbd5d5",
+    "#f28b8c",
+    "#ec4647",
+    "#a3292a"
+   ]
+  },
+  "line": {
+   "strokeWidth": 2,
+   "strokeCap": "round",
+   "strokeJoin": "round"
+  },
+  "point": {
+   "size": 64,
+   "filled": true,
+   "stroke": "#ffffff",
+   "strokeWidth": 2
+  },
+  "bar": {
+   "cornerRadiusEnd": 4,
+   "maxBandSize": 24
+  },
+  "area": {
+   "opacity": 0.1
+  },
+  "rule": {
+   "color": "#c2c2c2",
+   "strokeWidth": 1
+  },
+  "text": {
+   "color": "#666666",
+   "fontSize": 11,
+   "font": "system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 4,
+    "size": 18.0
+   },
+   "encoding": {
+    "color": {
+     "field": "ranking",
+     "legend": {
+      "direction": "horizontal",
+      "orient": "top"
+     },
+     "scale": {
+      "domain": [
+       "Ranked by income",
+       "Ranked by emissions",
+       "Chancel (2022), published"
+      ],
+      "range": [
+       "#257de0",
+       "#f47230",
+       "#00b894"
+      ]
+     },
+     "sort": [
+      "Ranked by income",
+      "Ranked by emissions",
+      "Chancel (2022), published"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "tooltip": [
+     {
+      "field": "group",
+      "title": " ",
+      "type": "nominal"
+     },
+     {
+      "field": "ranking",
+      "title": "Measure",
+      "type": "nominal"
+     },
+     {
+      "field": "emissions_share_pct",
+      "format": ".0f",
+      "title": "% of world emissions",
+      "type": "quantitative"
+     }
+    ],
+    "x": {
+     "axis": {
+      "format": ".0f",
+      "tickCount": {
+       "expr": "ceil(width / 90)"
+      }
+     },
+     "field": "emissions_share_pct",
+     "title": "% of world emissions",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "labelExpr": "split(datum.label, '\\n')",
+      "labelLimit": 320
+     },
+     "field": "group",
+     "sort": [
+      "Bottom 50%",
+      "Top 10%"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "yOffset": {
+     "field": "ranking",
+     "sort": [
+      "Ranked by income",
+      "Ranked by emissions",
+      "Chancel (2022), published"
+     ],
+     "type": "nominal"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "color": "#191919",
+    "dx": 6
+   },
+   "encoding": {
+    "text": {
+     "field": "label",
+     "type": "nominal"
+    },
+    "x": {
+     "field": "emissions_share_pct",
+     "type": "quantitative"
+    },
+    "y": {
+     "axis": {
+      "labelExpr": "split(datum.label, '\\n')",
+      "labelLimit": 320
+     },
+     "field": "group",
+     "sort": [
+      "Bottom 50%",
+      "Top 10%"
+     ],
+     "title": null,
+     "type": "nominal"
+    },
+    "yOffset": {
+     "field": "ranking",
+     "sort": [
+      "Ranked by income",
+      "Ranked by emissions",
+      "Chancel (2022), published"
+     ],
+     "type": "nominal"
+    }
+   }
+  }
+ ],
+ "data": {
+  "name": "data-fab748f13862be07b963c4ae6a0cdc18"
+ },
+ "height": 165.6,
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.4.1.json",
+ "datasets": {
+  "data-fab748f13862be07b963c4ae6a0cdc18": [
+   {
+    "group": "Bottom 50%",
+    "emissions_share_pct": 15.943,
+    "ranking": "Ranked by income",
+    "label": "16%"
+   },
+   {
+    "group": "Top 10%",
+    "emissions_share_pct": 41.442,
+    "ranking": "Ranked by income",
+    "label": "41%"
+   },
+   {
+    "group": "Bottom 50%",
+    "emissions_share_pct": 12.579,
+    "ranking": "Ranked by emissions",
+    "label": "13%"
+   },
+   {
+    "group": "Top 10%",
+    "emissions_share_pct": 44.78,
+    "ranking": "Ranked by emissions",
+    "label": "45%"
+   },
+   {
+    "group": "Bottom 50%",
+    "emissions_share_pct": 12.0,
+    "ranking": "Chancel (2022), published",
+    "label": "12%"
+   },
+   {
+    "group": "Top 10%",
+    "emissions_share_pct": 48.0,
+    "ranking": "Chancel (2022), published",
+    "label": "48%"
+   }
+  ]
+ }
+}

@@ -5,6 +5,8 @@ Importing this package registers and enables the house theme.
 
 from enviro.charts.marks import (
     XAxis,
+    bars,
+    dot_rows,
     event_markers,
     highlight_points,
     labelled_rule,
@@ -19,6 +21,8 @@ from enviro.charts.theme import THEME_NAME, theme_config
 __all__ = [
     "THEME_NAME",
     "XAxis",
+    "bars",
+    "dot_rows",
     "event_markers",
     "highlight_points",
     "labelled_rule",

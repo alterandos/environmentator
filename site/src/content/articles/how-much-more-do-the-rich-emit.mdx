@@ -1,0 +1,123 @@
+---
+title: How much more do the rich emit?
+dek: A lot more per person, though less per dollar. How much more depends on one contested choice, and the world's top 10% probably includes you.
+published: 2026-12-16
+investigations: [emissions-by-income]
+tags: [inequality, footprints]
+draft: true
+---
+
+Emissions are usually shown by country or by sector. This piece ranks everyone in the world by
+income instead, and asks how carbon footprints change from the poorest to the richest.
+
+The short answer: steeply. In <Num of="emissions-by-income/year" />, the richest tenth of the
+world caused <Num of="emissions-by-income/top10-share" /> of greenhouse-gas emissions. The
+poorest half caused <Num of="emissions-by-income/bottom50-share" />.
+
+<StatRow of={["emissions-by-income/top10-share", "emissions-by-income/bottom50-share", "emissions-by-income/top1-per-person", "emissions-by-income/bottom50-per-person"]} />
+
+These are <Explain id="carbon-footprint">carbon footprints</Explain>: emissions caused by what
+people use, wherever in the world they were released. All figures are in tonnes of <Term id="co2e">CO₂e</Term>.
+
+<Claim text="The richest 1% emit as much as the poorest two-thirds of humanity.">
+  The direction is right; the size depends on the data and on what you count. On the World
+  Inequality Database's estimates, the richest 1% emit as much as the poorest <Num of="emissions-by-income/poorest-matching-top1" /> of people when the
+  emissions of the companies they own are counted, and the poorest <Num of="emissions-by-income/poorest-matching-top1-spending" /> when only their spending is. The "two-thirds" figure comes
+  from a different model (Oxfam and the Stockholm Environment Institute, 2023).
+</Claim>
+
+## The richest tenth cause about two-fifths of emissions
+
+Each pair of bars compares a group's share of the world's people with its share of emissions.
+People are ranked by income, adjusted for local prices (<Term id="ppp">PPP</Term>).
+
+<Figure chart="emissions-by-income/shares" />
+
+The two tabs answer a question that matters a great deal for the richest: who owns the
+emissions of a new factory? There is <Explain id="investment-emissions">no single right answer</Explain>. Counting only what people buy, the top 10%'s share falls to <Num of="emissions-by-income/top10-share-spending" /> and the top 1%'s to <Num of="emissions-by-income/top1-share-spending" />.
+
+## The curve bends sharply at the very top
+
+Across most of the world, footprints rise slowly with income. Then, in the top few <Term id="percentile">percentiles</Term>, they shoot up. The richest 1% average <Num of="emissions-by-income/top1-per-person" /> each, <Num of="emissions-by-income/top1-vs-bottom50" /> the average for the poorest half.
+
+<Figure chart="emissions-by-income/gradient" />
+
+## Wealth: where the argument gets contested
+
+The gap between the two lines above is the emissions of companies, attributed to the people who
+own them. It's small for most people and enormous at the top: about <Num of="emissions-by-income/top1-investment-share" /> of the top 1%'s footprint. Their own spending
+comes to <Num of="emissions-by-income/top1-per-person-spending" /> a head.
+
+Both views are defensible. Owners decide what gets built and profit from it. But a cement works
+exists because people want buildings, and many owners hold shares through pension funds without
+any say. If you think investment emissions belong to owners, the very richest are by far the
+largest emitters per person. If you don't, they're still large emitters, just less extreme.
+
+## Per dollar, richer people emit less
+
+A fair objection: the rich spend more on services, which are less carbon-intensive than fuel and
+food. That's true. Each $10,000 of income comes with about <Num of="emissions-by-income/intensity-median" /> of emissions in the middle of the world
+distribution, and <Num of="emissions-by-income/intensity-top1" /> at the top 1%.
+
+<Figure chart="emissions-by-income/per-dollar" />
+
+So the rich emit more because they have so much more money, not because each dollar is dirtier.
+For the climate, the total is what counts.
+
+## It isn't just rich countries against poor ones
+
+Within every country we looked at, the richest tenth emits several times as much per person as
+the poorest half. Use the tabs to compare spending alone.
+
+<Figure chart="emissions-by-income/countries" />
+
+Over time, these gaps inside countries have come to matter more than the gaps between them. Gaps
+within countries accounted for <Num of="emissions-by-income/within-first" /> of global carbon inequality
+in the mid-1990s and <Num of="emissions-by-income/within-latest" /> by <Num of="emissions-by-income/year" />.
+
+<Figure chart="emissions-by-income/inequality-split" />
+
+## Who are the world's top 10%?
+
+Not just billionaires. The global top 10% starts at about <Num of="emissions-by-income/top10-threshold" /> of
+pre-tax income per adult a year, at local prices. That takes in <Num of="emissions-by-income/pct-us-in-top10" /> of Americans and <Num of="emissions-by-income/pct-gb-in-top10" /> of Britons, against <Num of="emissions-by-income/pct-cn-in-top10" /> of Chinese and <Num of="emissions-by-income/pct-in-in-top10" /> of Indians. If you're reading this in a rich
+country, there's a fair chance you're in it.
+
+<Figure chart="emissions-by-income/in-global-top-10" />
+
+The top 1% is a different matter: it starts at about <Num of="emissions-by-income/top1-threshold" /> a year.
+
+## What has changed since the mid-1990s
+
+Footprints rose across most of the world. They fell in one band, the world's upper-middle, shown
+in the chart, and then rose again at the very top.
+
+<Figure chart="emissions-by-income/growth" />
+
+## Why our numbers are lower than the ones you may have seen
+
+The most widely quoted figures, from Lucas Chancel's 2022 study, give the top 10% a larger share
+than we do (the green bars below). They rank people by how much they *emit*. We rank by how much they *earn*, because
+that's the question here. The two groups overlap a lot but aren't the same: a middle-income
+American can emit more than a high-income Indian. Ranked by emissions, our rebuild of the same
+data gives <Num of="emissions-by-income/top10-share-emitters" /> for the top 10% and <Num of="emissions-by-income/bottom50-share-emitters" /> for the bottom half, close to the
+published figures.
+
+<Figure chart="emissions-by-income/ranking" />
+
+## How sure can we be?
+
+The pattern (footprints rise with income, steeply at the very top) shows up in every study we
+know of. The exact numbers are much less certain, and the researchers who built this data rate
+their own estimates as low quality. The main reasons:
+
+- **Few countries measure how emissions are spread among their people.** Most of the
+  distribution is modelled from income and spending surveys.
+- **Spending is turned into emissions using averages.** A luxury car counts as several ordinary
+  ones, which probably exaggerates the gap at the top in the spending-only figures.
+- **Surveys miss the very rich**, so the top is estimated from tax records and models.
+- **The data ends in <Num of="emissions-by-income/year" />.**
+
+We'll test some of this in follow-up pieces: a deep dive into US household spending, to see
+which purchases drive the gap and how much the luxury-goods problem matters, and the same for
+other countries where the data allows.
